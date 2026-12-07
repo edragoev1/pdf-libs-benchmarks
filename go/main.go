@@ -38,7 +38,8 @@ const nameSize = 13
 
 // load reads the bytes of the fonts and the images once into memory.
 func load(family string) {
-	// The benchmark's folder, run from go/: the fonts and the logo of this benchmark, in its own fonts/ and images/ (5 November 2026: PDFjet 9.1.7 moved its fonts, and has no Noto Sans)
+	// The benchmark's folder, run from go/: the fonts and the logo of this benchmark, in its own fonts/ and images/ (5
+	// November 2026: PDFjet 9.1.7 moved its fonts, and has no Noto Sans)
 	home := "../"
 	read := func(path string) []byte {
 		b, err := os.ReadFile(home + path)
@@ -179,7 +180,8 @@ func paragraph(s, p int) string {
 		if k > 1 {
 			sb.WriteByte(' ')
 		}
-		sb.WriteString("Sentence " + strconv.Itoa(k) + " of paragraph " + strconv.Itoa(p) + " in section " + strconv.Itoa(s) +
+		sb.WriteString("Sentence " + strconv.Itoa(k) + " of paragraph " + strconv.Itoa(p) + " in section " +
+			strconv.Itoa(s) +
 			" describes the results, the costs and the plans of the year in plain words.")
 	}
 	return sb.String()
@@ -272,7 +274,8 @@ func invoice() []byte {
 		total := pdfjet.NewTextLine(f, totals[i]).SetFontSize(body)
 		total.SetLocation(W-M-total.GetWidth(), end[1]+20+float32(i)*leading).DrawOn(page)
 	}
-	footer := pdfjet.NewTextLine(regular, "Thank you for your business. Payment due in 30 days.").SetFontSize(footerSize)
+	footer := pdfjet.NewTextLine(regular, "Thank you for your business. Payment due in 30 days.").
+		SetFontSize(footerSize)
 	footer.SetLocation((W-footer.GetWidth())/2, invoiceFooterBaseline).DrawOn(page)
 	if err := pdf.Complete(); err != nil {
 		panic(err)
@@ -342,7 +345,8 @@ func statementTable() []byte {
 	pages := []*pdfjet.Page{first}
 	table.DrawOnPagesFrom(pdf, first, &pages, letter.Portrait())
 	for i, page := range pages {
-		footer := pdfjet.NewTextLine(regular, "Page "+strconv.Itoa(i+1)+" of "+strconv.Itoa(len(pages))).SetFontSize(footerSize)
+		footer := pdfjet.NewTextLine(regular, "Page "+strconv.Itoa(i+1)+" of "+strconv.Itoa(len(pages))).
+			SetFontSize(footerSize)
 		page.AddFooterOffsetBy(footer, H-footerBaseline)
 	}
 	pdf.AddPages(pages)
@@ -364,10 +368,12 @@ func report() []byte {
 	flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, "Annual report 2026").SetFontSize(heading)))
 	for s := 1; s <= 4; s++ {
 		flow.AddSpace(16)
-		flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, "Section "+strconv.Itoa(s)+": Results of the year").SetFontSize(heading))).AddSpace(4)
+		flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, "Section "+strconv.Itoa(s)+": Results of the year").
+			SetFontSize(heading))).AddSpace(4)
 		paragraphs := make([]*pdfjet.Paragraph, 0, 30)
 		for p := 1; p <= 30; p++ {
-			paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, paragraph(s, p)).SetFontSize(body)))
+			paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, paragraph(s, p)).
+				SetFontSize(body)))
 		}
 		flow.AddParagraphs(paragraphs, paragraphGap).AddSpace(12)
 		photo := pdfjet.NewImageFromBytes(pdf, photoBytes[s-1])
@@ -376,7 +382,8 @@ func report() []byte {
 			photo.ResizeHeight(photoMaxH)
 		}
 		flow.AddImage(photo).AddSpace(4)
-		flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, "Figure "+strconv.Itoa(s)+": map").SetFontSize(tableSize)))
+		flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, "Figure "+strconv.Itoa(s)+": map").
+			SetFontSize(tableSize)))
 	}
 	var pages []*pdfjet.Page
 	flow.DrawOnPages(&pages)
@@ -406,7 +413,8 @@ func letter1(n int) []byte {
 	line(bold, heading, "Dear customer "+strconv.Itoa(n)+",", M, 160).DrawOn(page)
 	paragraphs := make([]*pdfjet.Paragraph, 0, 3)
 	for p := 0; p < 3; p++ {
-		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, letterParagraph(n)).SetFontSize(body)))
+		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, letterParagraph(n)).
+			SetFontSize(body)))
 	}
 	frame := pdfjet.NewTextFrameFromParagraphs(paragraphs).SetParagraphGap(paragraphGap)
 	frame.SetLocation(M, 172)
@@ -438,7 +446,8 @@ func svgLetter1(n int) []byte {
 	line(bold, heading, "Dear customer "+strconv.Itoa(n)+",", M, 160).DrawOn(page)
 	paragraphs := make([]*pdfjet.Paragraph, 0, 3)
 	for p := 0; p < 3; p++ {
-		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, letterParagraph(n)).SetFontSize(body)))
+		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, letterParagraph(n)).
+			SetFontSize(body)))
 	}
 	frame := pdfjet.NewTextFrameFromParagraphs(paragraphs).SetParagraphGap(paragraphGap)
 	frame.SetLocation(M, 172)
@@ -462,8 +471,10 @@ func multilingual() []byte {
 	line(bold, heading, noticeTitle, M, M+16).DrawOn(page)
 	paragraphs := make([]*pdfjet.Paragraph, 0, 2*len(languages))
 	for _, language := range languages {
-		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, language[0]).SetFontSize(nameSize)))
-		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, language[1]).SetFontSize(body)))
+		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, language[0]).
+			SetFontSize(nameSize)))
+		paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, language[1]).
+			SetFontSize(body)))
 	}
 	frame := pdfjet.NewTextFrameFromParagraphs(paragraphs).SetParagraphGap(paragraphGap)
 	frame.SetLocation(M, M+24)
@@ -528,8 +539,9 @@ func main() {
 			name = os.Args[6]
 		}
 		makers := map[string]func() []byte{
-			"invoice": invoice, "statement": statement, "statement-table": statementTable, "report": report, "multilingual": multilingual,
-			"svgletters": func() []byte { return svgLetter1(1) },
+			"invoice": invoice, "statement": statement, "statement-table": statementTable, "report": report,
+			"multilingual": multilingual,
+			"svgletters":   func() []byte { return svgLetter1(1) },
 		}
 		t0 := time.Now()
 		pdf := makers[name]()

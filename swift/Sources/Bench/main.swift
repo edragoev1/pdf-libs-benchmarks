@@ -28,7 +28,8 @@ let STATEMENT_WIDTHS: [Float] = [80, 252, 60, 60, 60]
 let STATEMENT_RIGHT = [false, false, true, true, true]
 
 // The bytes of the fonts and the images, read once into memory.
-// The benchmark's folder, run from swift/: the fonts and the logo of this benchmark, in its own fonts/ and images/ (5 November 2026: PDFjet 9.1.7 moved its fonts, and has no Noto Sans)
+// The benchmark's folder, run from swift/: the fonts and the logo of this benchmark, in its own fonts/ and images/ (5
+// November 2026: PDFjet 9.1.7 moved its fonts, and has no Noto Sans)
 let root = "../"
 func read(_ path: String) -> Data {
     FileManager.default.contents(atPath: root + path)!
@@ -37,17 +38,21 @@ let args = CommandLine.arguments
 let family = args[1]
 // .otf, which PDFjet does best with; FONTS=ttf for the .ttf files, as every library then reads them
 let ext = ProcessInfo.processInfo.environment["FONTS"] == "ttf" ? ".ttf" : ".otf"
-let REGULAR = read(family == "plex" ? "fonts/IBMPlexSans/IBMPlexSans-Regular" + ext : "fonts/NotoSans/NotoSans-Regular" + ext)
-let BOLD = read(family == "plex" ? "fonts/IBMPlexSans/IBMPlexSans-SemiBold" + ext : "fonts/NotoSans/NotoSans-Bold" + ext)
+let REGULAR = read(family == "plex" ? "fonts/IBMPlexSans/IBMPlexSans-Regular" + ext : "fonts/NotoSans/NotoSans-Regular"
+        + ext)
+let BOLD = read(family == "plex" ? "fonts/IBMPlexSans/IBMPlexSans-SemiBold" + ext : "fonts/NotoSans/NotoSans-Bold"
+        + ext)
 let LOGO = read("images/pdfjet-logo.png")
 let SVG_LOGO = read("images/pdfjet-logo.svg")
-let PHOTOS = ["photo-1.jpg", "photo-2.jpg", "photo-3.jpg", "photo-4.jpg"].map { FileManager.default.contents(atPath: "../images/" + $0)! }
+let PHOTOS = ["photo-1.jpg", "photo-2.jpg", "photo-3.jpg",
+        "photo-4.jpg"].map { FileManager.default.contents(atPath: "../images/" + $0)! }
 // The bytes of the images, for Image(pdf, bytes), made once
 let LOGO_BYTES = [UInt8](LOGO)
 let PHOTO_BYTES = PHOTOS.map { [UInt8]($0) }
 // The name and the paragraph of each language of the multilingual notice,
 // from ../multilingual.txt
-let LANGUAGES: [[String]] = String(decoding: FileManager.default.contents(atPath: "../multilingual.txt")!, as: UTF8.self)
+let LANGUAGES: [[String]] = String(decoding: FileManager.default.contents(atPath: "../multilingual.txt")!,
+        as: UTF8.self)
         .split(separator: "\n").map { $0.split(separator: "|", maxSplits: 1).map(String.init) }
 let NOTICE_TITLE = "A notice in eight languages"
 let NAME_SIZE: Float = 13
@@ -403,7 +408,8 @@ let mode = args[2]
 let warm = Int(args[3])!
 let runs = Int(args[4])!
 let minWarmSeconds = args.count > 5 ? Double(args[5])! : 3.0
-let only = (args.count > 6 ? args[6] : "invoice,statement,statement-table,report,letters,svgletters,multilingual").split(separator: ",").map(String.init)
+let only = (args.count > 6 ? args[6] : "invoice,statement,statement-table,report,letters,svgletters,multilingual")
+        .split(separator: ",").map(String.init)
 let outDir = "out-" + family
 try FileManager.default.createDirectory(atPath: outDir, withIntermediateDirectories: true)
 
@@ -412,7 +418,8 @@ if mode == "first" {
     // named, and one letter for the letters
     let name = args.count > 6 ? args[6] : "invoice"
     let makers: [String: () throws -> Data] = [
-        "invoice": invoice, "statement": statement, "statement-table": statementTable, "report": report, "multilingual": multilingual,
+        "invoice": invoice, "statement": statement, "statement-table": statementTable, "report": report,
+                "multilingual": multilingual,
         "svgletters": { try svgLetter(1) },
     ]
     let t0 = DispatchTime.now()
