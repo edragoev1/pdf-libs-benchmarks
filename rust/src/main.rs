@@ -23,6 +23,7 @@ use pdfjet::pdf::{Compliance, PageId, Pdf, PdfOptions, joined};
 use pdfjet::svg::draw_svg_on;
 use pdfjet::svg_image::SvgImage;
 use pdfjet::table::{ALL, BOTTOM, Cell, CellAlignment, Side, Table};
+use pdfjet::text_block::Alignment;
 use pdfjet::text_frame::TextFrame;
 use pdfjet::text_line::TextLine;
 
@@ -330,8 +331,14 @@ fn statement(input: &Input) -> Vec<u8> {
     table.set_table_rows(STATEMENT_HEADER.iter().map(|s| s.to_string()).collect(), statement_rows());
     let percents: Vec<f64> = STATEMENT_WIDTHS.iter().map(|w| w / TEXT_W * 100.0).collect();
     table.set_column_widths_in_percent(&percents);
-    // Debit, Credit and Balance are the columns of numbers: right-aligned
-    table.right_align_numbers();
+    // Debit, Credit and Balance are the columns of numbers: right-aligned,
+    // their headers too, as in the other ports
+    for (c, &right) in STATEMENT_RIGHT.iter().enumerate() {
+        if right {
+            table.set_text_alignment(c, Alignment::Right);
+        }
+    }
+    table.set_vertical_lines(false);
     table.set_padding(SIDE_PAD).set_vertical_padding(STATEMENT_PAD);
     table.set_header_color(0xE6E6E6).set_border_color(0x000000);
     table.set_location(M, M);
