@@ -38,7 +38,7 @@ run() {
         status=1
     fi
 }
-step "start, PDFjet $(git -C "${PDFJET:-$HOME/Projects/pdfjet}" describe --tags --always), $(git -C "${PDFJET:-$HOME/Projects/pdfjet}" log --oneline -1 | cat)"
+step "start, PDFjet $(git -C "${PDFJET:-$HOME/Projects/pdfjet}" describe --tags --match 'v*' --always), $(git -C "${PDFJET:-$HOME/Projects/pdfjet}" log --oneline -1 | cat)"
 uptime
 # The machine, as a reader of the report would ask about it
 echo "CPU: $(lscpu | sed -n 's/^Model name: *//p'), $(nproc) threads"

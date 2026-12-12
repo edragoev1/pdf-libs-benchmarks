@@ -55,7 +55,7 @@ mkdir -p classes pdfjet-classes results render out-plex out-noto
 (cd "$PDFJET" && javac -O -encoding utf-8 -nowarn $(find com/pdfjet -name '*.java') \
     -d "$OLDPWD/pdfjet-classes")
 (cd "$PDFJET" && git log --oneline -1 | cat) > results/pdfjet-commit.txt
-(cd "$PDFJET" && git describe --tags --always) > results/pdfjet-version.txt
+(cd "$PDFJET" && git describe --tags --match 'v*' --always) > results/pdfjet-version.txt
 javac -nowarn -encoding utf-8 -cp "pdfjet-classes:lib/*" -d classes src/*.java
 CP="classes:pdfjet-classes:lib/*"
 # A run of the first documents alone adds to the environment of the rounds.

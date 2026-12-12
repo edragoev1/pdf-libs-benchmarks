@@ -16,7 +16,7 @@ export PDFJET
 swift build -c release
 mkdir -p results render out-plex out-noto
 (cd "$PDFJET" && git log --oneline -1 | cat) > results/pdfjet-commit.txt
-(cd "$PDFJET" && git describe --tags --always) > results/pdfjet-version.txt
+(cd "$PDFJET" && git describe --tags --match 'v*' --always) > results/pdfjet-version.txt
 # A run of the first documents alone adds to the environment of the rounds.
 ENVFILE=results/environment.txt
 if [ -n "$FIRST_ONLY" ]; then
