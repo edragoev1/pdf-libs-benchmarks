@@ -30,9 +30,11 @@ out, src, which = sys.argv[1:4]
 def pdfjet(line, field):
     f = line.split()
     return len(f) > field and f[field].lower().startswith("pdfjet")
-for port in ["java", "dotnet", "go", "swift"]:
-    os.makedirs(os.path.join(out, port))
+for port in ["java", "dotnet", "go", "swift", "rust", "wasm"]:
     main_dir = os.path.join("..", port, "results")
+    if not os.path.exists(main_dir):
+        continue        # A run before 12 December 2026: no Rust or WebAssembly
+    os.makedirs(os.path.join(out, port))
     for name in os.listdir(main_dir):
         shutil.copy2(os.path.join(main_dir, name), os.path.join(out, port, name))
     if which == "others" and port != "java":

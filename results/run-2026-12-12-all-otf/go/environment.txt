@@ -1,0 +1,5 @@
+go version go1.27.2 linux/amd64
+PDFjet harfbuzz/v9.2.5-3-g53877f752, 53877f752 TextFrame: the empty line takes a larger paragraph's extra; setParagraphGap back
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-12T17:25:30-05:00
+2026-12-12T17:28:02-05:00

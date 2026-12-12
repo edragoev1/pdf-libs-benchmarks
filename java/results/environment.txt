@@ -1,6 +1,7 @@
 openjdk version "25.0.4.1" 2026-08-18 LTS
-PDFjet v9.1.9, e60835489 9.1.9: the CHANGELOG dated 2026-11-17, and the install lines of README.md and the world fonts' NuGet README
+PDFjet harfbuzz/v9.2.5-3-g53877f752, 53877f752 TextFrame: the empty line takes a larger paragraph's extra; setParagraphGap back
 iText 9.8.0, OpenPDF 3.0.5, PDFBox 3.0.8
+fonts: PDFjet .otf, the others .ttf
 cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
-2026-11-17T23:28:55-05:00
-2026-11-17T23:42:12-05:00
+2026-12-12T16:19:20-05:00
+2026-12-12T16:32:40-05:00

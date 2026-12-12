@@ -1,1 +1,1 @@
-e60835489 9.1.9: the CHANGELOG dated 2026-11-17, and the install lines of README.md and the world fonts' NuGet README
+53877f752 TextFrame: the empty line takes a larger paragraph's extra; setParagraphGap back

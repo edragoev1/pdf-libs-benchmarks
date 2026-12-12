@@ -1,6 +1,6 @@
-1 plex pdfjet-dotnet max-rss-kb 127604 wall-s 25.73
-2 plex pdfjet-dotnet max-rss-kb 119840 wall-s 25.66
-3 plex pdfjet-dotnet max-rss-kb 126264 wall-s 25.72
-1 noto pdfjet-dotnet max-rss-kb 113364 wall-s 22.59
-2 noto pdfjet-dotnet max-rss-kb 118832 wall-s 22.63
-3 noto pdfjet-dotnet max-rss-kb 120404 wall-s 21.81
+1 plex pdfjet-dotnet max-rss-kb 118952 wall-s 26.13
+2 plex pdfjet-dotnet max-rss-kb 119160 wall-s 26.19
+3 plex pdfjet-dotnet max-rss-kb 118056 wall-s 26.12
+1 noto pdfjet-dotnet max-rss-kb 114756 wall-s 22.88
+2 noto pdfjet-dotnet max-rss-kb 121368 wall-s 22.12
+3 noto pdfjet-dotnet max-rss-kb 116072 wall-s 22.87

@@ -1,0 +1,50 @@
+1 pdfjet-dotnet svgletters first-process-wall-s 0.09 max-rss-kb 43400
+1 pdfjet-dotnet plex first svgletters median-ms 59.28 bytes 14509
+5 pdfjet-dotnet multilingual first-process-wall-s 0.07 max-rss-kb 42940
+5 pdfjet-dotnet plex first multilingual median-ms 44.37 bytes 26389
+4 pdfjet-dotnet report first-process-wall-s 0.10 max-rss-kb 54180
+4 pdfjet-dotnet plex first report median-ms 76.81 bytes 1819006
+1 pdfjet-dotnet statement first-process-wall-s 0.08 max-rss-kb 43968
+1 pdfjet-dotnet plex first statement median-ms 52.19 bytes 43236
+4 pdfjet-dotnet invoice first-process-wall-s 0.08 max-rss-kb 42876
+4 pdfjet-dotnet plex first invoice median-ms 55.27 bytes 21867
+1 pdfjet-dotnet multilingual first-process-wall-s 0.07 max-rss-kb 43148
+1 pdfjet-dotnet plex first multilingual median-ms 43.94 bytes 26389
+5 pdfjet-dotnet invoice first-process-wall-s 0.08 max-rss-kb 43164
+5 pdfjet-dotnet plex first invoice median-ms 55.20 bytes 21867
+3 pdfjet-dotnet report first-process-wall-s 0.10 max-rss-kb 54076
+3 pdfjet-dotnet plex first report median-ms 76.63 bytes 1819006
+3 pdfjet-dotnet statement first-process-wall-s 0.08 max-rss-kb 44124
+3 pdfjet-dotnet plex first statement median-ms 52.11 bytes 43236
+2 pdfjet-dotnet svgletters first-process-wall-s 0.09 max-rss-kb 43296
+2 pdfjet-dotnet plex first svgletters median-ms 58.87 bytes 14509
+2 pdfjet-dotnet statement first-process-wall-s 0.08 max-rss-kb 43652
+2 pdfjet-dotnet plex first statement median-ms 52.19 bytes 43236
+4 pdfjet-dotnet multilingual first-process-wall-s 0.07 max-rss-kb 42744
+4 pdfjet-dotnet plex first multilingual median-ms 43.94 bytes 26389
+4 pdfjet-dotnet svgletters first-process-wall-s 0.09 max-rss-kb 43240
+4 pdfjet-dotnet plex first svgletters median-ms 60.59 bytes 14509
+5 pdfjet-dotnet statement first-process-wall-s 0.08 max-rss-kb 43856
+5 pdfjet-dotnet plex first statement median-ms 52.69 bytes 43236
+5 pdfjet-dotnet report first-process-wall-s 0.11 max-rss-kb 53976
+5 pdfjet-dotnet plex first report median-ms 77.51 bytes 1819006
+2 pdfjet-dotnet invoice first-process-wall-s 0.08 max-rss-kb 43284
+2 pdfjet-dotnet plex first invoice median-ms 55.27 bytes 21867
+5 pdfjet-dotnet svgletters first-process-wall-s 0.08 max-rss-kb 43416
+5 pdfjet-dotnet plex first svgletters median-ms 58.54 bytes 14509
+1 pdfjet-dotnet report first-process-wall-s 0.10 max-rss-kb 54084
+1 pdfjet-dotnet plex first report median-ms 76.35 bytes 1819006
+3 pdfjet-dotnet multilingual first-process-wall-s 0.07 max-rss-kb 42940
+3 pdfjet-dotnet plex first multilingual median-ms 44.16 bytes 26389
+2 pdfjet-dotnet report first-process-wall-s 0.10 max-rss-kb 53676
+2 pdfjet-dotnet plex first report median-ms 76.55 bytes 1819006
+2 pdfjet-dotnet multilingual first-process-wall-s 0.07 max-rss-kb 42868
+2 pdfjet-dotnet plex first multilingual median-ms 44.18 bytes 26389
+3 pdfjet-dotnet svgletters first-process-wall-s 0.09 max-rss-kb 43252
+3 pdfjet-dotnet plex first svgletters median-ms 60.21 bytes 14509
+1 pdfjet-dotnet invoice first-process-wall-s 0.08 max-rss-kb 42884
+1 pdfjet-dotnet plex first invoice median-ms 55.79 bytes 21867
+3 pdfjet-dotnet invoice first-process-wall-s 0.08 max-rss-kb 43188
+3 pdfjet-dotnet plex first invoice median-ms 55.85 bytes 21867
+4 pdfjet-dotnet statement first-process-wall-s 0.08 max-rss-kb 44016
+4 pdfjet-dotnet plex first statement median-ms 52.67 bytes 43236

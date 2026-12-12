@@ -1,0 +1,1 @@
+3edf36ec4 TODO: the list of 9.2.7: Rust BigTable's setters, Write's reference PDFs, the benchmark's version string, one image for many documents

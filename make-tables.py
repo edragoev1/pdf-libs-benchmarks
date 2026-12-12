@@ -26,10 +26,11 @@ LIB_NAMES = ["PDFBox", "iText", "OpenPDF", "PDFjet"]
 # The four Java libraries, then PDFjet's other ports, which are shown with
 # them but not ranked against them
 ALL = LIBS + ["pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
-ALL_NAMES = ["PDFBox", "iText", "OpenPDF", "PDFjet Java", "PDFjet C#", "PDFjet Go", "PDFjet Swift"]
+ALL_NAMES = ["PDFBox", "iText", "OpenPDF", "PDFjet Java", "PDFjet C#", "PDFjet Go", "PDFjet Swift", "PDFjet Rust",
+             "PDFjet.wasm"]
 RANKED = 4
 PORTS = ["pdfjet", "pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
-PORT_NAMES = ["Java (OpenJDK 25)", "C# (.NET)", "Go", "Swift"]
+PORT_NAMES = ["Java (OpenJDK 25)", "C# (.NET)", "Go", "Swift", "Rust", "WebAssembly (Node)"]
 # The statement: PDFjet's with BigTable, its class for long tables of
 # one-line rows, and the row under it PDFjet's with Table, which the other
 # libraries have no second way to match, so their cells are dashes
@@ -49,11 +50,14 @@ def lib_of(name):
 rounds = defaultdict(list)      # (lib, font, task) -> [(ms, bytes, alloc)]
 first = defaultdict(list)
 process = defaultdict(list)
-for port in ["java", "dotnet", "go", "swift"]:
+for port in ["java", "dotnet", "go", "swift", "rust", "wasm"]:
     # BENCH_RESULTS names a folder of results laid out as results/run-*,
-    # a folder per port; by default each port's own results folder
+    # a folder per port; by default each port's own results folder. Runs
+    # before 12 December 2026 have no Rust or WebAssembly
     results = (os.path.join(os.environ["BENCH_RESULTS"], port) if os.environ.get("BENCH_RESULTS")
                else os.path.join(HERE, port, "results"))
+    if port in ("rust", "wasm") and not os.path.exists(os.path.join(results, "runs.txt")):
+        continue
     for line in open(os.path.join(results, "runs.txt")):
         m = re.match(r"(\d+) (\S+) (\S+) (\S+) median-ms ([\d.]+) .* bytes (\d+)(?: alloc-bytes (\d+))?", line)
         if m:
@@ -67,6 +71,17 @@ for port in ["java", "dotnet", "go", "swift"]:
         m = re.match(r"\d+ (\S+) (\S+) first-process-wall-s ([\d.]+) max-rss-kb (\d+)", line)
         if m:
             process[(lib_of(m.group(1)), m.group(2))].append((float(m.group(3)), int(m.group(4))))
+
+# A run before 12 December 2026 has no Rust or WebAssembly: its tables
+# leave them out
+def ran(lib):
+    return any(key[0] == lib for key in rounds)
+
+
+ALL_NAMES = [n for l, n in zip(ALL, ALL_NAMES) if ran(l)]
+ALL = [l for l in ALL if ran(l)]
+PORT_NAMES = [n for l, n in zip(PORTS, PORT_NAMES) if ran(l)]
+PORTS = [l for l in PORTS if ran(l)]
 
 # The documents whose first PDF is measured, and what the tables call them
 FIRST_DOCS = [("invoice", "the invoice"), ("statement", "the statement"), ("report", "the report"),
@@ -337,10 +352,17 @@ def charts(path):
     loc_chart("The helpers", "lines", 5)
     loc_chart("All the programs", "lines", 6)
 
-    ports = [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"), ("pdfjet-swift", "Swift"),
-             ("pdfjet-rust", "Rust"), ("pdfjet-wasm", "WebAssembly")]
-    page("PDFjet in Java, C#, Go and Swift")
-    caption("Time per document, the four ports", "These tests use IBM Plex Sans.")
+    ports = [(l, n) for l, n in [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"),
+                                 ("pdfjet-swift", "Swift"), ("pdfjet-rust", "Rust"), ("pdfjet-wasm", "Wasm")]
+             if ran(l)]
+    # The ports of the run: Java, C#, Go and Swift, and Rust and WebAssembly
+    # in a run since 12 December 2026
+    # The bars say Wasm, as wide as the other names; the titles WebAssembly
+    names = ["WebAssembly" if n == "Wasm" else n for _, n in ports]
+    VERSIONS = "PDFjet in " + ", ".join(names[:-1]) + " and " + names[-1]
+    PORTS_WORD = "the four ports" if len(names) == 4 else "PDFjet's versions"
+    page(VERSIONS)
+    caption("Time per document, " + PORTS_WORD, "These tests use IBM Plex Sans.")
     for task, title, seconds in [("invoice", "Invoice, 1 page", False), ("statement", "Statement, 12 pages", False),
                                  ("report", "Report, 18 pages", False), ("multilingual", "Multilingual notice", False),
                                  ("svgletters", "1,000 letters, SVG logo", True)]:
@@ -349,7 +371,7 @@ def charts(path):
             v = time_value(stat(lib, "plex", task), seconds)
             values.append((name, v[0], v[1]))
         add(title, "warm, s" if seconds else "warm, ms", values)
-    caption("Time per document, Noto Sans, the four ports",
+    caption("Time per document, Noto Sans, " + PORTS_WORD,
             "These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.")
     for task, title, seconds in [("invoice", "Invoice, Noto Sans", False), ("statement", "Statement, Noto Sans", False),
                                  ("report", "Report, Noto Sans", False), ("multilingual", "Multilingual, Noto Sans", False),
@@ -359,8 +381,8 @@ def charts(path):
             v = time_value(stat(lib, "noto", task), seconds)
             values.append((name, v[0], v[1]))
         add(title, "warm, s" if seconds else "warm, ms", values)
-    page("PDFjet in Java, C#, Go and Swift: the size of the PDFs and memory")
-    caption("The size of the PDFs, the four ports", "These tests use IBM Plex Sans.")
+    page(VERSIONS + ": the size of the PDFs and memory")
+    caption("The size of the PDFs, " + PORTS_WORD, "These tests use IBM Plex Sans.")
     for task, title in [("invoice", "Size, the invoice"), ("statement", "Size, the statement"),
                         ("report", "Size, the report"), ("multilingual", "Size, the notice"),
                         ("svgletters", "Size, one letter")]:
@@ -369,15 +391,15 @@ def charts(path):
     # A port with no figure of the memory a document allocates (Swift, in the
     # runs before its count) has no bar, and the note says so
     missing = [name for lib, name in ports if not stat(lib, "plex", "invoice")["alloc"]]
-    caption("Memory allocated per document, the four ports" if not missing else "Memory allocated per document, the ports",
+    caption("Memory allocated per document, " + PORTS_WORD if not missing else "Memory allocated per document, the ports",
             "These tests use IBM Plex Sans." + "".join(" %s has no measure of it here." % n for n in missing))
     for task, title in [("invoice", "Memory, the invoice"), ("statement", "Memory, the statement"),
                         ("report", "Memory, the report"), ("multilingual", "Memory, the notice"),
                         ("svgletters", "Memory, one letter")]:
         add(title, "MB allocated", [(name, stat(lib, "plex", task)["alloc"], "%.1f" % stat(lib, "plex", task)["alloc"])
                                     for lib, name in ports if stat(lib, "plex", task)["alloc"]])
-    page("PDFjet in Java, C#, Go and Swift: the first PDF")
-    caption("The first PDF of a fresh process, as on a cold start, the four ports", "These tests use IBM Plex Sans.")
+    page(VERSIONS + ": the first PDF")
+    caption("The first PDF of a fresh process, as on a cold start, " + PORTS_WORD, "These tests use IBM Plex Sans.")
     for doc, label in FIRST_DOCS:
         add(label[0].upper() + label[1:], "first PDF, ms", [(name, first_ms(lib, doc), fmt(first_ms(lib, doc))) for lib, name in ports])
     caption("The peak memory of a fresh process, making its first PDF", "These tests use IBM Plex Sans.")

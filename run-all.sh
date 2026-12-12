@@ -45,7 +45,11 @@ echo "CPU: $(lscpu | sed -n 's/^Model name: *//p'), $(nproc) threads"
 echo "Kernel: $(uname -r)"
 echo "Memory: $(free -g | awk '/^Mem:/ {print $2}') GB; the JVMs run with their default heap, the same for all four"
 echo "Java: $(java -version 2>&1 | head -1)"
-echo "Fonts: ${FONTS:+every library reads the .$FONTS files}${FONTS:-PDFjet reads the .otf files, the others the .ttf (FONTS=otf or FONTS=ttf for one format for all)}"
+if [ -n "$FONTS" ]; then
+    echo "Fonts: every library reads the .$FONTS files"
+else
+    echo "Fonts: PDFjet reads the .otf files, the others the .ttf (FONTS=otf or FONTS=ttf for one format for all)"
+fi
 echo "PDFjet for Rust: $(git -C ../pdfjet-rust describe --tags --always --dirty), $(git -C ../pdfjet-rust log --oneline -1 | cat)"
 echo "PDFjet.wasm: @pdfjet/core $(sed -n 's/.*"@pdfjet\/core": "\(.*\)".*/\1/p' wasm/package.json), Node $(node --version)"
 echo "Libraries: $(ls java/lib | grep -E '^(pdfbox|kernel|layout|openpdf)-[0-9]' | tr '\n' ' ')"

@@ -1,0 +1,6 @@
+1 plex pdfjet-wasm max-rss-kb 159256 wall-s 35.61
+2 plex pdfjet-wasm max-rss-kb 155908 wall-s 35.58
+3 plex pdfjet-wasm max-rss-kb 157368 wall-s 35.59
+1 noto pdfjet-wasm max-rss-kb 155200 wall-s 22.30
+2 noto pdfjet-wasm max-rss-kb 165328 wall-s 22.30
+3 noto pdfjet-wasm max-rss-kb 162632 wall-s 22.33

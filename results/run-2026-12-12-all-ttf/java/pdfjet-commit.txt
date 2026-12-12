@@ -1,0 +1,1 @@
+53877f752 TextFrame: the empty line takes a larger paragraph's extra; setParagraphGap back
