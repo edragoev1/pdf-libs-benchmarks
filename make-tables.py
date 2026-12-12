@@ -25,10 +25,10 @@ LIBS = ["pdfbox", "itext", "openpdf", "pdfjet"]
 LIB_NAMES = ["PDFBox", "iText", "OpenPDF", "PDFjet"]
 # The four Java libraries, then PDFjet's other ports, which are shown with
 # them but not ranked against them
-ALL = LIBS + ["pdfjet-dotnet", "pdfjet-go", "pdfjet-swift"]
+ALL = LIBS + ["pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
 ALL_NAMES = ["PDFBox", "iText", "OpenPDF", "PDFjet Java", "PDFjet C#", "PDFjet Go", "PDFjet Swift"]
 RANKED = 4
-PORTS = ["pdfjet", "pdfjet-dotnet", "pdfjet-go", "pdfjet-swift"]
+PORTS = ["pdfjet", "pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
 PORT_NAMES = ["Java (OpenJDK 25)", "C# (.NET)", "Go", "Swift"]
 # The statement: PDFjet's with BigTable, its class for long tables of
 # one-line rows, and the row under it PDFjet's with Table, which the other
@@ -337,7 +337,8 @@ def charts(path):
     loc_chart("The helpers", "lines", 5)
     loc_chart("All the programs", "lines", 6)
 
-    ports = [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"), ("pdfjet-swift", "Swift")]
+    ports = [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"), ("pdfjet-swift", "Swift"),
+             ("pdfjet-rust", "Rust"), ("pdfjet-wasm", "WebAssembly")]
     page("PDFjet in Java, C#, Go and Swift")
     caption("Time per document, the four ports", "These tests use IBM Plex Sans.")
     for task, title, seconds in [("invoice", "Invoice, 1 page", False), ("statement", "Statement, 12 pages", False),

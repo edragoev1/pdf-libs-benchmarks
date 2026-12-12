@@ -7,10 +7,13 @@
     <ServerGarbageCollection>false</ServerGarbageCollection>
     <TieredPGO>true</TieredPGO>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <PdfjetDir Condition="'$(PDFJET)' != ''">$(PDFJET)</PdfjetDir>
+    <PdfjetDir Condition="'$(PDFJET)' == ''">../../pdfjet</PdfjetDir>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
-    <!-- PDFjet C# from source, as ~/Projects/pdfjet/benchmarks/common/dotnet does. -->
-    <ProjectReference Include="../../pdfjet/PDFjet.csproj" />
+    <!-- PDFjet C# from source: the folder of the PDFJET environment variable
+         (run.sh sets it), else ~/Projects/pdfjet beside this benchmark. -->
+    <ProjectReference Include="$(PdfjetDir)/PDFjet.csproj" />
   </ItemGroup>
 </Project>

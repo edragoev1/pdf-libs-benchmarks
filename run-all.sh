@@ -1,7 +1,8 @@
 #!/bin/bash
 # The whole benchmark, after a fresh reboot, with PDFjet at its release tag
 # (git describe says v9.1.7, and the results say so): Java (the four
-# libraries), then PDFjet's C#, Go and Swift, one after the other, each as its
+# libraries), then PDFjet's C#, Go, Swift, Rust and WebAssembly (PDFjet.wasm in
+# Node), one after the other, each as its
 # own run.sh does it, then the checks of every PDF. The computer is kept from
 # sleeping while it runs; everything goes to results/overnight-<date>.log.
 #
@@ -45,6 +46,8 @@ echo "Kernel: $(uname -r)"
 echo "Memory: $(free -g | awk '/^Mem:/ {print $2}') GB; the JVMs run with their default heap, the same for all four"
 echo "Java: $(java -version 2>&1 | head -1)"
 echo "Fonts: ${FONTS:+every library reads the .$FONTS files}${FONTS:-PDFjet reads the .otf files, the others the .ttf (FONTS=otf or FONTS=ttf for one format for all)}"
+echo "PDFjet for Rust: $(git -C ../pdfjet-rust describe --tags --always --dirty), $(git -C ../pdfjet-rust log --oneline -1 | cat)"
+echo "PDFjet.wasm: @pdfjet/core $(sed -n 's/.*"@pdfjet\/core": "\(.*\)".*/\1/p' wasm/package.json), Node $(node --version)"
 echo "Libraries: $(ls java/lib | grep -E '^(pdfbox|kernel|layout|openpdf)-[0-9]' | tr '\n' ' ')"
 exec_inhibited() {
     status=0
@@ -53,6 +56,8 @@ exec_inhibited() {
     run "dotnet" bash -c 'cd dotnet && ./run.sh'
     run "go" bash -c 'cd go && ./run.sh'
     run "swift" bash -c 'cd swift && ./run.sh'
+    run "rust" bash -c 'cd rust && ./run.sh'
+    run "wasm" bash -c 'cd wasm && ./run.sh'
     run "ports check" ./ports-check.sh
     return $status
 }

@@ -1,0 +1,13 @@
+[package]
+name = "fairbench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# PDFjet for Rust from source: ~/Projects/pdfjet-rust beside this benchmark
+# (run.sh records its tag and commit), its native API, as ../go does PDFjet Go
+[dependencies]
+pdfjet = { path = "../../pdfjet-rust" }
+
+[profile.release]
+debug = false

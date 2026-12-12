@@ -11,3 +11,6 @@ go/fairbench
 *.png
 !images/*.png
 __pycache__/
+rust/target/
+rust/fairbench
+wasm/node_modules/

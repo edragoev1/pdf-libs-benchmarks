@@ -46,6 +46,24 @@ documents the same way; the text is generated, so no data file is needed.
   other three do none, and PDFBox 3 does it on every showText by default, a
   cost that grows with the font's ligature tables. Turned off as a PDFBox
   user who wants speed does (5 November 2026).
+- PDFjet for Rust and PDFjet.wasm (12 December 2026), beside PDFjet's other
+  versions, never among the four libraries' results:
+  - **Rust** draws with the crate's own API, as the other ports do: TextLine,
+    TextFrame, Table, BigTable, Image and SvgImage. It has no TextFlow, so
+    the report flows its frames over the pages in the program itself, as
+    TextFlow does. It always tags its PDFs: the lighter of its two modes,
+    PDF/UA-1 without PDF/A, so each PDF carries a structure tree the other
+    programs' do not (the statement's 3,600 cells make it about ten times
+    larger). Its allocations are counted by a global allocator.
+  - **PDFjet.wasm** is the package `@pdfjet/core` of npm, Rust compiled to
+    WebAssembly, run in Node. Its API is a document of JSON, laid out by the
+    engine: headings, paragraphs, a table, images, columns, a footer, in the
+    SPEC's fonts, sizes, margins and gaps, but not at the SPEC's points, so
+    its pages are near the others' and not the same (the statement's rows
+    are roomier, 15 pages). Every PDF it makes is PDF/UA-1 and PDF/A-3a. It
+    has no statement-table (its one long table is BigTable), and no figure
+    of the memory allocated (as Swift). Its first document includes loading
+    the module.
 
 ## invoice (1 page)
 

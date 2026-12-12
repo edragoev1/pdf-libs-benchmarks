@@ -12,7 +12,14 @@
 set -eo pipefail
 cd "$(dirname "$0")"
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
-go build -o fairbench .
+# PDFjet from the folder of PDFJET: go.mod's replace pointed there, in a
+# copy of go.mod and go.sum, so that the files of this folder stay as they are
+MOD=$(mktemp -d)
+trap 'rm -rf "$MOD"' EXIT
+cp go.mod "$MOD/go.mod"
+cp go.sum "$MOD/go.sum" 2>/dev/null || true
+go mod edit -modfile="$MOD/go.mod" -replace "github.com/edragoev1/pdfjet/v9=$(cd "$PDFJET" && pwd)"
+go build -modfile="$MOD/go.mod" -o fairbench .
 mkdir -p results render out-plex out-noto
 (cd "$PDFJET" && git log --oneline -1 | cat) > results/pdfjet-commit.txt
 (cd "$PDFJET" && git describe --tags --always) > results/pdfjet-version.txt

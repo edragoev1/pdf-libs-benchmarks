@@ -12,6 +12,7 @@
 set -eo pipefail
 cd "$(dirname "$0")"
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
+export PDFJET
 # .NET 10, the current long-term release (the fairness review and the owner,
 # 5 November 2026; .NET 8 before): its SDK at /opt/dotnet-v10, else DOTNET
 DOTNET=${DOTNET:-/opt/dotnet-v10/dotnet}

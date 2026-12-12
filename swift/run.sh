@@ -12,6 +12,7 @@
 set -eo pipefail
 cd "$(dirname "$0")"
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
+export PDFJET
 swift build -c release
 mkdir -p results render out-plex out-noto
 (cd "$PDFJET" && git log --oneline -1 | cat) > results/pdfjet-commit.txt
