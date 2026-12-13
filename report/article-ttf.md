@@ -53,9 +53,9 @@ numbers right, a rule under each row, the header again on each new page,
 and the page numbers in a second pass once the pages are counted.*
 
 \*\* That code is the benchmark's, not PDFBox's: a small table, text flow
-and page numbering of its own, written for these documents. Without it
-PDFBox cannot make them, so its figures are of PDFBox and that code. They
-are shown in the tables and charts, marked \*\*, and not ranked.
+and page numbering of its own, written for these documents, which does not
+come with PDFBox. Its figures are of PDFBox and that code; they are marked
+\*\* in the tables and charts, and ranked as the others'.
 
 *\* PDFjet does not shape these scripts itself. Your program shapes the text
 with a text engine (Java's and Apple's are built in; HarfBuzz or go-text in
@@ -270,7 +270,7 @@ Node, shown with them but not ranked against them.
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
-\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), so its figures are of PDFBox and that code. They are shown, not ranked.
+\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 
 ### Time per document, Noto Sans
 
@@ -287,7 +287,7 @@ With Noto Sans, a large font, ms (the letters: the batch of 1,000, s):
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
-\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), so its figures are of PDFBox and that code. They are shown, not ranked.
+\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 
 ### The size of the PDFs
 
@@ -302,7 +302,7 @@ The size of the PDFs, KB:
 | multilingual | **22** | 30 | 25 | 26 | 26 | 27 | 28 | 35 | 37 |
 | one letter | **11** | 17 | 15 | 15 | 15 | 15 | 15 | 22 | 24 |
 
-\*\* Ranked in this table: PDFBox's files are small through its own writer, the object streams it writes by default.
+\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 
 ### Memory allocated per document
 
@@ -320,7 +320,7 @@ allocation of the process; Node does not count the memory of WebAssembly:
 | multilingual | 1.8 | 1.8 | **0.6** | 1.0 | 1.0 | 1.3 | 2.8 | 1.1 | — |
 | one letter | 1.4 | 2.4 | **0.5** | 1.0 | 0.9 | 1.5 | 2.7 | 0.9 | — |
 
-\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), so its figures are of PDFBox and that code. They are shown, not ranked.
+\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 
 ### The first PDF of a process
 
@@ -342,7 +342,7 @@ or a desktop app on its first export, ms; then the peak memory of the whole proc
 | the notice, peak memory, MB | 79 | 85 | 71 | **54** | 44 | 9 | 29 | 6 | 90 |
 | the first letter, peak memory, MB | 107 | 133 | 151 | **54** | 44 | 9 | 29 | 6 | 89 |
 
-\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), so its figures are of PDFBox and that code. They are shown, not ranked.
+\*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 
 ### Lines of code
 
@@ -352,13 +352,13 @@ wrapping), counted in the total:
 
 | | invoice | statement | report | letters | multilingual | helpers | total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| PDFBox \*\* | 28 | 26 | 53 | 34 | 24 | 91 | 256 |
-| iText | 39 | **30** | **22** | **17** | **17** | 45 | 170 |
+| PDFBox \*\* | **28** | **26** | 53 | 34 | 24 | 91 | 256 |
+| iText | 39 | 30 | **22** | **17** | **17** | 45 | 170 |
 | OpenPDF | 57 | 37 | 32 | 32 | 23 | 65 | 246 |
-| PDFjet Java | **31** | 32 | 32 | 20 | **17** | **37** | **169** |
+| PDFjet Java | 31 | 32 | 32 | 20 | **17** | **37** | **169** |
 | PDFjet C# | 32 | 32 | 32 | 20 | 17 | 35 | 168 |
 | PDFjet Go | 37 | 36 | 38 | 27 | 22 | 35 | 195 |
 | PDFjet Swift | 29 | 27 | 31 | 18 | 15 | 45 | 165 |
 
-\*\* PDFBox has no table, text wrapping or page flow: the lines that lay out its pages (rows, word wrapping, page breaks, page numbers) are among its helpers, which a task's column does not count. It is shown, not ranked.
+\*\* PDFBox has no table, text wrapping or page flow: the lines that lay out its pages (rows, word wrapping, page breaks, page numbers), the benchmark's own code that does not come with PDFBox, are among its helpers, which a task's column does not count.
 

@@ -144,7 +144,7 @@ public class Report {
                 .setLocation(M, y).drawOn(page);
         if (charts.stream().anyMatch(line -> line.contains("PDFBox **="))) {
             y += 14f;
-            new TextLine(semi, "PDFBox ** has no table, text wrapping or page flow: its pages are laid out by the benchmark's own code, so it is shown and not ranked.").setTextColor(INK)
+            new TextLine(semi, "PDFBox ** has no table, text wrapping or page flow: its pages are laid out by the benchmark's own code, which does not come with PDFBox.").setTextColor(INK)
                     .setLocation(M, y).drawOn(page);
         }
         return y;
@@ -224,9 +224,7 @@ public class Report {
                 String[] part = fields[i].split("=", 4);
                 chart.add(part[0], Float.parseFloat(part[1]));
                 float unrounded = Float.parseFloat(part[3]);
-                // A bar whose name ends in ** (PDFBox, laid out by the
-                // benchmark's own code) is shown and not ranked
-                if (unrounded < bestValue && !part[0].endsWith("**")) {
+                if (unrounded < bestValue) {
                     bestValue = unrounded;
                     best = i - 2;
                 }

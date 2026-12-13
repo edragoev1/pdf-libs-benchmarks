@@ -27,10 +27,12 @@ LIB_NAMES = ["PDFBox \\*\\*", "iText", "OpenPDF", "PDFjet"]
 # them but not ranked against them
 ALL = LIBS + ["pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
 # PDFBox has no layout of its own: its programs lay out the pages with the
-# benchmark's own code, a small BigTable and TextFlow of their own, so its
-# figures are shown with a double asterisk and not ranked (the owner, 12
-# December 2026)
-UNRANKED = {"pdfbox"}
+# benchmark's own code, a small BigTable and TextFlow of their own. Its
+# figures are ranked as the others', with a double asterisk that says so
+# (the owner, 12 December 2026); a library put in UNRANKED would be shown and
+# not ranked
+UNRANKED = set()
+MARKED = {"pdfbox"}
 ALL_NAMES = ["PDFBox \\*\\*", "iText", "OpenPDF", "PDFjet Java", "PDFjet C#", "PDFjet Go", "PDFjet Swift", "PDFjet Rust",
              "PDFjet.wasm"]
 RANKED = 4
@@ -148,8 +150,8 @@ def unranked(libs):
 def pdfbox_note(libs):
     """The note of PDFBox's double asterisk, under a table that has it."""
     return ("\n\n\\*\\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with"
-            " the benchmark's own code (rows, word wrapping, page breaks, page numbers), so its figures are"
-            " of PDFBox and that code. They are shown, not ranked.") if UNRANKED & set(libs) else ""
+            " the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come"
+            " with PDFBox.") if MARKED & set(libs) else ""
 
 
 def time_value(s, seconds):
@@ -202,11 +204,7 @@ def sizes(libs, names):
         if all(v is None for v in values):
             continue
         out.append(row(label, values, RANKED))
-    # PDFBox is ranked here: its files are small through its own writer, the
-    # object streams it writes by default, not through the benchmark's code
-    # (the owner, 12 December 2026)
-    return "\n".join(out) + ("\n\n\\*\\* Ranked in this table: PDFBox's files are small through its own"
-                             " writer, the object streams it writes by default." if UNRANKED & set(libs) else "")
+    return "\n".join(out) + pdfbox_note(libs)
 
 
 def first_pdf(libs, names):
@@ -248,16 +246,15 @@ def lines_of_code():
             rows[fields[0]] = fields[1:]
     order = [("PDFBox", "PDFBox \\*\\*"), ("IText", "iText"), ("OpenPDF", "OpenPDF"), ("PDFjet", "PDFjet Java"),
              ("C#", "PDFjet C#"), ("Go", "PDFjet Go"), ("Swift", "PDFjet Swift")]
-    # The fewest lines of each column, among the Java libraries but PDFBox, in
-    # bold
+    # The fewest lines of each column, among the four Java libraries, in bold
     columns = len(rows["PDFjet"])
-    fewest = [min(int(rows[key][c]) for key, _ in order[1:RANKED]) for c in range(columns)]
+    fewest = [min(int(rows[key][c]) for key, _ in order[:RANKED]) for c in range(columns)]
     for i, (key, name) in enumerate(order):
-        cells = ["**%s**" % v if 0 < i < RANKED and int(v) == fewest[c] else v for c, v in enumerate(rows[key])]
+        cells = ["**%s**" % v if i < RANKED and int(v) == fewest[c] else v for c, v in enumerate(rows[key])]
         out.append("| %s | %s |" % (name, " | ".join(cells)))
     out.append("\n\\*\\* PDFBox has no table, text wrapping or page flow: the lines that lay out its pages"
-               " (rows, word wrapping, page breaks, page numbers) are among its helpers, which a task's column"
-               " does not count. It is shown, not ranked.")
+               " (rows, word wrapping, page breaks, page numbers), the benchmark's own code that does not come"
+               " with PDFBox, are among its helpers, which a task's column does not count.")
     return "\n".join(out)
 
 
@@ -287,8 +284,7 @@ def charts(path):
         # The value as the label shows it, so that the chart and the table
         # show the same figure
         # and the value itself last, which picks the best when two round alike
-        # PDFBox's name with its double asterisk, unescaped: a name ending in
-        # ** is shown and not ranked by the charts
+        # PDFBox's name with its double asterisk, unescaped
         lines.append("|".join([title, unit] + ["%s=%s=%s=%r" % (n.replace("\\*", "*"), l.replace(" \\*", "").replace(",", ""),
                                                                  l, v)
                                                for n, v, l in values]))
@@ -309,12 +305,9 @@ def charts(path):
     def caption(header, note):
         lines.append("#caption|%s|%s" % (header, note))
 
-    def libs_chart(title, unit, task, font, key, seconds=False, digits=1, ranked=False):
+    def libs_chart(title, unit, task, font, key, seconds=False, digits=1):
         values = []
         for lib, name in zip(LIBS, LIB_NAMES):
-            # Ranked: PDFBox without its double asterisk, the size of its
-            # files being its own writer's
-            name = name.replace(" \\*\\*", "") if ranked else name
             s = stat(lib, font, task)
             if key == "ms":
                 v = time_value(s, seconds)
@@ -340,12 +333,11 @@ def charts(path):
                                  ("svgletters", "1,000 letters, SVG logo", True)]:
         libs_chart(title, "warm, s" if seconds else "warm, ms", task, "noto", "ms", seconds)
     page("The size of the PDFs and memory")
-    caption("The size of the PDFs", "These tests use IBM Plex Sans. PDFBox is ranked here, for its own object"
-            " streams.")
+    caption("The size of the PDFs", "These tests use IBM Plex Sans.")
     for task, title in [("invoice", "Size, the invoice"), ("statement", "Size, the statement"),
                         ("report", "Size, the report"), ("multilingual", "Size, the notice"),
                         ("svgletters", "Size, one letter")]:
-        libs_chart(title, "KB", task, "plex", "kb", ranked=True)
+        libs_chart(title, "KB", task, "plex", "kb")
     caption("Memory allocated per document", "These tests use IBM Plex Sans.")
     for task, title in [("invoice", "Memory, the invoice"), ("statement", "Memory, the statement"),
                         ("report", "Memory, the report"), ("multilingual", "Memory, the notice"),

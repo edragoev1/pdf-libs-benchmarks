@@ -162,7 +162,7 @@ def markdown(text):
 
 # Under "Lower is better" on a page with PDFBox's charts
 PDFBOX_NOTE = ("<br>PDFBox ** has no table, text wrapping or page flow: its pages are laid out by the benchmark's own"
-               " code, so it is shown and not ranked.")
+               " code, which does not come with PDFBox.")
 
 
 def chart(line):
@@ -176,9 +176,7 @@ def chart(line):
         label = b[2].split(" ")[0]
         if "." in label:
             digits = max(digits, len(label) - label.index(".") - 1)
-    # A bar whose name ends in ** (PDFBox, laid out by the benchmark's own
-    # code) is shown and not ranked
-    best = min((i for i in range(len(bars)) if not bars[i][0].endswith("**")), key=lambda i: float(bars[i][3]))
+    best = min(range(len(bars)), key=lambda i: float(bars[i][3]))
     top = max(float(b[1]) for b in bars) or 1
     rows = []
     for i, (name, value, _, _) in enumerate(bars):

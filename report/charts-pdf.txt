@@ -11,12 +11,12 @@ Report, Noto Sans|warm, ms|PDFBox **=149.1=149.1=149.14|iText=28.5=28.5=28.49|Op
 Multilingual, Noto Sans|warm, ms|PDFBox **=1.7=1.7=1.68|iText=4.2=4.2=4.15|OpenPDF=2.0=2.0=2.02|PDFjet=1.2=1.2=1.17
 1,000 letters, SVG logo|warm, s|PDFBox **=1.24=1.24=1.23837|iText=3.09=3.09=3.0914|OpenPDF=1.84=1.84=1.83715|PDFjet=1.00=1.00=0.99814
 #page|The size of the PDFs and memory
-#caption|The size of the PDFs|These tests use IBM Plex Sans. PDFBox is ranked here, for its own object streams.
-Size, the invoice|KB|PDFBox=19=19=18.66|iText=24=24=24.086|OpenPDF=22=22=22.166|PDFjet=17=17=17.355
-Size, the statement|KB|PDFBox=42=42=42.468|iText=62=62=61.988|OpenPDF=59=59=58.516|PDFjet=40=40=40.33
-Size, the report|KB|PDFBox=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.566|PDFjet=1816=1,816=1815.77
-Size, the notice|KB|PDFBox=22=22=21.922|iText=30=30=30.162|OpenPDF=25=25=25.461|PDFjet=19=19=18.96
-Size, one letter|KB|PDFBox=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=14.527|PDFjet=12=12=11.549
+#caption|The size of the PDFs|These tests use IBM Plex Sans.
+Size, the invoice|KB|PDFBox **=19=19=18.66|iText=24=24=24.086|OpenPDF=22=22=22.166|PDFjet=17=17=17.355
+Size, the statement|KB|PDFBox **=42=42=42.468|iText=62=62=61.988|OpenPDF=59=59=58.516|PDFjet=40=40=40.33
+Size, the report|KB|PDFBox **=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.566|PDFjet=1816=1,816=1815.77
+Size, the notice|KB|PDFBox **=22=22=21.922|iText=30=30=30.162|OpenPDF=25=25=25.461|PDFjet=19=19=18.96
+Size, one letter|KB|PDFBox **=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=14.527|PDFjet=12=12=11.549
 #caption|Memory allocated per document|These tests use IBM Plex Sans.
 Memory, the invoice|MB allocated|PDFBox **=1.5=1.5=1.490024|iText=3.6=3.6=3.615944|OpenPDF=2.2=2.2=2.15068|PDFjet=1.2=1.2=1.21076
 Memory, the statement|MB allocated|PDFBox **=5.6=5.6=5.64444|iText=71.4=71.4=71.35316|OpenPDF=56.0=56.0=56.04692|PDFjet=2.7=2.7=2.67676
@@ -37,12 +37,12 @@ Report, Noto Sans|warm, ms|PDFBox **=182.3=182.3=182.34|iText=33.0=33.0 \*=33.04
 Multilingual, Noto Sans|warm, ms|PDFBox **=31.9=31.9=31.92|iText=7.7=7.7=7.71|OpenPDF=5.5=5.5=5.48|PDFjet=1.2=1.2=1.17
 1,000 letters, SVG logo|warm, s|PDFBox **=32.33=32.33=32.33251|iText=7.53=7.53=7.53206|OpenPDF=5.17=5.17=5.16743|PDFjet=1.00=1.00=0.99814
 #page|Every library on the .otf files: the size of the PDFs and memory
-#caption|The size of the PDFs|These tests use IBM Plex Sans. PDFBox is ranked here, for its own object streams.
-Size, the invoice|KB|PDFBox=177=177=177.027|iText=39=39=38.708|OpenPDF=29=29=29.085|PDFjet=17=17=17.355
-Size, the statement|KB|PDFBox=205=205=204.985|iText=78=78=78.012|OpenPDF=66=66=65.747|PDFjet=40=40=40.33
-Size, the report|KB|PDFBox=1977=1,977=1976.685|iText=1840=1,840=1840.03|OpenPDF=1824=1,824=1823.655|PDFjet=1816=1,816=1815.77
-Size, the notice|KB|PDFBox=173=173=173.381|iText=39=39=38.961|OpenPDF=30=30=30.499|PDFjet=19=19=18.96
-Size, one letter|KB|PDFBox=174=174=173.605|iText=33=33=33.23|OpenPDF=22=22=21.758|PDFjet=12=12=11.549
+#caption|The size of the PDFs|These tests use IBM Plex Sans.
+Size, the invoice|KB|PDFBox **=177=177=177.027|iText=39=39=38.708|OpenPDF=29=29=29.085|PDFjet=17=17=17.355
+Size, the statement|KB|PDFBox **=205=205=204.985|iText=78=78=78.012|OpenPDF=66=66=65.747|PDFjet=40=40=40.33
+Size, the report|KB|PDFBox **=1977=1,977=1976.685|iText=1840=1,840=1840.03|OpenPDF=1824=1,824=1823.655|PDFjet=1816=1,816=1815.77
+Size, the notice|KB|PDFBox **=173=173=173.381|iText=39=39=38.961|OpenPDF=30=30=30.499|PDFjet=19=19=18.96
+Size, one letter|KB|PDFBox **=174=174=173.605|iText=33=33=33.23|OpenPDF=22=22=21.758|PDFjet=12=12=11.549
 #caption|Memory allocated per document|These tests use IBM Plex Sans.
 Memory, the invoice|MB allocated|PDFBox **=2.6=2.6=2.570008|iText=4.0=4.0=3.956016|OpenPDF=2.5=2.5=2.523408|PDFjet=1.2=1.2=1.21076
 Memory, the statement|MB allocated|PDFBox **=7.1=7.1=7.084064|iText=71.8=71.8=71.836944|OpenPDF=56.4=56.4=56.426104|PDFjet=2.7=2.7=2.67676
@@ -63,12 +63,12 @@ Report, Noto Sans|warm, ms|PDFBox **=149.1=149.1=149.14|iText=28.5=28.5=28.49|Op
 Multilingual, Noto Sans|warm, ms|PDFBox **=1.7=1.7=1.68|iText=4.2=4.2=4.15|OpenPDF=2.0=2.0=2.02|PDFjet=1.2=1.2=1.17
 1,000 letters, SVG logo|warm, s|PDFBox **=1.24=1.24=1.23837|iText=3.09=3.09=3.0914|OpenPDF=1.84=1.84=1.83715|PDFjet=0.84=0.84=0.8439500000000001
 #page|Every library on the .ttf files: the size of the PDFs and memory
-#caption|The size of the PDFs|These tests use IBM Plex Sans. PDFBox is ranked here, for its own object streams.
-Size, the invoice|KB|PDFBox=19=19=18.66|iText=24=24=24.086|OpenPDF=22=22=22.166|PDFjet=22=22=22.026
-Size, the statement|KB|PDFBox=42=42=42.468|iText=62=62=61.988|OpenPDF=59=59=58.516|PDFjet=44=44=43.906
-Size, the report|KB|PDFBox=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.566|PDFjet=1820=1,820=1820.177
-Size, the notice|KB|PDFBox=22=22=21.922|iText=30=30=30.162|OpenPDF=25=25=25.461|PDFjet=26=26=26.213
-Size, one letter|KB|PDFBox=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=14.527|PDFjet=15=15=14.672
+#caption|The size of the PDFs|These tests use IBM Plex Sans.
+Size, the invoice|KB|PDFBox **=19=19=18.66|iText=24=24=24.086|OpenPDF=22=22=22.166|PDFjet=22=22=22.026
+Size, the statement|KB|PDFBox **=42=42=42.468|iText=62=62=61.988|OpenPDF=59=59=58.516|PDFjet=44=44=43.906
+Size, the report|KB|PDFBox **=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.566|PDFjet=1820=1,820=1820.177
+Size, the notice|KB|PDFBox **=22=22=21.922|iText=30=30=30.162|OpenPDF=25=25=25.461|PDFjet=26=26=26.213
+Size, one letter|KB|PDFBox **=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=14.527|PDFjet=15=15=14.672
 #caption|Memory allocated per document|These tests use IBM Plex Sans.
 Memory, the invoice|MB allocated|PDFBox **=1.5=1.5=1.490024|iText=3.6=3.6=3.615944|OpenPDF=2.2=2.2=2.15068|PDFjet=1.0=1.0=0.98208
 Memory, the statement|MB allocated|PDFBox **=5.6=5.6=5.64444|iText=71.4=71.4=71.35316|OpenPDF=56.0=56.0=56.04692|PDFjet=2.4=2.4=2.409104
