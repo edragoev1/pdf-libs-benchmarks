@@ -145,6 +145,11 @@ Check strings: "Transaction 600", the final balance, "Page N of N".
 - PDFjet (every port, Java too): TextFrame for the flowing paragraphs, 6 pt
   between paragraphs, headings as TextLine; the other libraries their own
   flowing layout (iText and OpenPDF Document), PDFBox by hand.
+- PDFBox has no table, text wrapping or page flow, so its programs lay out
+  every document with the benchmark's own code (its row, wrap and footers
+  helpers): its figures are of PDFBox and that code, not of a PDFBox
+  feature. They are shown, marked \*\*, and never ranked: not in bold in a
+  table, not in navy in a chart (the owner, 12 December 2026).
 - Statement footers, every library: baseline 30 pt from the bottom of the
   page; the table stops 50 pt from the bottom.
 

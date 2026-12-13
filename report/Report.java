@@ -128,8 +128,7 @@ public class Report {
         intro.add(ask);
         TextFrame frame = new TextFrame(intro).setLocation(M, M + 31f).setWidth(TW).setParagraphGap(5f);
         frame.drawOn(page);
-        float below = frame.getTextBottom() + 16f;
-        lowerIsBetter(page, semi, below);
+        float below = lowerIsBetter(page, semi, frame.getTextBottom() + 16f, charts);
 
         // The libraries, their versions and licenses, are in the article's
         // table of them: the first page has the room for who wrote it instead
@@ -137,10 +136,18 @@ public class Report {
         return page;
     }
 
-    // The line on every page of charts, in bold, that says how to read them.
-    static void lowerIsBetter(Page page, Font semi, float y) throws Exception {
+    // The line on every page of charts, in bold, that says how to read them,
+    // and on a page with PDFBox's charts the line of its double asterisk; it
+    // returns the baseline of the last line.
+    static float lowerIsBetter(Page page, Font semi, float y, List<String> charts) throws Exception {
         new TextLine(semi, "Lower is better, and the best is in navy. Each chart starts at zero and is scaled to its own largest value.").setTextColor(INK)
                 .setLocation(M, y).drawOn(page);
+        if (charts.stream().anyMatch(line -> line.contains("PDFBox **="))) {
+            y += 14f;
+            new TextLine(semi, "PDFBox ** has no table, text wrapping or page flow: its pages are laid out by the benchmark's own code, so it is shown and not ranked.").setTextColor(INK)
+                    .setLocation(M, y).drawOn(page);
+        }
+        return y;
     }
 
     // A page of more charts, under its heading and the line that says how to
@@ -154,8 +161,8 @@ public class Report {
         page.fillRect(M, M - 6f, 36f, 4f);
         new TextLine(semi, head[1]).setTextColor(INK)
                 .setStructureType(StructElem.H2).setLocation(M, M + 16f).drawOn(page);
-        lowerIsBetter(page, font(pdf, "IBMPlexSans/IBMPlexSans-SemiBold.otf", 10f), M + 36f);
-        drawCharts(pdf, page, charts.subList(1, charts.size()), M + 50f);
+        float below = lowerIsBetter(page, font(pdf, "IBMPlexSans/IBMPlexSans-SemiBold.otf", 10f), M + 36f, charts);
+        drawCharts(pdf, page, charts.subList(1, charts.size()), below + 14f);
         return page;
     }
 
@@ -217,7 +224,9 @@ public class Report {
                 String[] part = fields[i].split("=", 4);
                 chart.add(part[0], Float.parseFloat(part[1]));
                 float unrounded = Float.parseFloat(part[3]);
-                if (unrounded < bestValue) {
+                // A bar whose name ends in ** (PDFBox, laid out by the
+                // benchmark's own code) is shown and not ranked
+                if (unrounded < bestValue && !part[0].endsWith("**")) {
                     bestValue = unrounded;
                     best = i - 2;
                 }

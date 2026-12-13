@@ -160,6 +160,11 @@ def markdown(text):
     return "\n".join(out)
 
 
+# Under "Lower is better" on a page with PDFBox's charts
+PDFBOX_NOTE = ("<br>PDFBox ** has no table, text wrapping or page flow: its pages are laid out by the benchmark's own"
+               " code, so it is shown and not ranked.")
+
+
 def chart(line):
     """A bar chart of a line of charts.txt, "title|unit|name=value=label=unrounded|...",
     the best, the lowest before rounding, in navy, the bars to the scale of the largest."""
@@ -171,7 +176,9 @@ def chart(line):
         label = b[2].split(" ")[0]
         if "." in label:
             digits = max(digits, len(label) - label.index(".") - 1)
-    best = min(range(len(bars)), key=lambda i: float(bars[i][3]))
+    # A bar whose name ends in ** (PDFBox, laid out by the benchmark's own
+    # code) is shown and not ranked
+    best = min((i for i in range(len(bars)) if not bars[i][0].endswith("**")), key=lambda i: float(bars[i][3]))
     top = max(float(b[1]) for b in bars) or 1
     rows = []
     for i, (name, value, _, _) in enumerate(bars):
@@ -285,11 +292,13 @@ def build(article_file, charts_file, views):
             "of every figure are further down this page.</p>",
             "<p class=\"author\">%s</p>" % inline(plain(author)), "<p>%s</p>" % inline(plain(ask)),
             switch(views) if len(views) > 1 else "",
-            '<p class="how">Lower is better, and the best is in navy. Each chart starts at zero and is scaled to its own largest value.</p>', charts(groups[0])]
+            '<p class="how">Lower is better, and the best is in navy. Each chart starts at zero and is scaled to its own largest value.%s</p>' % PDFBOX_NOTE,
+            charts(groups[0])]
     for group in groups[1:]:
         heading = group[0].split("|", 1)[1]
         page += ['<section><h2>%s</h2>' % html.escape(heading),
-                 '<p class="how">Lower is better, and the best is in navy. Each chart starts at zero and is scaled to its own largest value.</p>', charts(group[1:]), "</section>"]
+                 '<p class="how">Lower is better, and the best is in navy. Each chart starts at zero and is scaled to its own largest value.%s</p>'
+                 % (PDFBOX_NOTE if any("PDFBox **=" in line for line in group) else ""), charts(group[1:]), "</section>"]
     page += ['<div class="article">', markdown(text), "</div>",
              '<footer>The same results as the PDF report, made from the same files by make-html.py. '
              'Everything needed to check them is in <a href="https://%s">%s</a>.</footer>' % (REPOSITORY, REPOSITORY),
