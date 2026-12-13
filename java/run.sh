@@ -16,12 +16,12 @@ PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
 export PDFJET
 LIBS="PDFjetFair ITextFair OpenPDFFair PDFBoxFair"
 
-# The libraries, at their latest releases on Maven Central (25 October 2026),
+# The libraries, at their latest releases on Maven Central (13 December 2026),
 # and for the letters with an SVG logo the modules they need to draw SVG, at
 # their latest releases (26 October 2026): iText's svg module, Apache Batik,
 # and for PDFBox the pdfbox-graphics2d bridge.
-IT=9.8.0
-OP=3.0.5
+IT=9.8.1
+OP=4.0.1
 BOX=3.0.8
 mkdir -p lib
 M=https://repo1.maven.org/maven2
@@ -30,9 +30,9 @@ for j in com/itextpdf/kernel/$IT/kernel-$IT.jar \
          com/itextpdf/io/$IT/io-$IT.jar \
          com/itextpdf/commons/$IT/commons-$IT.jar \
          com/itextpdf/bouncy-castle-connector/$IT/bouncy-castle-connector-$IT.jar \
-         com/fasterxml/jackson/core/jackson-databind/2.22.1/jackson-databind-2.22.1.jar \
-         com/fasterxml/jackson/core/jackson-core/2.22.1/jackson-core-2.22.1.jar \
-         com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar \
+         com/fasterxml/jackson/core/jackson-databind/2.23.1/jackson-databind-2.23.1.jar \
+         com/fasterxml/jackson/core/jackson-core/2.23.1/jackson-core-2.23.1.jar \
+         com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar \
          org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar \
          org/slf4j/slf4j-nop/2.0.17/slf4j-nop-2.0.17.jar \
          com/github/librepdf/openpdf/$OP/openpdf-$OP.jar \

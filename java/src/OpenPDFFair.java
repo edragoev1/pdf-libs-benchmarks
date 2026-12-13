@@ -25,7 +25,7 @@ import org.openpdf.text.pdf.PdfPageEventHelper;
 import org.openpdf.text.pdf.PdfTemplate;
 import org.openpdf.text.pdf.PdfWriter;
 
-// OpenPDF 3: Document, Paragraph, PdfPTable (header row repeated; the
+// OpenPDF 4: Document, Paragraph, PdfPTable (header row repeated; the
 // statement added incomplete every 50 rows, as OpenPDF documents it for big
 // tables), Image (scaleToFit for the photos). The running footers are a
 // PdfPageEventHelper; "of N" is a PdfTemplate drawn on every page and
@@ -38,6 +38,14 @@ public class OpenPDFFair extends Common {
     }
 
     // task helpers
+    // No glyph substitution (GSUB), as PDFBox and PDFjet do none here:
+    // OpenPDF 4 turns glyph substitution (ccmp, locl, rlig, liga, clig, calt) on by
+    // default, in plain Java; turned off as PDFBox's is (SPEC.md), for the
+    // same work (13 December 2026, OpenPDF 4.0.1).
+    static void noGsub(Document doc) {
+        doc.setGlyphSubstitutionEnabled(false);
+    }
+
     static BaseFont font(byte[] bytes, String name) throws Exception {
         return BaseFont.createFont(name, BaseFont.IDENTITY_H, BaseFont.EMBEDDED, true, bytes, null);
     }
@@ -122,6 +130,7 @@ public class OpenPDFFair extends Common {
     @Override byte[] invoice() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.LETTER, M, M, M, M);
+        noGsub(doc);
         PdfWriter writer = PdfWriter.getInstance(doc, buf);
         doc.open();
         BaseFont regularBase = font(REGULAR, "Regular" + fontFormat);
@@ -186,6 +195,7 @@ public class OpenPDFFair extends Common {
     @Override byte[] statement() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.LETTER, M, M, M, M);
+        noGsub(doc);
         PdfWriter writer = PdfWriter.getInstance(doc, buf);
         BaseFont regularBase = font(REGULAR, "Regular" + fontFormat);
         BaseFont boldBase = font(BOLD, "Bold" + fontFormat);
@@ -227,6 +237,7 @@ public class OpenPDFFair extends Common {
     @Override byte[] report() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.LETTER, M, M, M, M);
+        noGsub(doc);
         PdfWriter writer = PdfWriter.getInstance(doc, buf);
         // An image that does not fit goes to the next page, and the text after
         // it stays after it (OpenPDF's default moves the text up before it).
@@ -264,6 +275,7 @@ public class OpenPDFFair extends Common {
     @Override byte[] letter(int n) throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.LETTER, M, M, M, M);
+        noGsub(doc);
         PdfWriter.getInstance(doc, buf);
         doc.open();
         Font body = new Font(font(REGULAR, "Regular" + fontFormat), BODY);
@@ -292,6 +304,7 @@ public class OpenPDFFair extends Common {
     @Override byte[] multilingual() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.LETTER, M, M, M, M);
+        noGsub(doc);
         PdfWriter.getInstance(doc, buf);
         BaseFont regularBase = font(REGULAR, "Regular" + fontFormat);
         BaseFont boldBase = font(BOLD, "Bold" + fontFormat);
@@ -321,6 +334,7 @@ public class OpenPDFFair extends Common {
     @Override byte[] svgLetter(int n) throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
         Document doc = new Document(PageSize.LETTER, M, M, M, M);
+        noGsub(doc);
         PdfWriter writer = PdfWriter.getInstance(doc, buf);
         doc.open();
         Font body = new Font(font(REGULAR, "Regular" + fontFormat), BODY);

@@ -1,5 +1,5 @@
 rustc 1.99.0 (b940084d7 2026-09-28)
-PDFjet v1.0.9-1-g3cffbf5, 3cffbf5 TextFrame: the empty line takes a larger paragraph's extra; set_paragraph_gap
+PDFjet v1.0.9-4-g16a35b3, 16a35b3 TextFrame: with set_paragraph_gap, the gap is from the text in any font and size
 cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
-2026-12-12T16:41:27-05:00
-2026-12-12T16:43:37-05:00
+2026-12-13T09:07:27-05:00
+2026-12-13T09:09:38-05:00

@@ -1,50 +1,50 @@
-4 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8980
-4 pdfjet-rust plex first report median-ms 8.14 bytes 1846332
-2 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6120
-2 pdfjet-rust plex first multilingual median-ms 1.00 bytes 27462
-1 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7300
-1 pdfjet-rust plex first statement median-ms 5.30 bytes 402965
-4 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6376
-4 pdfjet-rust plex first invoice median-ms 1.91 bytes 32744
-5 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6432
-5 pdfjet-rust plex first invoice median-ms 1.99 bytes 32744
-3 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6184
-3 pdfjet-rust plex first multilingual median-ms 1.01 bytes 27462
-1 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6208
-1 pdfjet-rust plex first multilingual median-ms 1.01 bytes 27462
-3 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6420
-3 pdfjet-rust plex first invoice median-ms 2.18 bytes 32744
-2 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7396
-2 pdfjet-rust plex first statement median-ms 5.56 bytes 402965
-5 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6376
-5 pdfjet-rust plex first multilingual median-ms 1.07 bytes 27462
-4 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6248
-4 pdfjet-rust plex first svgletters median-ms 1.02 bytes 18759
-4 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7236
-4 pdfjet-rust plex first statement median-ms 5.57 bytes 402965
-2 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6376
-2 pdfjet-rust plex first invoice median-ms 1.96 bytes 32744
-1 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8820
-1 pdfjet-rust plex first report median-ms 8.17 bytes 1846332
-5 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7272
-5 pdfjet-rust plex first statement median-ms 5.49 bytes 402965
-2 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6184
-2 pdfjet-rust plex first svgletters median-ms 0.84 bytes 18759
-3 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7272
-3 pdfjet-rust plex first statement median-ms 5.51 bytes 402965
-5 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8948
-5 pdfjet-rust plex first report median-ms 8.13 bytes 1846332
-3 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8992
-3 pdfjet-rust plex first report median-ms 8.17 bytes 1846332
+2 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7340
+2 pdfjet-rust plex first statement median-ms 5.23 bytes 402395
+4 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7320
+4 pdfjet-rust plex first statement median-ms 5.14 bytes 402395
+5 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6252
+5 pdfjet-rust plex first svgletters median-ms 1.00 bytes 18759
+1 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6536
+1 pdfjet-rust plex first invoice median-ms 2.05 bytes 32744
+3 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7256
+3 pdfjet-rust plex first statement median-ms 5.11 bytes 402395
+2 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 9024
+2 pdfjet-rust plex first report median-ms 7.65 bytes 1846332
+4 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6252
+4 pdfjet-rust plex first multilingual median-ms 1.00 bytes 27462
 3 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6248
-3 pdfjet-rust plex first svgletters median-ms 0.83 bytes 18759
-4 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6184
-4 pdfjet-rust plex first multilingual median-ms 1.01 bytes 27462
-5 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6184
-5 pdfjet-rust plex first svgletters median-ms 0.86 bytes 18759
-1 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6160
+3 pdfjet-rust plex first svgletters median-ms 0.95 bytes 18759
+2 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6184
+2 pdfjet-rust plex first svgletters median-ms 0.83 bytes 18759
+2 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6252
+2 pdfjet-rust plex first multilingual median-ms 1.01 bytes 27462
+4 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6268
+4 pdfjet-rust plex first svgletters median-ms 0.84 bytes 18759
+5 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7212
+5 pdfjet-rust plex first statement median-ms 5.33 bytes 402395
+2 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6328
+2 pdfjet-rust plex first invoice median-ms 1.95 bytes 32744
+1 pdfjet-rust svgletters first-process-wall-s 0.00 max-rss-kb 6252
 1 pdfjet-rust plex first svgletters median-ms 0.84 bytes 18759
-1 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6440
-1 pdfjet-rust plex first invoice median-ms 2.21 bytes 32744
-2 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 9020
-2 pdfjet-rust plex first report median-ms 7.78 bytes 1846332
+1 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 9020
+1 pdfjet-rust plex first report median-ms 7.65 bytes 1846332
+5 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6248
+5 pdfjet-rust plex first multilingual median-ms 1.01 bytes 27462
+4 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6380
+4 pdfjet-rust plex first invoice median-ms 1.96 bytes 32744
+5 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8940
+5 pdfjet-rust plex first report median-ms 7.75 bytes 1846332
+1 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6124
+1 pdfjet-rust plex first multilingual median-ms 1.03 bytes 27462
+3 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6572
+3 pdfjet-rust plex first invoice median-ms 1.94 bytes 32744
+3 pdfjet-rust multilingual first-process-wall-s 0.00 max-rss-kb 6116
+3 pdfjet-rust plex first multilingual median-ms 0.99 bytes 27462
+5 pdfjet-rust invoice first-process-wall-s 0.00 max-rss-kb 6572
+5 pdfjet-rust plex first invoice median-ms 1.92 bytes 32744
+4 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8960
+4 pdfjet-rust plex first report median-ms 7.63 bytes 1846332
+1 pdfjet-rust statement first-process-wall-s 0.00 max-rss-kb 7276
+1 pdfjet-rust plex first statement median-ms 5.07 bytes 402395
+3 pdfjet-rust report first-process-wall-s 0.01 max-rss-kb 8920
+3 pdfjet-rust plex first report median-ms 7.88 bytes 1846332

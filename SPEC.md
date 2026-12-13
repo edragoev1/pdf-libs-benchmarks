@@ -46,6 +46,17 @@ documents the same way; the text is generated, so no data file is needed.
   other three do none, and PDFBox 3 does it on every showText by default, a
   cost that grows with the font's ligature tables. Turned off as a PDFBox
   user who wants speed does (5 November 2026).
+- OpenPDF without glyph substitution (Document.setGlyphSubstitutionEnabled(false)):
+  OpenPDF 4.0.1 substitutes glyphs by default (ccmp, locl, rlig, liga, clig,
+  calt), in plain Java; turned off as PDFBox's is, for the same work
+  (13 December 2026). Its PDFs of these documents are the same with it on,
+  but for the random tags of the subset fonts: it substituted no glyph, in
+  Plex or Noto. PDFjet's ligatures (9.2.5) are off by default.
+- No kerning and no ligatures in any library: iText Core has neither without
+  its commercial pdfCalligraph add-on, so a library that does them would do
+  more work than iText for the same page (the owner, 13 December 2026).
+  PDFjet's kerning is off by default, PDFBox has none, and OpenPDF reads
+  only the old kern table, which neither font here has.
 - PDFjet for Rust and PDFjet.wasm (12 December 2026), beside PDFjet's other
   versions, never among the four libraries' results:
   - **Rust** draws with the crate's own API, as the other ports do: TextLine,

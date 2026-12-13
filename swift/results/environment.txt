@@ -1,5 +1,5 @@
 Swift version 6.4.1 (swift-6.4.1-RELEASE)
-PDFjet harfbuzz/v9.2.5-3-g53877f752, 53877f752 TextFrame: the empty line takes a larger paragraph's extra; setParagraphGap back
+PDFjet v9.2.7, 2ce87fc3b 9.2.7
 cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
-2026-12-12T16:38:01-05:00
-2026-12-12T16:41:26-05:00
+2026-12-13T09:04:02-05:00
+2026-12-13T09:07:27-05:00
