@@ -22,7 +22,8 @@ configuration and run the benchmark again.**
 
 The newest releases on Maven Central on 5 November 2026, and PDFjet 9.2.6
 of 12 December, which keeps a paragraph larger than the text to the lines it
-needs. For the letters
+needs. PDFjet 9.2.7, released the same evening, draws every page of these
+documents the same. For the letters
 with an SVG logo, the modules the others need to draw SVG, each at its
 newest release: iText's svg module 9.8.0, Apache Batik 1.20, and for PDFBox
 the pdfbox-graphics2d bridge 3.0.5.

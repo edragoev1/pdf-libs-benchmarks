@@ -37,7 +37,8 @@ p { margin: 0 0 12px; }
 .chart { background: var(--card); padding: 10px 10px 8px; }
 .chart h4 { font-size: 13px; font-weight: 600; margin: 0; }
 .chart .unit { font-size: 10.5px; color: var(--muted); margin: 0 0 8px; }
-.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center;
+.row span:first-child { white-space: nowrap; }
+.row { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center;
   font-size: 12.5px; color: var(--muted); height: 30px; }
 .track { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .bar { height: 24px; background: var(--bar); min-width: 3px; flex: none; }
@@ -145,7 +146,7 @@ footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule);
 <div class="article">
 <h2>The libraries</h2>
 <div class="table"><table><thead><tr><th>Library</th><th>Version</th><th>License</th><th>Java</th></tr></thead><tbody><tr><td>PDFjet (core)</td><td>9.2.6</td><td>MIT</td><td>8 and later</td></tr><tr><td>Apache PDFBox</td><td>3.0.8</td><td>Apache 2.0</td><td>8 and later</td></tr><tr><td>iText Core</td><td>9.8.0</td><td>AGPL-3.0 or commercial</td><td>8 and later</td></tr><tr><td>OpenPDF</td><td>3.0.5</td><td>LGPL-2.1 or MPL-2.0</td><td>21 and later</td></tr></tbody></table></div>
-<p>The newest releases on Maven Central on 5 November 2026, and PDFjet 9.2.6 of 12 December, which keeps a paragraph larger than the text to the lines it needs. For the letters with an SVG logo, the modules the others need to draw SVG, each at its newest release: iText's svg module 9.8.0, Apache Batik 1.20, and for PDFBox the pdfbox-graphics2d bridge 3.0.5.</p>
+<p>The newest releases on Maven Central on 5 November 2026, and PDFjet 9.2.6 of 12 December, which keeps a paragraph larger than the text to the lines it needs. PDFjet 9.2.7, released the same evening, draws every page of these documents the same. For the letters with an SVG logo, the modules the others need to draw SVG, each at its newest release: iText's svg module 9.8.0, Apache Batik 1.20, and for PDFBox the pdfbox-graphics2d bridge 3.0.5.</p>
 <p>Each library is used the way its own documentation shows: iText's and OpenPDF's <code>Document</code> for flowing text, PDFBox's content streams with lines wrapped by hand, as it has no layout of its own, and PDFjet's TextFrame and Table, BigTable for the statement, and for the report TextFlow. Every program reads the font files from disk once, into memory, and each document makes its fonts from those bytes, as a server would: iText and OpenPDF with their own default caches, PDFBox with its TrueType font parsed once and reused, as its API allows; PDFjet has no font cache and parses the bytes for each document. We ran iText both with its font cache and without it: without it, iText takes 1 to 5 ms more per document. The results here are with font caching.</p>
 <h2>Features</h2>
 <p>What each library has, as of the versions above, from its source at the release tag, its Maven POM and its documentation; only the features the documents use were tested here. A module is another jar of the same project; an add-on is a separate product of the same company.</p>

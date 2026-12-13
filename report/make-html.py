@@ -67,7 +67,8 @@ p { margin: 0 0 12px; }
 .chart { background: var(--card); padding: 10px 10px 8px; }
 .chart h4 { font-size: 13px; font-weight: 600; margin: 0; }
 .chart .unit { font-size: 10.5px; color: var(--muted); margin: 0 0 8px; }
-.row { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center;
+.row span:first-child { white-space: nowrap; }
+.row { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center;
   font-size: 12.5px; color: var(--muted); height: 30px; }
 .track { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .bar { height: 24px; background: var(--bar); min-width: 3px; flex: none; }
