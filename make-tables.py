@@ -142,6 +142,14 @@ def row(label, values, ranked=None, skip=()):
     return "| %s | %s |" % (label, " | ".join(cells))
 
 
+def ranked_of(libs):
+    """How many of the columns are ranked: the four Java libraries of a table
+    of all of them, the ports after them shown and not ranked; every column of
+    a table of PDFjet's ports, Rust and WebAssembly too (they were left out
+    of the bold since 12 December 2026, when they joined the run)."""
+    return RANKED if libs == ALL else None
+
+
 def unranked(libs):
     """The columns of the libraries that are shown and not ranked."""
     return {i for i, lib in enumerate(libs) if lib in UNRANKED}
@@ -168,7 +176,7 @@ def times(libs, names, font, docs):
         values = [time_value(stat(lib, font, task), task.endswith("letters")) for lib in libs]
         if all(v is None for v in values):
             continue
-        out.append(row(label, values, RANKED if len(libs) > RANKED else None, unranked(libs)))
+        out.append(row(label, values, ranked_of(libs), unranked(libs)))
     # The asterisk explained under the table that uses it, where a reader
     # looks for it
     if any("\\*" in line for line in out[2:]):
@@ -210,17 +218,17 @@ def sizes(libs, names):
 def first_pdf(libs, names):
     out = ["| | %s |" % " | ".join(names), "|---|%s" % ("---:|" * len(names))]
     for doc, label in FIRST_DOCS:
-        out.append(row(label + ", ms", [(first_ms(l, doc), fmt(first_ms(l, doc))) for l in libs], RANKED,
+        out.append(row(label + ", ms", [(first_ms(l, doc), fmt(first_ms(l, doc))) for l in libs], ranked_of(libs),
                        unranked(libs)))
     # The whole process of the invoice, the runtime's start included, which
     # the first-PDF figures leave out; /usr/bin/time counts in 10 ms steps
     def whole(l):
         v = statistics.median(x[0] for x in process[(l, "invoice")]) * 1000
         return (v, "%.0f" % v if v >= 10 else "under 10")
-    out.append(row("the invoice, the whole process, ms", [whole(l) for l in libs], RANKED, unranked(libs)))
+    out.append(row("the invoice, the whole process, ms", [whole(l) for l in libs], ranked_of(libs), unranked(libs)))
     for doc, label in FIRST_DOCS:
         out.append(row(label + ", peak memory, MB", [(peak_mb(l, doc), "%.0f" % peak_mb(l, doc)) for l in libs],
-                       RANKED, unranked(libs)))
+                       ranked_of(libs), unranked(libs)))
     return "\n".join(out) + pdfbox_note(libs)
 
 
