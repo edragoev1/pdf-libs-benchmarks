@@ -159,6 +159,12 @@ font objects: the logo, SemiBold 16 "Dear customer n," then 3 paragraphs of
 account n that take effect next month." and a signature line "PDFjet
 Software". Timed as the whole batch; the 1,000th is kept for the check.
 
+Each letter reads the logo again from its bytes, in every library: nothing
+read or decoded is carried from one letter to the next. PDFjet's ImageData
+(since 9.2.7) and iText's ImageData could read it once; PDFBox cannot, as an
+image belongs to one document, so none of them does (the owner, 12 December
+2026).
+
 Check strings: "Dear customer 1000,".
 
 ## first
