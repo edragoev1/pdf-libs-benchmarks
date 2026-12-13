@@ -1,0 +1,226 @@
+
+== 10:05:28 start, PDFjet v9.2.7, 2ce87fc3b 9.2.7
+ 10:05:28 up  1:29,  1 user,  load average: 1.00, 1.02, 1.09
+CPU: AMD Ryzen 5 5600G with Radeon Graphics, 12 threads
+Kernel: 7.0.0-44-generic
+Memory: 30 GB; the JVMs run with their default heap, the same for all four
+Java: openjdk version "25.0.4.1" 2026-08-18 LTS
+Fonts: every library reads the .ttf files
+PDFjet for Rust: v1.0.9-4-g16a35b3, 16a35b3 TextFrame: with set_paragraph_gap, the gap is from the text in any font and size
+PDFjet.wasm: @pdfjet/core 1.0.9, Node v24.24.0
+Libraries: kernel-9.8.1.jar layout-9.8.1.jar openpdf-4.0.1.jar pdfbox-3.0.8.jar 
+Power profile: performance; governor: performance; boost: 1
+
+== 10:05:28 java
+round 1 plex OpenPDFFair
+round 1 plex ITextFair
+round 1 plex PDFBoxFair
+round 1 plex PDFjetFair
+round 2 plex PDFjetFair
+round 2 plex ITextFair
+round 2 plex PDFBoxFair
+round 2 plex OpenPDFFair
+round 3 plex PDFBoxFair
+round 3 plex PDFjetFair
+round 3 plex OpenPDFFair
+round 3 plex ITextFair
+round 1 noto PDFjetFair
+round 1 noto ITextFair
+round 1 noto OpenPDFFair
+round 1 noto PDFBoxFair
+round 2 noto ITextFair
+round 2 noto OpenPDFFair
+round 2 noto PDFBoxFair
+round 2 noto PDFjetFair
+round 3 noto PDFjetFair
+round 3 noto ITextFair
+round 3 noto PDFBoxFair
+round 3 noto OpenPDFFair
+Results in results/runs.txt, results/memory.txt and results/first.txt; the PDFs in out-*/
+
+== 10:20:05 java check
+file                         pages mupdf  text  fonts  qpdf  notes
+out-noto/itext-invoice.pdf       1 ok     ok    ok     ok    
+out-noto/itext-multilingual.pdf     1 ok     ok    ok     ok    
+out-noto/itext-report.pdf       20 ok     ok    ok     ok    
+out-noto/itext-statement.pdf    12 ok     ok    ok     ok    
+out-noto/itext-svgletters.pdf     1 ok     ok    ok     ok    
+out-noto/openpdf-invoice.pdf     1 ok     ok    ok     ok    
+out-noto/openpdf-multilingual.pdf     1 ok     ok    ok     ok    
+out-noto/openpdf-report.pdf     20 ok     ok    ok     ok    
+out-noto/openpdf-statement.pdf    12 ok     ok    ok     ok    
+out-noto/openpdf-svgletters.pdf     1 ok     ok    ok     ok    
+out-noto/pdfbox-invoice.pdf      1 ok     ok    ok     ok    
+out-noto/pdfbox-multilingual.pdf     1 ok     ok    ok     ok    
+out-noto/pdfbox-report.pdf      20 ok     ok    ok     ok    
+out-noto/pdfbox-statement.pdf    12 ok     ok    ok     ok    
+out-noto/pdfbox-svgletters.pdf     1 ok     ok    ok     ok    
+out-noto/pdfjet-invoice.pdf      1 ok     ok    ok     ok    
+out-noto/pdfjet-multilingual.pdf     1 ok     ok    ok     ok    
+out-noto/pdfjet-report.pdf      21 ok     ok    ok     ok    
+out-noto/pdfjet-statement.pdf    13 ok     ok    ok     ok    
+out-noto/pdfjet-statement-table.pdf    13 ok     ok    ok     ok    
+out-noto/pdfjet-svgletters.pdf     1 ok     ok    ok     ok    
+out-plex/itext-invoice.pdf       1 ok     ok    ok     ok    
+out-plex/itext-letters.pdf       1 ok     ok    ok     ok    
+out-plex/itext-multilingual.pdf     1 ok     ok    ok     ok    
+out-plex/itext-report.pdf       18 ok     ok    ok     ok    
+out-plex/itext-statement.pdf    12 ok     ok    ok     ok    
+out-plex/itext-svgletters.pdf     1 ok     ok    ok     ok    
+out-plex/openpdf-invoice.pdf     1 ok     ok    ok     ok    
+out-plex/openpdf-letters.pdf     1 ok     ok    ok     ok    
+out-plex/openpdf-multilingual.pdf     1 ok     ok    ok     ok    
+out-plex/openpdf-report.pdf     18 ok     ok    ok     ok    
+out-plex/openpdf-statement.pdf    12 ok     ok    ok     ok    
+out-plex/openpdf-svgletters.pdf     1 ok     ok    ok     ok    
+out-plex/pdfbox-invoice.pdf      1 ok     ok    ok     ok    
+out-plex/pdfbox-letters.pdf      1 ok     ok    ok     ok    
+out-plex/pdfbox-multilingual.pdf     1 ok     ok    ok     ok    
+out-plex/pdfbox-report.pdf      18 ok     ok    ok     ok    
+out-plex/pdfbox-statement.pdf    12 ok     ok    ok     ok    
+out-plex/pdfbox-svgletters.pdf     1 ok     ok    ok     ok    
+out-plex/pdfjet-invoice.pdf      1 ok     ok    ok     ok    
+out-plex/pdfjet-letters.pdf      1 ok     ok    ok     ok    
+out-plex/pdfjet-multilingual.pdf     1 ok     ok    ok     ok    
+out-plex/pdfjet-report.pdf      18 ok     ok    ok     ok    
+out-plex/pdfjet-statement.pdf    12 ok     ok    ok     ok    
+out-plex/pdfjet-statement-table.pdf    12 ok     ok    ok     ok    
+out-plex/pdfjet-svgletters.pdf     1 ok     ok    ok     ok    
+
+pages                     pdfbox   itext openpdf  pdfjet
+noto/invoice                   1       1       1       1 
+noto/multilingual              1       1       1       1 
+noto/report                   20      20      20      21 differs
+noto/statement                12      12      12      13 differs
+noto/statement-table           -       -       -      13 
+noto/svgletters                1       1       1       1 
+plex/invoice                   1       1       1       1 
+plex/letters                   1       1       1       1 
+plex/multilingual              1       1       1       1 
+plex/report                   18      18      18      18 
+plex/statement                12      12      12      12 
+plex/statement-table           -       -       -      12 
+plex/svgletters                1       1       1       1 
+
+All checks pass.
+
+== 10:20:19 dotnet
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.58
+round 1 plex pdfjet-dotnet
+round 2 plex pdfjet-dotnet
+round 3 plex pdfjet-dotnet
+round 1 noto pdfjet-dotnet
+round 2 noto pdfjet-dotnet
+round 3 noto pdfjet-dotnet
+Results in results/runs.txt, results/memory.txt and results/first.txt; the PDFs in out-*/
+
+== 10:22:47 go
+round 1 plex pdfjet-go
+round 2 plex pdfjet-go
+round 3 plex pdfjet-go
+round 1 noto pdfjet-go
+round 2 noto pdfjet-go
+round 3 noto pdfjet-go
+Results in results/runs.txt, results/memory.txt and results/first.txt; the PDFs in out-*/
+
+== 10:25:29 swift
+Building for production...
+Build complete! (0.46 secs)
+round 1 plex pdfjet-swift
+round 2 plex pdfjet-swift
+round 3 plex pdfjet-swift
+round 1 noto pdfjet-swift
+round 2 noto pdfjet-swift
+round 3 noto pdfjet-swift
+Results in results/runs.txt, results/memory.txt and results/first.txt; the PDFs in out-*/
+
+== 10:28:46 rust
+round 1 plex pdfjet-rust
+round 2 plex pdfjet-rust
+round 3 plex pdfjet-rust
+round 1 noto pdfjet-rust
+round 2 noto pdfjet-rust
+round 3 noto pdfjet-rust
+Results in results/runs.txt, results/memory.txt and results/first.txt; the PDFs in out-*/
+
+== 10:30:58 wasm
+round 1 plex pdfjet-wasm
+round 2 plex pdfjet-wasm
+round 3 plex pdfjet-wasm
+round 1 noto pdfjet-wasm
+round 2 noto pdfjet-wasm
+round 3 noto pdfjet-wasm
+Results in results/runs.txt, results/memory.txt and results/first.txt; the PDFs in out-*/
+
+== 10:33:54 ports check
+dotnet/out-plex/pdfjet-dotnet-invoice.pdf          1 pages
+dotnet/out-plex/pdfjet-dotnet-report.pdf          18 pages
+dotnet/out-plex/pdfjet-dotnet-statement.pdf       12 pages
+dotnet/out-plex/pdfjet-dotnet-statement-table.pdf  12 pages
+dotnet/out-plex/pdfjet-dotnet-svgletters.pdf       1 pages
+dotnet/out-plex/pdfjet-dotnet-letters.pdf          1 pages
+dotnet/out-plex/pdfjet-dotnet-multilingual.pdf     1 pages
+dotnet/out-noto/pdfjet-dotnet-invoice.pdf          1 pages
+dotnet/out-noto/pdfjet-dotnet-report.pdf          21 pages
+dotnet/out-noto/pdfjet-dotnet-statement.pdf       13 pages
+dotnet/out-noto/pdfjet-dotnet-statement-table.pdf  13 pages
+dotnet/out-noto/pdfjet-dotnet-svgletters.pdf       1 pages
+dotnet/out-noto/pdfjet-dotnet-multilingual.pdf     1 pages
+go/out-plex/pdfjet-go-invoice.pdf                  1 pages
+go/out-plex/pdfjet-go-report.pdf                  18 pages
+go/out-plex/pdfjet-go-statement.pdf               12 pages
+go/out-plex/pdfjet-go-statement-table.pdf         12 pages
+go/out-plex/pdfjet-go-svgletters.pdf               1 pages
+go/out-plex/pdfjet-go-letters.pdf                  1 pages
+go/out-plex/pdfjet-go-multilingual.pdf             1 pages
+go/out-noto/pdfjet-go-invoice.pdf                  1 pages
+go/out-noto/pdfjet-go-report.pdf                  21 pages
+go/out-noto/pdfjet-go-statement.pdf               13 pages
+go/out-noto/pdfjet-go-statement-table.pdf         13 pages
+go/out-noto/pdfjet-go-svgletters.pdf               1 pages
+go/out-noto/pdfjet-go-multilingual.pdf             1 pages
+swift/out-plex/pdfjet-swift-invoice.pdf            1 pages
+swift/out-plex/pdfjet-swift-report.pdf            18 pages
+swift/out-plex/pdfjet-swift-statement.pdf         12 pages
+swift/out-plex/pdfjet-swift-statement-table.pdf   12 pages
+swift/out-plex/pdfjet-swift-svgletters.pdf         1 pages
+swift/out-plex/pdfjet-swift-letters.pdf            1 pages
+swift/out-plex/pdfjet-swift-multilingual.pdf       1 pages
+swift/out-noto/pdfjet-swift-invoice.pdf            1 pages
+swift/out-noto/pdfjet-swift-report.pdf            21 pages
+swift/out-noto/pdfjet-swift-statement.pdf         13 pages
+swift/out-noto/pdfjet-swift-statement-table.pdf   13 pages
+swift/out-noto/pdfjet-swift-svgletters.pdf         1 pages
+swift/out-noto/pdfjet-swift-multilingual.pdf       1 pages
+rust/out-plex/pdfjet-rust-invoice.pdf              1 pages
+rust/out-plex/pdfjet-rust-report.pdf              18 pages
+rust/out-plex/pdfjet-rust-statement.pdf           12 pages
+rust/out-plex/pdfjet-rust-statement-table.pdf     12 pages
+rust/out-plex/pdfjet-rust-svgletters.pdf           1 pages
+rust/out-plex/pdfjet-rust-letters.pdf              1 pages
+rust/out-plex/pdfjet-rust-multilingual.pdf         1 pages
+rust/out-noto/pdfjet-rust-invoice.pdf              1 pages
+rust/out-noto/pdfjet-rust-report.pdf              21 pages
+rust/out-noto/pdfjet-rust-statement.pdf           13 pages
+rust/out-noto/pdfjet-rust-statement-table.pdf     13 pages
+rust/out-noto/pdfjet-rust-svgletters.pdf           1 pages
+rust/out-noto/pdfjet-rust-multilingual.pdf         1 pages
+wasm/out-plex/pdfjet-wasm-invoice.pdf              1 pages
+wasm/out-plex/pdfjet-wasm-report.pdf              18 pages
+wasm/out-plex/pdfjet-wasm-statement.pdf           15 pages
+wasm/out-plex/pdfjet-wasm-svgletters.pdf           1 pages
+wasm/out-plex/pdfjet-wasm-letters.pdf              1 pages
+wasm/out-plex/pdfjet-wasm-multilingual.pdf         1 pages
+wasm/out-noto/pdfjet-wasm-invoice.pdf              1 pages
+wasm/out-noto/pdfjet-wasm-report.pdf              20 pages
+wasm/out-noto/pdfjet-wasm-statement.pdf           15 pages
+wasm/out-noto/pdfjet-wasm-svgletters.pdf           1 pages
+wasm/out-noto/pdfjet-wasm-multilingual.pdf         1 pages
+All checks passed
+
+== 10:34:05 done (every step passed)

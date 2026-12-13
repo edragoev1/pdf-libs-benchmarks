@@ -1,0 +1,50 @@
+5 pdfjet-go report first-process-wall-s 0.01 max-rss-kb 14632
+5 pdfjet-go plex first report median-ms 11.09 bytes 1819589
+4 pdfjet-go svgletters first-process-wall-s 0.00 max-rss-kb 8808
+4 pdfjet-go plex first svgletters median-ms 2.30 bytes 14623
+5 pdfjet-go invoice first-process-wall-s 0.00 max-rss-kb 10408
+5 pdfjet-go plex first invoice median-ms 4.06 bytes 22282
+4 pdfjet-go multilingual first-process-wall-s 0.00 max-rss-kb 8872
+4 pdfjet-go plex first multilingual median-ms 2.68 bytes 26592
+2 pdfjet-go report first-process-wall-s 0.01 max-rss-kb 14504
+2 pdfjet-go plex first report median-ms 10.03 bytes 1819589
+1 pdfjet-go invoice first-process-wall-s 0.00 max-rss-kb 11048
+1 pdfjet-go plex first invoice median-ms 4.26 bytes 22282
+3 pdfjet-go svgletters first-process-wall-s 0.00 max-rss-kb 8872
+3 pdfjet-go plex first svgletters median-ms 2.17 bytes 14623
+1 pdfjet-go report first-process-wall-s 0.01 max-rss-kb 14888
+1 pdfjet-go plex first report median-ms 10.58 bytes 1819589
+2 pdfjet-go statement first-process-wall-s 0.00 max-rss-kb 9512
+2 pdfjet-go plex first statement median-ms 4.68 bytes 44181
+5 pdfjet-go statement first-process-wall-s 0.00 max-rss-kb 9576
+5 pdfjet-go plex first statement median-ms 4.83 bytes 44181
+5 pdfjet-go svgletters first-process-wall-s 0.00 max-rss-kb 8872
+5 pdfjet-go plex first svgletters median-ms 2.45 bytes 14623
+1 pdfjet-go multilingual first-process-wall-s 0.00 max-rss-kb 8872
+1 pdfjet-go plex first multilingual median-ms 2.86 bytes 26592
+4 pdfjet-go invoice first-process-wall-s 0.00 max-rss-kb 9896
+4 pdfjet-go plex first invoice median-ms 3.44 bytes 22282
+2 pdfjet-go svgletters first-process-wall-s 0.00 max-rss-kb 8744
+2 pdfjet-go plex first svgletters median-ms 2.08 bytes 14623
+2 pdfjet-go invoice first-process-wall-s 0.00 max-rss-kb 10024
+2 pdfjet-go plex first invoice median-ms 3.61 bytes 22282
+3 pdfjet-go statement first-process-wall-s 0.00 max-rss-kb 9512
+3 pdfjet-go plex first statement median-ms 4.73 bytes 44181
+1 pdfjet-go svgletters first-process-wall-s 0.00 max-rss-kb 8872
+1 pdfjet-go plex first svgletters median-ms 2.21 bytes 14623
+3 pdfjet-go multilingual first-process-wall-s 0.00 max-rss-kb 8744
+3 pdfjet-go plex first multilingual median-ms 2.61 bytes 26592
+2 pdfjet-go multilingual first-process-wall-s 0.00 max-rss-kb 8616
+2 pdfjet-go plex first multilingual median-ms 2.56 bytes 26592
+1 pdfjet-go statement first-process-wall-s 0.00 max-rss-kb 9768
+1 pdfjet-go plex first statement median-ms 4.65 bytes 44181
+3 pdfjet-go invoice first-process-wall-s 0.00 max-rss-kb 11048
+3 pdfjet-go plex first invoice median-ms 4.38 bytes 22282
+5 pdfjet-go multilingual first-process-wall-s 0.00 max-rss-kb 8744
+5 pdfjet-go plex first multilingual median-ms 2.60 bytes 26592
+4 pdfjet-go statement first-process-wall-s 0.00 max-rss-kb 9512
+4 pdfjet-go plex first statement median-ms 4.74 bytes 44181
+3 pdfjet-go report first-process-wall-s 0.01 max-rss-kb 14760
+3 pdfjet-go plex first report median-ms 10.40 bytes 1819589
+4 pdfjet-go report first-process-wall-s 0.01 max-rss-kb 14444
+4 pdfjet-go plex first report median-ms 9.99 bytes 1819589

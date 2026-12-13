@@ -1,0 +1,5 @@
+go version go1.27.2 linux/amd64
+PDFjet v9.2.7, 2ce87fc3b 9.2.7
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-13T09:54:17-05:00
+2026-12-13T09:56:49-05:00

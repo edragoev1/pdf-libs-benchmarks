@@ -1,0 +1,5 @@
+openjdk version "25.0.4.1" 2026-08-18 LTS
+PDFjet v9.2.7, 2ce87fc3b 9.2.7
+iText 9.8.1, OpenPDF 4.0.1, PDFBox 3.0.8
+fonts: PDFjet .otf, the others .ttf
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics

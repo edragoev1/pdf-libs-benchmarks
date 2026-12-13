@@ -1,0 +1,6 @@
+1 plex pdfjet-dotnet max-rss-kb 119144 wall-s 26.46
+2 plex pdfjet-dotnet max-rss-kb 118068 wall-s 26.13
+3 plex pdfjet-dotnet max-rss-kb 120640 wall-s 26.20
+1 noto pdfjet-dotnet max-rss-kb 97236 wall-s 22.85
+2 noto pdfjet-dotnet max-rss-kb 122028 wall-s 22.79
+3 noto pdfjet-dotnet max-rss-kb 118996 wall-s 22.78

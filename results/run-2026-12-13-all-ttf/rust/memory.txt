@@ -1,0 +1,6 @@
+1 plex pdfjet-rust max-rss-kb 15976 wall-s 25.81
+2 plex pdfjet-rust max-rss-kb 15620 wall-s 25.79
+3 plex pdfjet-rust max-rss-kb 14948 wall-s 25.78
+1 noto pdfjet-rust max-rss-kb 16856 wall-s 18.05
+2 noto pdfjet-rust max-rss-kb 16252 wall-s 18.04
+3 noto pdfjet-rust max-rss-kb 15496 wall-s 18.06

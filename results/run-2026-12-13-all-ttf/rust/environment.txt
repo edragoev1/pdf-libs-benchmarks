@@ -1,0 +1,5 @@
+rustc 1.99.0 (b940084d7 2026-09-28)
+PDFjet v1.0.9-4-g16a35b3, 16a35b3 TextFrame: with set_paragraph_gap, the gap is from the text in any font and size
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-13T10:28:46-05:00
+2026-12-13T10:30:58-05:00
