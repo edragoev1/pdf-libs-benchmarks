@@ -262,10 +262,10 @@ make-tables.py makes every table of this report from the results.
 ### Time per document, IBM Plex Sans
 
 Time per document, warm, ms (the letters: the batch of 1,000, s). In every
-table lower is better, faster, less memory, smaller files, fewer lines, and
-the best of the four Java libraries is in bold. The last five columns are
-PDFjet in C#, Go, Swift and Rust, and PDFjet.wasm, Rust as WebAssembly in
-Node, shown with them but not ranked against them.
+table lower is better, faster, less memory, smaller files, and the best of
+the four Java libraries is in bold. The last five columns are PDFjet in C#,
+Go, Swift and Rust, and PDFjet.wasm, Rust as WebAssembly in Node, shown with
+them but not ranked against them.
 
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -352,22 +352,4 @@ or a desktop app on its first export, ms; then the peak memory of the whole proc
 | the first letter, peak memory, MB | 107 | 133 | 154 | **55** | 45 | 9 | 29 | 6 | 88 |
 
 \*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
-
-### Lines of code
-
-Lines of code of each program, without blank lines and comments; "helpers"
-are the methods a library's tasks share (fonts, cells, footers, word
-wrapping), counted in the total:
-
-| | invoice | statement | report | letters | multilingual | helpers | total |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| PDFBox \*\* | **28** | **26** | 53 | 34 | 24 | 91 | 256 |
-| iText | 39 | 30 | **22** | **17** | **17** | 45 | 170 |
-| OpenPDF | 58 | 38 | 33 | 33 | 24 | 68 | 254 |
-| PDFjet Java | 31 | 32 | 32 | 20 | **17** | **37** | **169** |
-| PDFjet C# | 32 | 32 | 32 | 20 | 17 | 35 | 168 |
-| PDFjet Go | 37 | 36 | 38 | 27 | 22 | 35 | 195 |
-| PDFjet Swift | 29 | 27 | 31 | 18 | 15 | 45 | 165 |
-
-\*\* PDFBox has no table, text wrapping or page flow: the lines that lay out its pages (rows, word wrapping, page breaks, page numbers), the benchmark's own code that does not come with PDFBox, are among its helpers, which a task's column does not count.
 

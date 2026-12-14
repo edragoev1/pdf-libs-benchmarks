@@ -36,16 +36,6 @@ The statement|peak MB, the process|PDFBox **=91=91=90.615808|iText=170=170=170.1
 The report|peak MB, the process|PDFBox **=123=123=122.990592|iText=155=155=155.037696|OpenPDF=102=102=101.871616|PDFjet=75=75=75.10016
 The notice|peak MB, the process|PDFBox **=81=81=81.36704|iText=86=86=86.085632|OpenPDF=75=75=75.083776|PDFjet=54=54=53.997568
 The first letter|peak MB, the process|PDFBox **=108=108=107.769856|iText=134=134=133.722112|OpenPDF=152=152=152.1664|PDFjet=55=55=54.636544
-#page|The lines of code of the programs
-#caption|Lines of code of each program|Without blank lines and comments.
-The invoice|lines|PDFBox **=28=28=28|iText=39=39=39|OpenPDF=58=58=58|PDFjet=31=31=31
-The statement|lines|PDFBox **=26=26=26|iText=30=30=30|OpenPDF=38=38=38|PDFjet=32=32=32
-The report|lines|PDFBox **=53=53=53|iText=22=22=22|OpenPDF=33=33=33|PDFjet=32=32=32
-The notice|lines|PDFBox **=24=24=24|iText=17=17=17|OpenPDF=24=24=24|PDFjet=17=17=17
-The letters|lines|PDFBox **=34=34=34|iText=17=17=17|OpenPDF=33=33=33|PDFjet=20=20=20
-#caption|The helpers the programs share, and the total|The helpers are counted in the total.
-The helpers|lines|PDFBox **=91=91=91|iText=45=45=45|OpenPDF=68=68=68|PDFjet=37=37=37
-All the programs|lines|PDFBox **=256=256=256|iText=170=170=170|OpenPDF=254=254=254|PDFjet=169=169=169
 #page|PDFjet in Java, C#, Go, Swift, Rust and WebAssembly
 #caption|Time per document, PDFjet's versions|These tests use IBM Plex Sans.
 Invoice, 1 page|warm, ms|Java=1.3=1.3 \*=1.29|C#=1.0=1.0=1.0|Go=1.1=1.1 \*=1.12|Swift=1.7=1.7 \*=1.71|Rust=1.4=1.4=1.36|Wasm=2.1=2.1=2.15

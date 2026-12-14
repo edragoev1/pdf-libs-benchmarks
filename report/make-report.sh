@@ -61,7 +61,7 @@ if '\n---\n\n## Open decisions' in s:
 # paragraph that leads into it, as the charts show their figures
 TITLES = {'java-plex': 'Time per document, IBM Plex Sans', 'java-noto': 'Time per document, Noto Sans',
           'first-pdf': 'The first PDF of a process', 'memory': 'Memory allocated per document',
-          'sizes': 'The size of the PDFs', 'loc': 'Lines of code'}
+          'sizes': 'The size of the PDFs'}
 moved = []
 def move(m):
     moved.append('### ' + TITLES[m.group('id')] + '\n\n' + m.group(0))
@@ -69,9 +69,9 @@ def move(m):
 POINTER = ('Every measurement is drawn as a chart on the first pages, and the tables of '
            'every figure, with PDFjet in C#, Go and Swift beside the four libraries, are '
            'in the appendix at the end.\n\n')
-s = re.sub(r'(?:[^\n]+\n)+\n<!-- table (?P<id>java-plex|java-noto|first-pdf|memory|sizes|loc) -->\n.*?'
+s = re.sub(r'(?:[^\n]+\n)+\n<!-- table (?P<id>java-plex|java-noto|first-pdf|memory|sizes) -->\n.*?'
            r'<!-- end [a-z-]+ -->\n\n', move, s, flags=re.S)
-assert len(moved) == 6, len(moved)
+assert len(moved) == 5, len(moved)
 s = s.replace('tables above', 'tables in the appendix')
 s = s.rstrip('\n') + '\n\n## Appendix: the tables\n\n' + ''.join(moved)
 s = re.sub(r'<!-- (table|end) [a-z-]+ -->\n', '', s)

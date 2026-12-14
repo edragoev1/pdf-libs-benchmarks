@@ -16,7 +16,6 @@
 import os
 import re
 import statistics
-import subprocess
 import sys
 from collections import defaultdict
 
@@ -239,32 +238,6 @@ def svg_needs():
     return "\n".join(out)
 
 
-def lines_of_code():
-    text = subprocess.run([os.path.join(HERE, "java", "loc.sh")], capture_output=True, text=True).stdout
-    rows = {}
-    out = []
-    for line in text.splitlines():
-        fields = line.split()
-        if not fields:
-            continue
-        if fields[0] == "lib":
-            out.append("| | %s |" % " | ".join(fields[1:]))
-            out.append("|---|%s" % ("---:|" * (len(fields) - 1)))
-        else:
-            rows[fields[0]] = fields[1:]
-    order = [("PDFBox", "PDFBox \\*\\*"), ("IText", "iText"), ("OpenPDF", "OpenPDF"), ("PDFjet", "PDFjet Java"),
-             ("C#", "PDFjet C#"), ("Go", "PDFjet Go"), ("Swift", "PDFjet Swift")]
-    # The fewest lines of each column, among the four Java libraries, in bold
-    columns = len(rows["PDFjet"])
-    fewest = [min(int(rows[key][c]) for key, _ in order[:RANKED]) for c in range(columns)]
-    for i, (key, name) in enumerate(order):
-        cells = ["**%s**" % v if i < RANKED and int(v) == fewest[c] else v for c, v in enumerate(rows[key])]
-        out.append("| %s | %s |" % (name, " | ".join(cells)))
-    out.append("\n\\*\\* PDFBox has no table, text wrapping or page flow: the lines that lay out its pages"
-               " (rows, word wrapping, page breaks, page numbers), the benchmark's own code that does not come"
-               " with PDFBox, are among its helpers, which a task's column does not count.")
-    return "\n".join(out)
-
 
 TABLES = {
     "java-plex": lambda: times(ALL, ALL_NAMES, "plex", DOCS),
@@ -276,7 +249,6 @@ TABLES = {
     "memory": lambda: memory(ALL, ALL_NAMES),
     "sizes": lambda: sizes(ALL, ALL_NAMES),
     "svg-needs": svg_needs,
-    "loc": lines_of_code,
     "ports-plex": lambda: times(PORTS, PORT_NAMES, "plex", DOCS),
     "ports-first-pdf": lambda: first_pdf(PORTS, PORT_NAMES),
 }
@@ -302,8 +274,8 @@ def charts(path):
     # with Noto; then the size of the PDFs, which every PDF sent or kept
     # shows, and the memory each document allocates, a server's load; then
     # the first PDF of a fresh process and its peak memory, which a
-    # command-line tool or a serverless function pays; then the lines of
-    # code; then PDFjet's four ports, in the same order
+    # command-line tool or a serverless function pays; then PDFjet's four
+    # ports, in the same order
     # The pages of charts after the first: a line "#page|heading" starts a
     # page, and "#caption|header|note" a row of charts, under its header and
     # the font its tests use
@@ -361,29 +333,6 @@ def charts(path):
     for doc, label in FIRST_DOCS:
         add(label[0].upper() + label[1:], "peak MB, the process", [(name, peak_mb(lib, doc), "%.0f" % peak_mb(lib, doc))
                                                           for lib, name in zip(LIBS, LIB_NAMES)])
-    page("The lines of code of the programs")
-    caption("Lines of code of each program", "Without blank lines and comments.")
-    loc = {}
-    for line in subprocess.run([os.path.join(HERE, "java", "loc.sh")], capture_output=True,
-                               text=True).stdout.splitlines():
-        fields = line.split()
-        if fields and fields[0] != "lib":
-            loc[fields[0]] = fields[1:]
-    # loc.sh names iText IText; every other library by its own name. Its
-    # columns: invoice, statement, report, letters, multilingual, helpers, total
-    def loc_chart(title, unit, column):
-        values = []
-        for name in LIB_NAMES:
-            text = loc[{"iText": "IText", "PDFBox \\*\\*": "PDFBox"}.get(name, name)][column]
-            values.append((name, int(text), text))
-        add(title, unit, values)
-
-    for column, title in [(0, "The invoice"), (1, "The statement"), (2, "The report"),
-                          (4, "The notice"), (3, "The letters")]:
-        loc_chart(title, "lines", column)
-    caption("The helpers the programs share, and the total", "The helpers are counted in the total.")
-    loc_chart("The helpers", "lines", 5)
-    loc_chart("All the programs", "lines", 6)
 
     ports = [(l, n) for l, n in [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"),
                                  ("pdfjet-swift", "Swift"), ("pdfjet-rust", "Rust"), ("pdfjet-wasm", "Wasm")]
