@@ -1,5 +1,5 @@
 v24.24.0
-PDFjet 1.0.9, npm @pdfjet/core
+PDFjet 1.0.11, npm @pdfjet/core
 cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
-2026-12-13T10:30:58-05:00
-2026-12-13T10:33:54-05:00
+2026-12-14T09:05:33-05:00
+2026-12-14T09:07:43-05:00
