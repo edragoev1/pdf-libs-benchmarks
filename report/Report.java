@@ -50,6 +50,10 @@ public class Report {
         int end = text.indexOf("\n\n", request);
         String[] lead = text.substring(0, end).split("\n\n");
         text = text.substring(end + 2);
+        // A table cell of a bold check mark and words after it, as
+        // "**✓** with Bouncy Castle", all in bold: a cell of Markdown has one
+        // font, and the check mark alone cannot be bold, as on the web page
+        text = text.replaceAll("\\| \\*\\*✓\\*\\* ([^|*]+?) (?=\\|)", "| **✓ $1** ");
         pages.add(chartsPage(pdf, groups.get(0), plain(lead[0]), plain(lead[1])));
         for (int i = 1; i < groups.size(); i++) {
             pages.add(moreChartsPage(pdf, groups.get(i)));
