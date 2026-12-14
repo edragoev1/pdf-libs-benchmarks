@@ -60,12 +60,13 @@ and page numbering of its own, written for these documents, which does not
 come with PDFBox. Its figures are of PDFBox and that code; they are marked
 \*\* in the tables and charts, and ranked as the others'.
 
-*\* PDFjet does not shape these scripts itself. Your program shapes the text
-with a text engine (Java's and Apple's are built in; HarfBuzz or go-text in
-.NET and Go), and PDFjet draws the glyphs it found as outlines. They look the
-same on every screen and in print, and screen readers read them in a tagged
-PDF, but the text cannot be selected, copied or searched. Lines break at
-spaces only: Khmer, Thai, Lao and Burmese need a line breaker such as ICU's.*
+*\* PDFjet does not shape these scripts itself: Java's own text engine,
+java.awt.font, shapes them, and PDFjet draws the glyphs it found as
+outlines. They look the same on every screen and in print, and each line is
+marked with its text, which screen readers read in a tagged PDF. Viewers
+differ in how they select and search it; PDF.attachText attaches the text
+whole for anyone who needs it. Khmer, Lao and Burmese lines break between
+words, with no spaces needed.*
 
 The other jars each of the others needs at run time, from its POM: PDFBox pdfbox-io,
 fontbox and commons-logging; iText io, commons, jackson-databind, slf4j-api
