@@ -1,0 +1,5 @@
+go version go1.27.2 linux/amd64
+PDFjet v9.2.9-4-gf085aff45, f085aff45 Object streams for the structure elements in Java, C#, Go and Swift
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-22T14:06:28-05:00
+2026-12-22T14:09:10-05:00

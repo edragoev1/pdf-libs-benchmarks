@@ -1,0 +1,204 @@
+1 openpdf plex invoice median-ms 3.80 min-ms 3.74 max-ms 3.97 bytes 22711 alloc-bytes 2459344
+1 openpdf plex statement median-ms 20.05 min-ms 19.17 max-ms 21.00 bytes 58291 alloc-bytes 56587072
+1 openpdf plex report median-ms 7.06 min-ms 6.94 max-ms 7.14 bytes 1816788 alloc-bytes 13585096
+1 openpdf plex letters median-ms 3022.27 min-ms 2981.79 max-ms 3041.83 bytes 17140 alloc-bytes 1350088
+1 openpdf plex svgletters median-ms 2062.10 min-ms 2038.94 max-ms 2091.92 bytes 15101 alloc-bytes 815552
+1 openpdf plex multilingual median-ms 2.58 min-ms 2.55 max-ms 2.62 bytes 26186 alloc-bytes 873368
+1 pdfbox plex invoice median-ms 3.05 min-ms 3.01 max-ms 3.15 bytes 18660 alloc-bytes 1490216
+1 pdfbox plex statement median-ms 5.84 min-ms 5.82 max-ms 5.93 bytes 42468 alloc-bytes 5644632
+1 pdfbox plex report median-ms 151.64 min-ms 151.11 max-ms 153.51 bytes 1816182 alloc-bytes 29812952
+1 pdfbox plex letters median-ms 2507.91 min-ms 2465.38 max-ms 2516.47 bytes 13451 alloc-bytes 1467483
+1 pdfbox plex svgletters median-ms 1309.34 min-ms 1213.87 max-ms 1342.11 bytes 10959 alloc-bytes 1376033
+1 pdfbox plex multilingual median-ms 2.03 min-ms 2.01 max-ms 2.05 bytes 21922 alloc-bytes 1816088
+1 pdfjet plex invoice median-ms 1.27 min-ms 1.26 max-ms 1.28 bytes 17359 alloc-bytes 1211512
+1 pdfjet plex statement median-ms 3.35 min-ms 3.34 max-ms 3.49 bytes 40334 alloc-bytes 2677312
+1 pdfjet plex statement-table median-ms 4.09 min-ms 4.08 max-ms 4.29 bytes 40588 alloc-bytes 5250544
+1 pdfjet plex report median-ms 5.22 min-ms 5.18 max-ms 6.61 bytes 1815774 alloc-bytes 13522096
+1 pdfjet plex letters median-ms 1119.96 min-ms 1112.83 max-ms 1123.85 bytes 13604 alloc-bytes 1138155
+1 pdfjet plex svgletters median-ms 647.07 min-ms 640.13 max-ms 647.50 bytes 11553 alloc-bytes 1202412
+1 pdfjet plex multilingual median-ms 0.87 min-ms 0.86 max-ms 1.86 bytes 18964 alloc-bytes 1277760
+1 itext plex invoice median-ms 4.70 min-ms 4.55 max-ms 5.15 bytes 24086 alloc-bytes 3608888
+1 itext plex statement median-ms 70.54 min-ms 69.91 max-ms 73.97 bytes 61988 alloc-bytes 71221032
+1 itext plex report median-ms 25.04 min-ms 24.91 max-ms 26.17 bytes 1824238 alloc-bytes 26745088
+1 itext plex letters median-ms 1988.68 min-ms 1967.87 max-ms 2005.94 bytes 18485 alloc-bytes 1368184
+1 You are using iText under the AGPL.
+1 
+1 If this is your intention, you have published your own source code as AGPL software too.
+1 Please let us know where to find your source code by sending a mail to agpl@apryse.com
+1 We'd be honored to add it to our list of AGPL projects built on top of iText
+1 and we'll explain how to remove this message from your error logs.
+1 
+1 If this wasn't your intention, you are probably using iText in a non-free environment.
+1 In this case, please contact us by filling out this form: http://itextpdf.com/sales
+1 If you are a customer, we'll explain how to install your license key to avoid this message.
+1 If you're not a customer, we'll explain the benefits of becoming a customer.
+1 itext plex svgletters median-ms 1915.91 min-ms 1887.11 max-ms 1928.40 bytes 16648 alloc-bytes 2412827
+1 You are using iText under the AGPL.
+1 
+1 If this is your intention, you have published your own source code as AGPL software too.
+1 Please let us know where to find your source code by sending a mail to agpl@apryse.com
+1 We'd be honored to add it to our list of AGPL projects built on top of iText
+1 and we'll explain how to remove this message from your error logs.
+1 
+1 If this wasn't your intention, you are probably using iText in a non-free environment.
+1 In this case, please contact us by filling out this form: http://itextpdf.com/sales
+1 If you are a customer, we'll explain how to install your license key to avoid this message.
+1 If you're not a customer, we'll explain the benefits of becoming a customer.
+1 itext plex multilingual median-ms 2.54 min-ms 2.52 max-ms 3.45 bytes 30162 alloc-bytes 1815648
+2 itext plex invoice median-ms 4.47 min-ms 4.43 max-ms 4.59 bytes 24086 alloc-bytes 3611392
+2 itext plex statement median-ms 74.03 min-ms 73.50 max-ms 77.33 bytes 61988 alloc-bytes 71319192
+2 itext plex report median-ms 25.20 min-ms 24.97 max-ms 26.29 bytes 1824238 alloc-bytes 26776792
+2 itext plex letters median-ms 2005.20 min-ms 1976.50 max-ms 2012.26 bytes 18485 alloc-bytes 1368869
+2 You are using iText under the AGPL.
+2 
+2 If this is your intention, you have published your own source code as AGPL software too.
+2 Please let us know where to find your source code by sending a mail to agpl@apryse.com
+2 We'd be honored to add it to our list of AGPL projects built on top of iText
+2 and we'll explain how to remove this message from your error logs.
+2 
+2 If this wasn't your intention, you are probably using iText in a non-free environment.
+2 In this case, please contact us by filling out this form: http://itextpdf.com/sales
+2 If you are a customer, we'll explain how to install your license key to avoid this message.
+2 If you're not a customer, we'll explain the benefits of becoming a customer.
+2 itext plex svgletters median-ms 1911.99 min-ms 1899.44 max-ms 1944.15 bytes 16648 alloc-bytes 2412245
+2 You are using iText under the AGPL.
+2 
+2 If this is your intention, you have published your own source code as AGPL software too.
+2 Please let us know where to find your source code by sending a mail to agpl@apryse.com
+2 We'd be honored to add it to our list of AGPL projects built on top of iText
+2 and we'll explain how to remove this message from your error logs.
+2 
+2 If this wasn't your intention, you are probably using iText in a non-free environment.
+2 In this case, please contact us by filling out this form: http://itextpdf.com/sales
+2 If you are a customer, we'll explain how to install your license key to avoid this message.
+2 If you're not a customer, we'll explain the benefits of becoming a customer.
+2 itext plex multilingual median-ms 2.53 min-ms 2.51 max-ms 2.55 bytes 30162 alloc-bytes 1814944
+2 pdfbox plex invoice median-ms 3.11 min-ms 3.03 max-ms 3.52 bytes 18660 alloc-bytes 1490160
+2 pdfbox plex statement median-ms 5.98 min-ms 5.89 max-ms 6.12 bytes 42468 alloc-bytes 5644824
+2 pdfbox plex report median-ms 151.42 min-ms 150.74 max-ms 153.91 bytes 1816182 alloc-bytes 29813296
+2 pdfbox plex letters median-ms 2499.90 min-ms 2475.83 max-ms 2510.21 bytes 13451 alloc-bytes 1467323
+2 pdfbox plex svgletters median-ms 1281.66 min-ms 1203.45 max-ms 1306.79 bytes 10959 alloc-bytes 1375891
+2 pdfbox plex multilingual median-ms 2.01 min-ms 1.99 max-ms 2.02 bytes 21922 alloc-bytes 1820408
+2 pdfjet plex invoice median-ms 1.26 min-ms 1.25 max-ms 1.30 bytes 17359 alloc-bytes 1209928
+2 pdfjet plex statement median-ms 3.34 min-ms 3.32 max-ms 3.44 bytes 40334 alloc-bytes 2633216
+2 pdfjet plex statement-table median-ms 4.05 min-ms 4.03 max-ms 4.10 bytes 40588 alloc-bytes 5206384
+2 pdfjet plex report median-ms 5.25 min-ms 5.17 max-ms 6.42 bytes 1815774 alloc-bytes 13522096
+2 pdfjet plex letters median-ms 1118.78 min-ms 1111.66 max-ms 1123.05 bytes 13604 alloc-bytes 1138155
+2 pdfjet plex svgletters median-ms 629.56 min-ms 628.25 max-ms 634.62 bytes 11553 alloc-bytes 1202092
+2 pdfjet plex multilingual median-ms 0.86 min-ms 0.85 max-ms 0.87 bytes 18964 alloc-bytes 1277760
+2 openpdf plex invoice median-ms 3.79 min-ms 3.67 max-ms 3.90 bytes 22711 alloc-bytes 2463592
+2 openpdf plex statement median-ms 20.36 min-ms 20.23 max-ms 21.11 bytes 58291 alloc-bytes 56656800
+2 openpdf plex report median-ms 7.01 min-ms 6.92 max-ms 8.67 bytes 1816788 alloc-bytes 13612416
+2 openpdf plex letters median-ms 3010.70 min-ms 2980.27 max-ms 3030.38 bytes 17140 alloc-bytes 1350802
+2 openpdf plex svgletters median-ms 2079.70 min-ms 2062.78 max-ms 2116.26 bytes 15101 alloc-bytes 816277
+2 openpdf plex multilingual median-ms 2.56 min-ms 2.53 max-ms 2.61 bytes 26186 alloc-bytes 873368
+3 pdfjet plex invoice median-ms 1.26 min-ms 1.25 max-ms 1.28 bytes 17359 alloc-bytes 1209928
+3 pdfjet plex statement median-ms 3.43 min-ms 3.39 max-ms 3.51 bytes 40334 alloc-bytes 2633216
+3 pdfjet plex statement-table median-ms 4.05 min-ms 4.04 max-ms 4.14 bytes 40588 alloc-bytes 5206384
+3 pdfjet plex report median-ms 5.25 min-ms 5.15 max-ms 6.97 bytes 1815774 alloc-bytes 13522096
+3 pdfjet plex letters median-ms 1117.73 min-ms 1112.77 max-ms 1122.43 bytes 13604 alloc-bytes 1138155
+3 pdfjet plex svgletters median-ms 635.15 min-ms 633.76 max-ms 640.68 bytes 11553 alloc-bytes 1202212
+3 pdfjet plex multilingual median-ms 0.85 min-ms 0.84 max-ms 0.86 bytes 18964 alloc-bytes 1277760
+3 pdfbox plex invoice median-ms 3.26 min-ms 3.02 max-ms 3.37 bytes 18660 alloc-bytes 1454296
+3 pdfbox plex statement median-ms 5.51 min-ms 5.47 max-ms 7.69 bytes 42468 alloc-bytes 4330840
+3 pdfbox plex report median-ms 149.69 min-ms 149.10 max-ms 156.11 bytes 1816182 alloc-bytes 25833576
+3 pdfbox plex letters median-ms 2490.36 min-ms 2465.88 max-ms 2500.40 bytes 13451 alloc-bytes 1399336
+3 pdfbox plex svgletters median-ms 1267.17 min-ms 1170.24 max-ms 1307.78 bytes 10959 alloc-bytes 1307938
+3 pdfbox plex multilingual median-ms 2.02 min-ms 2.01 max-ms 2.03 bytes 21922 alloc-bytes 1750544
+3 openpdf plex invoice median-ms 3.86 min-ms 3.80 max-ms 3.97 bytes 22711 alloc-bytes 2461800
+3 openpdf plex statement median-ms 19.90 min-ms 19.73 max-ms 21.24 bytes 58291 alloc-bytes 56618704
+3 openpdf plex report median-ms 7.07 min-ms 7.05 max-ms 7.14 bytes 1816788 alloc-bytes 13588536
+3 openpdf plex letters median-ms 3033.68 min-ms 3003.28 max-ms 3054.96 bytes 17140 alloc-bytes 1351284
+3 openpdf plex svgletters median-ms 2095.29 min-ms 2069.28 max-ms 2137.70 bytes 15101 alloc-bytes 816757
+3 openpdf plex multilingual median-ms 2.64 min-ms 2.61 max-ms 2.71 bytes 26186 alloc-bytes 874488
+3 itext plex invoice median-ms 4.51 min-ms 4.36 max-ms 4.69 bytes 24086 alloc-bytes 3618856
+3 itext plex statement median-ms 66.06 min-ms 65.59 max-ms 68.41 bytes 61988 alloc-bytes 71502208
+3 itext plex report median-ms 23.89 min-ms 23.83 max-ms 25.25 bytes 1824238 alloc-bytes 26846232
+3 itext plex letters median-ms 1971.94 min-ms 1947.69 max-ms 1986.67 bytes 18485 alloc-bytes 1371027
+3 You are using iText under the AGPL.
+3 
+3 If this is your intention, you have published your own source code as AGPL software too.
+3 Please let us know where to find your source code by sending a mail to agpl@apryse.com
+3 We'd be honored to add it to our list of AGPL projects built on top of iText
+3 and we'll explain how to remove this message from your error logs.
+3 
+3 If this wasn't your intention, you are probably using iText in a non-free environment.
+3 In this case, please contact us by filling out this form: http://itextpdf.com/sales
+3 If you are a customer, we'll explain how to install your license key to avoid this message.
+3 If you're not a customer, we'll explain the benefits of becoming a customer.
+3 itext plex svgletters median-ms 1891.33 min-ms 1871.87 max-ms 1901.81 bytes 16648 alloc-bytes 2415407
+3 You are using iText under the AGPL.
+3 
+3 If this is your intention, you have published your own source code as AGPL software too.
+3 Please let us know where to find your source code by sending a mail to agpl@apryse.com
+3 We'd be honored to add it to our list of AGPL projects built on top of iText
+3 and we'll explain how to remove this message from your error logs.
+3 
+3 If this wasn't your intention, you are probably using iText in a non-free environment.
+3 In this case, please contact us by filling out this form: http://itextpdf.com/sales
+3 If you are a customer, we'll explain how to install your license key to avoid this message.
+3 If you're not a customer, we'll explain the benefits of becoming a customer.
+3 itext plex multilingual median-ms 2.51 min-ms 2.49 max-ms 2.69 bytes 30162 alloc-bytes 1816904
+1 pdfbox noto invoice median-ms 2.98 min-ms 2.94 max-ms 3.30 bytes 14881 alloc-bytes 2328080
+1 pdfbox noto statement median-ms 5.48 min-ms 5.45 max-ms 5.63 bytes 39394 alloc-bytes 5131560
+1 pdfbox noto report median-ms 148.40 min-ms 147.80 max-ms 149.94 bytes 1814719 alloc-bytes 26315792
+1 pdfbox noto svgletters median-ms 1240.33 min-ms 1224.22 max-ms 1375.58 bytes 8303 alloc-bytes 2221635
+1 pdfbox noto multilingual median-ms 1.68 min-ms 1.66 max-ms 1.70 bytes 16549 alloc-bytes 2475344
+1 pdfjet noto invoice median-ms 1.61 min-ms 1.59 max-ms 1.67 bytes 16526 alloc-bytes 2978808
+1 pdfjet noto statement median-ms 3.74 min-ms 3.72 max-ms 3.81 bytes 41830 alloc-bytes 4435384
+1 pdfjet noto statement-table median-ms 4.45 min-ms 4.43 max-ms 4.51 bytes 42142 alloc-bytes 7015808
+1 pdfjet noto report median-ms 6.19 min-ms 5.96 max-ms 7.62 bytes 1819718 alloc-bytes 15567344
+1 pdfjet noto svgletters median-ms 1001.60 min-ms 998.95 max-ms 1007.04 bytes 11016 alloc-bytes 2977750
+1 pdfjet noto multilingual median-ms 1.18 min-ms 1.16 max-ms 1.20 bytes 17761 alloc-bytes 3027368
+1 itext noto invoice median-ms 5.87 min-ms 5.80 max-ms 6.05 bytes 32824 alloc-bytes 4388008
+1 itext noto statement median-ms 77.98 min-ms 73.21 max-ms 79.44 bytes 71552 alloc-bytes 89375680
+1 itext noto report median-ms 28.38 min-ms 28.01 max-ms 30.11 bytes 1836561 alloc-bytes 31663352
+1 itext noto svgletters median-ms 3124.55 min-ms 3096.61 max-ms 3147.83 bytes 26475 alloc-bytes 2626081
+1 itext noto multilingual median-ms 4.17 min-ms 4.16 max-ms 4.19 bytes 41709 alloc-bytes 2476920
+1 openpdf noto invoice median-ms 4.73 min-ms 4.67 max-ms 5.12 bytes 32069 alloc-bytes 2865104
+1 openpdf noto statement median-ms 20.76 min-ms 20.58 max-ms 22.13 bytes 68247 alloc-bytes 56987072
+1 openpdf noto report median-ms 8.15 min-ms 8.11 max-ms 9.57 bytes 1828456 alloc-bytes 14117368
+1 openpdf noto svgletters median-ms 2982.84 min-ms 2966.24 max-ms 3044.20 bytes 25456 alloc-bytes 1177187
+1 openpdf noto multilingual median-ms 3.22 min-ms 3.20 max-ms 3.26 bytes 33869 alloc-bytes 1190480
+2 pdfbox noto invoice median-ms 3.11 min-ms 2.96 max-ms 3.39 bytes 14881 alloc-bytes 2328080
+2 pdfbox noto statement median-ms 5.33 min-ms 5.30 max-ms 6.35 bytes 39394 alloc-bytes 5131560
+2 pdfbox noto report median-ms 149.88 min-ms 148.95 max-ms 151.52 bytes 1814719 alloc-bytes 26315968
+2 pdfbox noto svgletters median-ms 1228.30 min-ms 1217.41 max-ms 1388.32 bytes 8303 alloc-bytes 2222078
+2 pdfbox noto multilingual median-ms 1.69 min-ms 1.68 max-ms 1.75 bytes 16549 alloc-bytes 2479400
+2 openpdf noto invoice median-ms 4.74 min-ms 4.62 max-ms 5.04 bytes 32069 alloc-bytes 2861104
+2 openpdf noto statement median-ms 20.64 min-ms 20.50 max-ms 21.90 bytes 68247 alloc-bytes 56986896
+2 openpdf noto report median-ms 8.17 min-ms 8.09 max-ms 9.33 bytes 1828456 alloc-bytes 14117368
+2 openpdf noto svgletters median-ms 2985.18 min-ms 2956.46 max-ms 3056.42 bytes 25456 alloc-bytes 1177353
+2 openpdf noto multilingual median-ms 3.21 min-ms 3.19 max-ms 3.27 bytes 33869 alloc-bytes 1190504
+2 pdfjet noto invoice median-ms 1.61 min-ms 1.59 max-ms 1.67 bytes 16526 alloc-bytes 2978808
+2 pdfjet noto statement median-ms 3.75 min-ms 3.73 max-ms 3.77 bytes 41830 alloc-bytes 4434760
+2 pdfjet noto statement-table median-ms 4.45 min-ms 4.43 max-ms 4.52 bytes 42142 alloc-bytes 7015744
+2 pdfjet noto report median-ms 6.17 min-ms 5.90 max-ms 7.72 bytes 1819718 alloc-bytes 15567344
+2 pdfjet noto svgletters median-ms 1002.64 min-ms 999.49 max-ms 1005.07 bytes 11016 alloc-bytes 2977582
+2 pdfjet noto multilingual median-ms 1.17 min-ms 1.16 max-ms 1.24 bytes 17761 alloc-bytes 3027320
+2 itext noto invoice median-ms 5.87 min-ms 5.72 max-ms 6.04 bytes 32824 alloc-bytes 4386392
+2 itext noto statement median-ms 71.22 min-ms 70.10 max-ms 76.29 bytes 71552 alloc-bytes 89357424
+2 itext noto report median-ms 27.02 min-ms 26.90 max-ms 28.39 bytes 1836561 alloc-bytes 31679960
+2 itext noto svgletters median-ms 3043.95 min-ms 3025.33 max-ms 3070.25 bytes 26475 alloc-bytes 2626352
+2 itext noto multilingual median-ms 4.10 min-ms 4.08 max-ms 5.26 bytes 41709 alloc-bytes 2474632
+3 pdfjet noto invoice median-ms 1.60 min-ms 1.59 max-ms 1.63 bytes 16526 alloc-bytes 2974552
+3 pdfjet noto statement median-ms 3.74 min-ms 3.72 max-ms 3.77 bytes 41830 alloc-bytes 4430264
+3 pdfjet noto statement-table median-ms 4.43 min-ms 4.41 max-ms 4.49 bytes 42142 alloc-bytes 7011552
+3 pdfjet noto report median-ms 5.94 min-ms 5.89 max-ms 7.19 bytes 1819718 alloc-bytes 15563088
+3 pdfjet noto svgletters median-ms 996.56 min-ms 994.24 max-ms 1004.57 bytes 11016 alloc-bytes 2977654
+3 pdfjet noto multilingual median-ms 1.17 min-ms 1.16 max-ms 1.18 bytes 17761 alloc-bytes 3027368
+3 itext noto invoice median-ms 5.79 min-ms 5.76 max-ms 6.05 bytes 32824 alloc-bytes 4383192
+3 itext noto statement median-ms 76.44 min-ms 72.92 max-ms 80.37 bytes 71552 alloc-bytes 89263648
+3 itext noto report median-ms 28.21 min-ms 27.99 max-ms 29.36 bytes 1836561 alloc-bytes 31663984
+3 itext noto svgletters median-ms 3065.51 min-ms 3031.17 max-ms 3091.96 bytes 26475 alloc-bytes 2625663
+3 itext noto multilingual median-ms 4.13 min-ms 4.11 max-ms 4.18 bytes 41709 alloc-bytes 2474696
+3 pdfbox noto invoice median-ms 2.91 min-ms 2.88 max-ms 3.29 bytes 14881 alloc-bytes 2328080
+3 pdfbox noto statement median-ms 5.48 min-ms 5.46 max-ms 5.60 bytes 39394 alloc-bytes 5131560
+3 pdfbox noto report median-ms 149.10 min-ms 148.58 max-ms 150.65 bytes 1814719 alloc-bytes 26315880
+3 pdfbox noto svgletters median-ms 1224.18 min-ms 1211.33 max-ms 1368.25 bytes 8303 alloc-bytes 2221951
+3 pdfbox noto multilingual median-ms 1.71 min-ms 1.70 max-ms 1.75 bytes 16549 alloc-bytes 2479720
+3 openpdf noto invoice median-ms 4.72 min-ms 4.60 max-ms 4.81 bytes 32069 alloc-bytes 2855504
+3 openpdf noto statement median-ms 20.55 min-ms 19.94 max-ms 22.92 bytes 68247 alloc-bytes 56651840
+3 openpdf noto report median-ms 8.21 min-ms 8.14 max-ms 9.60 bytes 1828456 alloc-bytes 14086512
+3 openpdf noto svgletters median-ms 2975.80 min-ms 2945.61 max-ms 3043.11 bytes 25456 alloc-bytes 1176653
+3 openpdf noto multilingual median-ms 3.22 min-ms 3.18 max-ms 3.27 bytes 33869 alloc-bytes 1190480

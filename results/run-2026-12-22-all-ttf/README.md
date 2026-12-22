@@ -1,0 +1,8 @@
+# The run of 22 December 2026, every library on the .ttf files
+
+The same as run-2026-12-22-best, PDFjet 9.2.9 main at f085aff45, but every
+library, PDFjet's versions too, reading the .ttf files (FONTS=ttf
+./run-all.sh), right after the .otf run on the same quiet machine, 13:49 to
+14:16. Every step passed (overnight.log). The report's switch shows "All
+.ttf" from this run: PDFjet's figures beside the other libraries' of the
+main run.

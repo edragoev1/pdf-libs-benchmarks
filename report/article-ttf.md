@@ -15,15 +15,17 @@ configuration and run the benchmark again.**
 
 | Library | Version | License | Java |
 |---|---|---|---|
-| PDFjet (core) | 9.2.7 | MIT | 8 and later |
+| PDFjet (core) | 9.2.9 | MIT | 8 and later |
 | Apache PDFBox | 3.0.8 | Apache 2.0 | 8 and later |
 | iText Core | 9.8.1 | AGPL-3.0 or commercial | 8 and later |
 | OpenPDF | 4.0.1 | LGPL-2.1 or MPL-2.0 | 25 and later |
 
 The newest releases on Maven Central on 13 December 2026: OpenPDF 4.0.1,
 a major release of that day that needs Java 25; iText 9.8.1 of 16 November,
-a security release; PDFBox 3.0.8, as before; and PDFjet 9.2.7 of
-12 December. OpenPDF 4.0.1 took longer here than 3.0.5 in the run of
+a security release; PDFBox 3.0.8, as before; and PDFjet 9.2.9 of
+15 December, run on 22 December from its main branch, four commits after
+the release (object streams for tagged PDFs and a Markdown fix, neither of
+which changes the untagged PDFs of these programs). OpenPDF 4.0.1 took longer here than 3.0.5 in the run of
 12 December, in all three rounds: the invoice 3.9 ms against 2.6, the
 1,000 letters with the PNG logo 3.0 s against 1.9. For the letters
 with an SVG logo, the modules the others need to draw SVG, each at its
@@ -198,8 +200,10 @@ PDFjet for Rust has an API of its own and is compiled to WebAssembly as
 PDFjet.wasm, the npm package @pdfjet/core. Both make every PDF tagged for
 screen readers (PDF/UA-1), which the other programs' PDFs are not: a
 structure tree for every heading, paragraph and table cell. That is why
-their files are larger, ten times for the statement's 3,600 cells, and part
-of their time. The Rust program draws with the crate's TextFrame, Table,
+their files are larger, and part of their time. PDFjet for Rust packs the
+structure tree in compressed object streams, so its statement of 3,600
+cells is three times the size of the others'; PDFjet.wasm, @pdfjet/core
+1.0.11 here, does not yet, and its statement is ten times. The Rust program draws with the crate's TextFrame, Table,
 BigTable and images, as the other ports do. PDFjet.wasm takes a document of
 JSON, headings, paragraphs, a table and images, and lays it out itself, near
 the other documents but not the same (its statement is 15 pages, its rows
@@ -270,13 +274,13 @@ them but not ranked against them.
 
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| invoice, 1 page | 3.0 \* | 4.6 | 3.9 | **1.5** | 1.1 | 1.2 | 1.6 \* | 1.5 | 1.4 |
-| statement, 12 pages | 5.9 \* | 71.2 \* | 19.6 | **3.5** | 3.1 | 2.9 \* | 6.6 | 4.2 | 5.0 |
-| statement, PDFjet's Table | — | — | — | 4.2 \* | 4.8 | 4.4 \* | 10.2 | 5.0 | — |
-| report, 18 pages | 151.5 | 25.1 | 7.1 | **5.4** | 7.9 | 7.1 \* | 17.6 | 4.8 | 5.1 \* |
-| multilingual, 1 page | 2.0 | 2.5 | 2.6 | **1.3** | 0.8 | 1.0 \* | 1.6 | 0.8 | 1.0 \* |
-| the 1,000 letters, PNG logo, s | 2.50 | 2.00 | 3.04 | **1.22** | 0.97 | 1.25 \* | 1.43 | 1.05 | 1.10 |
-| the 1,000 letters, SVG logo, s | 1.28 | 1.91 | 2.09 | **0.75** | 0.59 | 0.85 \* | 1.52 | 0.46 | 0.68 |
+| invoice, 1 page | 3.1 \* | 4.5 \* | 3.8 | **1.5** | 1.1 | 1.3 \* | 1.7 \* | 1.1 | 1.4 |
+| statement, 12 pages | 5.8 \* | 70.5 \* | 20.1 | **3.5** | 3.1 | 2.9 | 6.6 | 4.8 | 5.0 |
+| statement, PDFjet's Table | — | — | — | 4.2 | 4.9 \* | 4.3 \* | 10.2 | 5.3 | — |
+| report, 18 pages | 151.4 | 25.0 \* | 7.1 | **5.4** | 7.3 \* | 6.9 \* | 17.3 | 2.9 | 5.6 \* |
+| multilingual, 1 page | 2.0 | 2.5 | 2.6 | **1.3** | 0.8 | 1.0 \* | 1.6 | 0.6 | 1.0 |
+| the 1,000 letters, PNG logo, s | 2.50 | 1.99 | 3.02 | **1.22** | 0.97 | 1.25 | 1.42 | 0.72 | 1.09 |
+| the 1,000 letters, SVG logo, s | 1.28 | 1.91 | 2.08 | **0.74** | 0.59 | 0.88 | 1.51 | 0.39 | 0.67 |
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
@@ -288,12 +292,12 @@ With Noto Sans, a large font, ms (the letters: the batch of 1,000, s):
 
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| invoice | 3.0 \* | 5.9 | 4.7 | **1.5** | 1.2 | 1.6 \* | 2.7 \* | 1.1 | 1.5 |
-| statement | 5.6 | 72.5 \* | 21.0 | **3.7** | 3.4 | 3.3 \* | 7.3 | 4.1 | 5.1 |
-| statement, PDFjet's Table | — | — | — | 4.3 | 5.1 \* | 4.7 | 11.1 | 5.0 | — |
-| report | 149.2 | 28.7 | 8.3 \* | **5.8** | 8.7 | 7.7 | 18.4 | 5.1 | 6.2 |
-| multilingual | 1.7 | 4.2 | 3.2 | **1.2** | 0.9 \* | 1.4 \* | 1.9 | 0.6 | 1.0 |
-| the 1,000 letters, SVG logo, s | 1.24 \* | 3.08 | 3.00 | **0.85** | 0.84 | 1.17 \* | 1.84 | 0.40 | 0.82 |
+| invoice | 3.0 \* | 5.9 | 4.7 | **1.5** | 1.2 \* | 1.6 \* | 2.3 \* | 0.8 | 1.5 |
+| statement | 5.5 | 76.4 \* | 20.6 | **3.6** | 3.3 \* | 3.4 \* | 7.3 | 4.8 | 5.1 |
+| statement, PDFjet's Table | — | — | — | 4.3 | 4.8 \* | 4.7 | 11.5 | 5.3 | — |
+| report | 149.1 | 28.2 | 8.2 | **5.8** | 7.6 \* | 7.5 | 18.0 | 3.0 | 5.9 |
+| multilingual | 1.7 | 4.1 | 3.2 | **1.2** | 0.9 \* | 1.3 \* | 1.9 | 0.5 | 1.0 |
+| the 1,000 letters, SVG logo, s | 1.23 | 3.07 | 2.98 | **0.85** | 0.83 | 1.20 \* | 1.83 | 0.35 | 0.82 |
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
@@ -305,11 +309,11 @@ The size of the PDFs, KB:
 
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| invoice | **19** | 24 | 23 | 22 | 22 | 22 | 23 | 37 | 39 |
-| statement | **42** | 62 | 58 | 44 | 43 | 44 | 49 | 406 | 419 |
-| statement, PDFjet's Table | — | — | — | 44 | 44 | 44 | 50 | 396 | — |
-| report | **1,816** | 1,824 | 1,817 | 1,820 | 1,819 | 1,820 | 1,822 | 1,850 | 1,855 |
-| multilingual | **22** | 30 | 26 | 26 | 26 | 27 | 28 | 35 | 37 |
+| invoice | **19** | 24 | 23 | 22 | 22 | 22 | 23 | 31 | 39 |
+| statement | **42** | 62 | 58 | 44 | 43 | 44 | 49 | 135 | 419 |
+| statement, PDFjet's Table | — | — | — | 44 | 44 | 44 | 50 | 127 | — |
+| report | **1,816** | 1,824 | 1,817 | 1,820 | 1,819 | 1,820 | 1,822 | 1,841 | 1,855 |
+| multilingual | **22** | 30 | 26 | 26 | 26 | 27 | 28 | 34 | 37 |
 | one letter | **11** | 17 | 15 | 15 | 15 | 15 | 15 | 22 | 24 |
 
 \*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
@@ -324,9 +328,9 @@ allocation of the process; Node does not count the memory of WebAssembly:
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | invoice | 1.5 | 3.6 | 2.5 | **1.0** | 1.0 | 1.3 | 4.0 | 2.0 | — |
-| statement | 5.6 | 71.5 | 56.6 | **2.5** | 2.0 | 2.2 | 5.1 | 5.0 | — |
-| statement, PDFjet's Table | — | — | — | 5.0 | 5.8 | 5.0 | 7.9 | 9.6 | — |
-| report | 29.8 | 26.8 | 13.6 | **13.3** | 13.2 | 9.2 | 18.2 | 13.2 | — |
+| statement | 5.6 | 71.3 | 56.6 | **2.5** | 2.0 | 2.2 | 5.1 | 6.3 | — |
+| statement, PDFjet's Table | — | — | — | 5.0 | 5.8 | 5.0 | 7.9 | 9.9 | — |
+| report | 29.8 | 26.8 | 13.6 | **13.3** | 13.2 | 9.2 | 18.2 | 11.9 | — |
 | multilingual | 1.8 | 1.8 | **0.9** | 1.0 | 1.0 | 1.3 | 2.8 | 1.1 | — |
 | one letter | 1.4 | 2.4 | **0.8** | 1.0 | 0.9 | 1.5 | 2.7 | 0.9 | — |
 
@@ -340,17 +344,17 @@ or a desktop app on its first export, ms; then the peak memory of the whole proc
 
 | | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| the invoice, ms | 185.3 | 245.1 | 218.3 | **51.6** | 55.2 | 4.1 | 3.7 | 2.0 | 38.1 |
-| the statement, ms | 201.0 | 531.2 | 259.0 | **66.5** | 52.2 | 4.7 | 10.1 | 5.2 | 44.4 |
-| the report, ms | 393.0 | 362.3 | 193.2 | **86.1** | 76.2 | 10.4 | 23.1 | 7.7 | 44.1 |
-| the notice, ms | 155.7 | 199.7 | 139.3 | **40.0** | 44.2 | 2.6 | 5.5 | 1.2 | 32.1 |
-| the first letter, ms | 316.2 | 349.9 | 449.5 | **41.4** | 59.1 | 2.2 | 3.2 | 0.9 | 36.0 |
+| the invoice, ms | 189.1 | 243.6 | 218.4 | **51.9** | 56.0 | 4.2 | 3.4 | 1.8 | 37.8 |
+| the statement, ms | 200.1 | 536.1 | 260.3 | **67.7** | 52.5 | 4.6 | 9.8 | 6.0 | 45.0 |
+| the report, ms | 390.5 | 366.3 | 193.1 | **85.8** | 77.1 | 10.2 | 22.9 | 5.8 | 44.8 |
+| the notice, ms | 156.2 | 201.5 | 141.4 | **40.4** | 44.7 | 2.6 | 5.5 | 1.1 | 31.7 |
+| the first letter, ms | 313.9 | 350.5 | 456.6 | **41.4** | 59.5 | 2.4 | 3.1 | 0.8 | 36.1 |
 | the invoice, the whole process, ms | 240 | 300 | 270 | **80** | 80 | under 10 | 10 | under 10 | 70 |
 | the invoice, peak memory, MB | 82 | 89 | 91 | **54** | 44 | 11 | 29 | 7 | 77 |
-| the statement, peak memory, MB | 91 | 168 | 135 | **62** | 45 | 10 | 33 | 8 | 85 |
-| the report, peak memory, MB | 115 | 137 | 101 | **75** | 55 | 15 | 35 | 9 | 87 |
-| the notice, peak memory, MB | 80 | 85 | 74 | **54** | 44 | 9 | 29 | 7 | 82 |
-| the first letter, peak memory, MB | 107 | 133 | 154 | **55** | 44 | 9 | 29 | 6 | 77 |
+| the statement, peak memory, MB | 91 | 168 | 137 | **62** | 45 | 10 | 34 | 7 | 85 |
+| the report, peak memory, MB | 115 | 140 | 101 | **75** | 55 | 15 | 35 | 9 | 89 |
+| the notice, peak memory, MB | 80 | 85 | 74 | **54** | 44 | 9 | 29 | 6 | 82 |
+| the first letter, peak memory, MB | 107 | 132 | 154 | **54** | 44 | 9 | 29 | 6 | 77 |
 
 \*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 

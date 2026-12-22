@@ -1,6 +1,6 @@
-1 plex pdfjet-go max-rss-kb 24580 wall-s 27.68
-2 plex pdfjet-go max-rss-kb 25168 wall-s 27.98
-3 plex pdfjet-go max-rss-kb 24596 wall-s 27.83
-1 noto pdfjet-go max-rss-kb 27856 wall-s 22.56
-2 noto pdfjet-go max-rss-kb 27084 wall-s 22.60
-3 noto pdfjet-go max-rss-kb 27164 wall-s 23.27
+1 plex pdfjet-go max-rss-kb 24740 wall-s 27.99
+2 plex pdfjet-go max-rss-kb 24168 wall-s 27.55
+3 plex pdfjet-go max-rss-kb 24880 wall-s 28.02
+1 noto pdfjet-go max-rss-kb 27960 wall-s 22.55
+2 noto pdfjet-go max-rss-kb 27624 wall-s 23.20
+3 noto pdfjet-go max-rss-kb 27264 wall-s 22.56

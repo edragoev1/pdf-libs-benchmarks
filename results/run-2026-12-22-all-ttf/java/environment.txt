@@ -1,0 +1,7 @@
+openjdk version "25.0.4.1" 2026-08-18 LTS
+PDFjet v9.2.9-4-gf085aff45, f085aff45 Object streams for the structure elements in Java, C#, Go and Swift
+iText 9.8.1, OpenPDF 4.0.1, PDFBox 3.0.8
+fonts: every library .ttfttf
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-22T13:49:11-05:00
+2026-12-22T14:03:44-05:00

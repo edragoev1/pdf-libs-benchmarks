@@ -1,129 +1,129 @@
 #caption|Time per document|These tests use IBM Plex Sans.
-Invoice, 1 page|warm, ms|PDFBox **=3.0=3.0 \*=3.04|iText=4.6=4.6=4.58|OpenPDF=3.9=3.9=3.88|PDFjet=1.3=1.3 \*=1.29
-Statement, 12 pages|warm, ms|PDFBox **=5.9=5.9 \*=5.93|iText=71.2=71.2 \*=71.15|OpenPDF=19.6=19.6=19.57|PDFjet=3.4=3.4=3.4
-Report, 18 pages|warm, ms|PDFBox **=151.5=151.5=151.49|iText=25.1=25.1=25.06|OpenPDF=7.1=7.1=7.13|PDFjet=5.3=5.3=5.27
-Multilingual notice|warm, ms|PDFBox **=2.0=2.0=2.0|iText=2.5=2.5=2.52|OpenPDF=2.6=2.6=2.58|PDFjet=0.9=0.9=0.86
-1,000 letters, SVG logo|warm, s|PDFBox **=1.28=1.28=1.28454|iText=1.91=1.91=1.90673|OpenPDF=2.09=2.09=2.0910300000000004|PDFjet=0.65=0.65=0.6451399999999999
+Invoice, 1 page|warm, ms|PDFBox **=3.1=3.1 \*=3.11|iText=4.5=4.5 \*=4.51|OpenPDF=3.8=3.8=3.8|PDFjet=1.3=1.3=1.26
+Statement, 12 pages|warm, ms|PDFBox **=5.8=5.8 \*=5.84|iText=70.5=70.5 \*=70.54|OpenPDF=20.1=20.1=20.05|PDFjet=3.4=3.4=3.35
+Report, 18 pages|warm, ms|PDFBox **=151.4=151.4=151.42|iText=25.0=25.0 \*=25.04|OpenPDF=7.1=7.1=7.06|PDFjet=5.2=5.2=5.25
+Multilingual notice|warm, ms|PDFBox **=2.0=2.0=2.02|iText=2.5=2.5=2.53|OpenPDF=2.6=2.6=2.58|PDFjet=0.9=0.9=0.86
+1,000 letters, SVG logo|warm, s|PDFBox **=1.28=1.28=1.28166|iText=1.91=1.91=1.91199|OpenPDF=2.08=2.08=2.0797|PDFjet=0.64=0.64=0.63515
 #caption|Time per document, Noto Sans|These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.
-Invoice, Noto Sans|warm, ms|PDFBox **=3.0=3.0 \*=3.04|iText=5.9=5.9=5.86|OpenPDF=4.7=4.7=4.66|PDFjet=1.6=1.6=1.61
-Statement, Noto Sans|warm, ms|PDFBox **=5.6=5.6=5.58|iText=72.5=72.5 \*=72.55|OpenPDF=21.0=21.0=20.99|PDFjet=3.8=3.8=3.75
-Report, Noto Sans|warm, ms|PDFBox **=149.2=149.2=149.22|iText=28.7=28.7=28.67|OpenPDF=8.3=8.3 \*=8.27|PDFjet=6.0=6.0=5.95
-Multilingual, Noto Sans|warm, ms|PDFBox **=1.7=1.7=1.7|iText=4.2=4.2=4.16|OpenPDF=3.2=3.2=3.22|PDFjet=1.2=1.2=1.18
-1,000 letters, SVG logo|warm, s|PDFBox **=1.24=1.24 \*=1.24335|iText=3.08=3.08=3.07713|OpenPDF=3.00=3.00=3.0010700000000003|PDFjet=1.01=1.01=1.0061
+Invoice, Noto Sans|warm, ms|PDFBox **=3.0=3.0 \*=2.98|iText=5.9=5.9=5.87|OpenPDF=4.7=4.7=4.73|PDFjet=1.6=1.6=1.61
+Statement, Noto Sans|warm, ms|PDFBox **=5.5=5.5=5.48|iText=76.4=76.4 \*=76.44|OpenPDF=20.6=20.6=20.64|PDFjet=3.7=3.7=3.74
+Report, Noto Sans|warm, ms|PDFBox **=149.1=149.1=149.1|iText=28.2=28.2=28.21|OpenPDF=8.2=8.2=8.17|PDFjet=6.2=6.2=6.17
+Multilingual, Noto Sans|warm, ms|PDFBox **=1.7=1.7=1.69|iText=4.1=4.1=4.13|OpenPDF=3.2=3.2=3.22|PDFjet=1.2=1.2=1.17
+1,000 letters, SVG logo|warm, s|PDFBox **=1.23=1.23=1.2283|iText=3.07=3.07=3.06551|OpenPDF=2.98=2.98=2.98284|PDFjet=1.00=1.00=1.0016
 #page|The size of the PDFs and memory
 #caption|The size of the PDFs|These tests use IBM Plex Sans.
-Size, the invoice|KB|PDFBox **=19=19=18.66|iText=24=24=24.086|OpenPDF=23=23=22.711|PDFjet=17=17=17.355
-Size, the statement|KB|PDFBox **=42=42=42.468|iText=62=62=61.988|OpenPDF=58=58=58.291|PDFjet=40=40=40.33
-Size, the report|KB|PDFBox **=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.788|PDFjet=1816=1,816=1815.77
-Size, the notice|KB|PDFBox **=22=22=21.922|iText=30=30=30.162|OpenPDF=26=26=26.186|PDFjet=19=19=18.96
-Size, one letter|KB|PDFBox **=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=15.101|PDFjet=12=12=11.549
+Size, the invoice|KB|PDFBox **=19=19=18.66|iText=24=24=24.086|OpenPDF=23=23=22.711|PDFjet=17=17=17.359
+Size, the statement|KB|PDFBox **=42=42=42.468|iText=62=62=61.988|OpenPDF=58=58=58.291|PDFjet=40=40=40.334
+Size, the report|KB|PDFBox **=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.788|PDFjet=1816=1,816=1815.774
+Size, the notice|KB|PDFBox **=22=22=21.922|iText=30=30=30.162|OpenPDF=26=26=26.186|PDFjet=19=19=18.964
+Size, one letter|KB|PDFBox **=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=15.101|PDFjet=12=12=11.553
 #caption|Memory allocated per document|These tests use IBM Plex Sans.
-Memory, the invoice|MB allocated|PDFBox **=1.5=1.5=1.48844|iText=3.6=3.6=3.61884|OpenPDF=2.5=2.5=2.46124|PDFjet=1.2=1.2=1.209248
-Memory, the statement|MB allocated|PDFBox **=5.6=5.6=5.60028|iText=71.5=71.5=71.505144|OpenPDF=56.6=56.6=56.58704|PDFjet=2.6=2.6=2.6326
-Memory, the report|MB allocated|PDFBox **=29.8=29.8=29.81276|iText=26.8=26.8=26.846232|OpenPDF=13.6=13.6=13.58512|PDFjet=13.5=13.5=13.521512
-Memory, the notice|MB allocated|PDFBox **=1.8=1.8=1.815896|iText=1.8=1.8=1.817568|OpenPDF=0.9=0.9=0.873416|PDFjet=1.3=1.3=1.277184
-Memory, one letter|MB allocated|PDFBox **=1.4=1.4=1.375841|iText=2.4=2.4=2.415759|OpenPDF=0.8=0.8=0.815648|PDFjet=1.2=1.2=1.201634
+Memory, the invoice|MB allocated|PDFBox **=1.5=1.5=1.49016|iText=3.6=3.6=3.611392|OpenPDF=2.5=2.5=2.4618|PDFjet=1.2=1.2=1.209928
+Memory, the statement|MB allocated|PDFBox **=5.6=5.6=5.644632|iText=71.3=71.3=71.319192|OpenPDF=56.6=56.6=56.618704|PDFjet=2.6=2.6=2.633216
+Memory, the report|MB allocated|PDFBox **=29.8=29.8=29.812952|iText=26.8=26.8=26.776792|OpenPDF=13.6=13.6=13.588536|PDFjet=13.5=13.5=13.522096
+Memory, the notice|MB allocated|PDFBox **=1.8=1.8=1.816088|iText=1.8=1.8=1.815648|OpenPDF=0.9=0.9=0.873368|PDFjet=1.3=1.3=1.27776
+Memory, one letter|MB allocated|PDFBox **=1.4=1.4=1.375891|iText=2.4=2.4=2.412827|OpenPDF=0.8=0.8=0.816277|PDFjet=1.2=1.2=1.202212
 #page|Every library on the .otf files: time per document
 #caption|Time per document|These tests use IBM Plex Sans.
-Invoice, 1 page|warm, ms|PDFBox **=12.8=12.8=12.75|iText=5.5=5.5=5.54|OpenPDF=3.2=3.2=3.23|PDFjet=1.3=1.3 \*=1.29
-Statement, 12 pages|warm, ms|PDFBox **=16.3=16.3=16.29|iText=70.8=70.8 \*=70.75|OpenPDF=18.8=18.8=18.77|PDFjet=3.4=3.4=3.4
-Report, 18 pages|warm, ms|PDFBox **=160.4=160.4=160.41|iText=25.4=25.4 \*=25.41|OpenPDF=6.7=6.7 \*=6.67|PDFjet=5.3=5.3=5.27
-Multilingual notice|warm, ms|PDFBox **=10.8=10.8=10.85|iText=2.7=2.7=2.7|OpenPDF=1.7=1.7=1.73|PDFjet=0.9=0.9=0.86
-1,000 letters, SVG logo|warm, s|PDFBox **=11.08=11.08=11.08034|iText=2.61=2.61=2.61297|OpenPDF=1.49=1.49=1.48952|PDFjet=0.65=0.65=0.6451399999999999
+Invoice, 1 page|warm, ms|PDFBox **=12.7=12.7=12.74|iText=5.4=5.4=5.39|OpenPDF=3.2=3.2=3.23|PDFjet=1.3=1.3=1.26
+Statement, 12 pages|warm, ms|PDFBox **=16.4=16.4=16.39|iText=68.0=68.0 \*=67.97|OpenPDF=19.1=19.1=19.13|PDFjet=3.4=3.4=3.35
+Report, 18 pages|warm, ms|PDFBox **=160.8=160.8=160.84|iText=24.7=24.7 \*=24.71|OpenPDF=6.7=6.7=6.65|PDFjet=5.2=5.2=5.25
+Multilingual notice|warm, ms|PDFBox **=10.9=10.9=10.87|iText=2.7=2.7=2.68|OpenPDF=1.7=1.7=1.73|PDFjet=0.9=0.9=0.86
+1,000 letters, SVG logo|warm, s|PDFBox **=11.05=11.05=11.050379999999999|iText=2.58=2.58=2.57537|OpenPDF=1.49=1.49=1.4924600000000001|PDFjet=0.64=0.64=0.63515
 #caption|Time per document, Noto Sans|These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.
-Invoice, Noto Sans|warm, ms|PDFBox **=35.2=35.2 \*=35.18|iText=11.1=11.1 \*=11.05|OpenPDF=6.9=6.9=6.94|PDFjet=1.6=1.6=1.61
-Statement, Noto Sans|warm, ms|PDFBox **=37.1=37.1=37.11|iText=80.8=80.8=80.85|OpenPDF=22.3=22.3=22.26|PDFjet=3.8=3.8=3.75
-Report, Noto Sans|warm, ms|PDFBox **=181.7=181.7=181.67|iText=31.8=31.8=31.82|OpenPDF=10.6=10.6=10.6|PDFjet=6.0=6.0=5.95
-Multilingual, Noto Sans|warm, ms|PDFBox **=31.9=31.9=31.89|iText=7.7=7.7=7.72|OpenPDF=5.5=5.5=5.49|PDFjet=1.2=1.2=1.18
-1,000 letters, SVG logo|warm, s|PDFBox **=32.29=32.29=32.28894|iText=7.52=7.52=7.51551|OpenPDF=5.17=5.17=5.16833|PDFjet=1.01=1.01=1.0061
+Invoice, Noto Sans|warm, ms|PDFBox **=35.7=35.7 \*=35.73|iText=11.1=11.1=11.13|OpenPDF=7.0=7.0=6.96|PDFjet=1.6=1.6=1.61
+Statement, Noto Sans|warm, ms|PDFBox **=37.1=37.1=37.13|iText=80.7=80.7=80.65|OpenPDF=22.9=22.9=22.87|PDFjet=3.7=3.7=3.74
+Report, Noto Sans|warm, ms|PDFBox **=181.1=181.1=181.14|iText=32.1=32.1=32.09|OpenPDF=10.7=10.7=10.7|PDFjet=6.2=6.2=6.17
+Multilingual, Noto Sans|warm, ms|PDFBox **=31.9=31.9=31.9|iText=7.7=7.7=7.71|OpenPDF=5.5=5.5=5.5|PDFjet=1.2=1.2=1.17
+1,000 letters, SVG logo|warm, s|PDFBox **=32.26=32.26=32.25958|iText=7.55=7.55=7.5491|OpenPDF=5.18=5.18=5.17626|PDFjet=1.00=1.00=1.0016
 #page|Every library on the .otf files: the size of the PDFs and memory
 #caption|The size of the PDFs|These tests use IBM Plex Sans.
-Size, the invoice|KB|PDFBox **=177=177=177.027|iText=39=39=38.708|OpenPDF=29=29=29.085|PDFjet=17=17=17.355
-Size, the statement|KB|PDFBox **=205=205=204.985|iText=78=78=78.012|OpenPDF=66=66=65.747|PDFjet=40=40=40.33
-Size, the report|KB|PDFBox **=1977=1,977=1976.685|iText=1840=1,840=1840.03|OpenPDF=1824=1,824=1823.655|PDFjet=1816=1,816=1815.77
-Size, the notice|KB|PDFBox **=173=173=173.381|iText=39=39=38.961|OpenPDF=30=30=30.499|PDFjet=19=19=18.96
-Size, one letter|KB|PDFBox **=174=174=173.605|iText=33=33=33.23|OpenPDF=22=22=21.758|PDFjet=12=12=11.549
+Size, the invoice|KB|PDFBox **=177=177=177.027|iText=39=39=38.708|OpenPDF=29=29=29.085|PDFjet=17=17=17.359
+Size, the statement|KB|PDFBox **=205=205=204.985|iText=78=78=78.012|OpenPDF=66=66=65.747|PDFjet=40=40=40.334
+Size, the report|KB|PDFBox **=1977=1,977=1976.685|iText=1840=1,840=1840.03|OpenPDF=1824=1,824=1823.655|PDFjet=1816=1,816=1815.774
+Size, the notice|KB|PDFBox **=173=173=173.381|iText=39=39=38.961|OpenPDF=30=30=30.499|PDFjet=19=19=18.964
+Size, one letter|KB|PDFBox **=174=174=173.605|iText=33=33=33.23|OpenPDF=22=22=21.758|PDFjet=12=12=11.553
 #caption|Memory allocated per document|These tests use IBM Plex Sans.
-Memory, the invoice|MB allocated|PDFBox **=2.6=2.6=2.570008|iText=4.0=4.0=3.959624|OpenPDF=2.5=2.5=2.516448|PDFjet=1.2=1.2=1.209248
-Memory, the statement|MB allocated|PDFBox **=7.1=7.1=7.069664|iText=72.0=72.0=71.9566|OpenPDF=56.5=56.5=56.463776|PDFjet=2.6=2.6=2.6326
-Memory, the report|MB allocated|PDFBox **=30.5=30.5=30.490952|iText=27.6=27.6=27.61032|OpenPDF=13.9=13.9=13.897112|PDFjet=13.5=13.5=13.521512
-Memory, the notice|MB allocated|PDFBox **=2.6=2.6=2.575352|iText=2.0=2.0=2.021728|OpenPDF=0.9=0.9=0.927152|PDFjet=1.3=1.3=1.277184
-Memory, one letter|MB allocated|PDFBox **=2.7=2.7=2.673444|iText=2.8=2.8=2.755402|OpenPDF=0.9=0.9=0.864242|PDFjet=1.2=1.2=1.201634
+Memory, the invoice|MB allocated|PDFBox **=2.6=2.6=2.570144|iText=4.0=4.0=3.956544|OpenPDF=2.5=2.5=2.518416|PDFjet=1.2=1.2=1.209928
+Memory, the statement|MB allocated|PDFBox **=7.1=7.1=7.069664|iText=71.8=71.8=71.791608|OpenPDF=56.5=56.5=56.463776|PDFjet=2.6=2.6=2.633216
+Memory, the report|MB allocated|PDFBox **=30.5=30.5=30.491016|iText=27.6=27.6=27.578696|OpenPDF=13.9=13.9=13.896928|PDFjet=13.5=13.5=13.522096
+Memory, the notice|MB allocated|PDFBox **=2.6=2.6=2.575328|iText=2.0=2.0=2.021728|OpenPDF=0.9=0.9=0.92712|PDFjet=1.3=1.3=1.27776
+Memory, one letter|MB allocated|PDFBox **=2.7=2.7=2.673426|iText=2.8=2.8=2.755673|OpenPDF=0.9=0.9=0.864217|PDFjet=1.2=1.2=1.202212
 #page|Every library on the .ttf files: time per document
 #caption|Time per document|These tests use IBM Plex Sans.
-Invoice, 1 page|warm, ms|PDFBox **=3.0=3.0 \*=3.04|iText=4.6=4.6=4.58|OpenPDF=3.9=3.9=3.88|PDFjet=1.5=1.5=1.46
-Statement, 12 pages|warm, ms|PDFBox **=5.9=5.9 \*=5.93|iText=71.2=71.2 \*=71.15|OpenPDF=19.6=19.6=19.57|PDFjet=3.5=3.5=3.5
-Report, 18 pages|warm, ms|PDFBox **=151.5=151.5=151.49|iText=25.1=25.1=25.06|OpenPDF=7.1=7.1=7.13|PDFjet=5.4=5.4=5.42
-Multilingual notice|warm, ms|PDFBox **=2.0=2.0=2.0|iText=2.5=2.5=2.52|OpenPDF=2.6=2.6=2.58|PDFjet=1.3=1.3=1.26
-1,000 letters, SVG logo|warm, s|PDFBox **=1.28=1.28=1.28454|iText=1.91=1.91=1.90673|OpenPDF=2.09=2.09=2.0910300000000004|PDFjet=0.75=0.75=0.74513
+Invoice, 1 page|warm, ms|PDFBox **=3.1=3.1 \*=3.11|iText=4.5=4.5 \*=4.51|OpenPDF=3.8=3.8=3.8|PDFjet=1.5=1.5=1.47
+Statement, 12 pages|warm, ms|PDFBox **=5.8=5.8 \*=5.84|iText=70.5=70.5 \*=70.54|OpenPDF=20.1=20.1=20.05|PDFjet=3.5=3.5=3.51
+Report, 18 pages|warm, ms|PDFBox **=151.4=151.4=151.42|iText=25.0=25.0 \*=25.04|OpenPDF=7.1=7.1=7.06|PDFjet=5.4=5.4=5.41
+Multilingual notice|warm, ms|PDFBox **=2.0=2.0=2.02|iText=2.5=2.5=2.53|OpenPDF=2.6=2.6=2.58|PDFjet=1.3=1.3=1.28
+1,000 letters, SVG logo|warm, s|PDFBox **=1.28=1.28=1.28166|iText=1.91=1.91=1.91199|OpenPDF=2.08=2.08=2.0797|PDFjet=0.74=0.74=0.7385900000000001
 #caption|Time per document, Noto Sans|These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.
-Invoice, Noto Sans|warm, ms|PDFBox **=3.0=3.0 \*=3.04|iText=5.9=5.9=5.86|OpenPDF=4.7=4.7=4.66|PDFjet=1.5=1.5=1.49
-Statement, Noto Sans|warm, ms|PDFBox **=5.6=5.6=5.58|iText=72.5=72.5 \*=72.55|OpenPDF=21.0=21.0=20.99|PDFjet=3.7=3.7=3.71
-Report, Noto Sans|warm, ms|PDFBox **=149.2=149.2=149.22|iText=28.7=28.7=28.67|OpenPDF=8.3=8.3 \*=8.27|PDFjet=5.8=5.8=5.78
-Multilingual, Noto Sans|warm, ms|PDFBox **=1.7=1.7=1.7|iText=4.2=4.2=4.16|OpenPDF=3.2=3.2=3.22|PDFjet=1.2=1.2=1.17
-1,000 letters, SVG logo|warm, s|PDFBox **=1.24=1.24 \*=1.24335|iText=3.08=3.08=3.07713|OpenPDF=3.00=3.00=3.0010700000000003|PDFjet=0.85=0.85=0.8492799999999999
+Invoice, Noto Sans|warm, ms|PDFBox **=3.0=3.0 \*=2.98|iText=5.9=5.9=5.87|OpenPDF=4.7=4.7=4.73|PDFjet=1.5=1.5=1.47
+Statement, Noto Sans|warm, ms|PDFBox **=5.5=5.5=5.48|iText=76.4=76.4 \*=76.44|OpenPDF=20.6=20.6=20.64|PDFjet=3.6=3.6=3.62
+Report, Noto Sans|warm, ms|PDFBox **=149.1=149.1=149.1|iText=28.2=28.2=28.21|OpenPDF=8.2=8.2=8.17|PDFjet=5.8=5.8=5.84
+Multilingual, Noto Sans|warm, ms|PDFBox **=1.7=1.7=1.69|iText=4.1=4.1=4.13|OpenPDF=3.2=3.2=3.22|PDFjet=1.2=1.2=1.17
+1,000 letters, SVG logo|warm, s|PDFBox **=1.23=1.23=1.2283|iText=3.07=3.07=3.06551|OpenPDF=2.98=2.98=2.98284|PDFjet=0.85=0.85=0.84754
 #page|Every library on the .ttf files: the size of the PDFs and memory
 #caption|The size of the PDFs|These tests use IBM Plex Sans.
-Size, the invoice|KB|PDFBox **=19=19=18.66|iText=24=24=24.086|OpenPDF=23=23=22.711|PDFjet=22=22=22.026
-Size, the statement|KB|PDFBox **=42=42=42.468|iText=62=62=61.988|OpenPDF=58=58=58.291|PDFjet=44=44=43.906
-Size, the report|KB|PDFBox **=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.788|PDFjet=1820=1,820=1820.177
-Size, the notice|KB|PDFBox **=22=22=21.922|iText=30=30=30.162|OpenPDF=26=26=26.186|PDFjet=26=26=26.213
-Size, one letter|KB|PDFBox **=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=15.101|PDFjet=15=15=14.672
+Size, the invoice|KB|PDFBox **=19=19=18.66|iText=24=24=24.086|OpenPDF=23=23=22.711|PDFjet=22=22=22.03
+Size, the statement|KB|PDFBox **=42=42=42.468|iText=62=62=61.988|OpenPDF=58=58=58.291|PDFjet=44=44=43.91
+Size, the report|KB|PDFBox **=1816=1,816=1816.182|iText=1824=1,824=1824.238|OpenPDF=1817=1,817=1816.788|PDFjet=1820=1,820=1820.181
+Size, the notice|KB|PDFBox **=22=22=21.922|iText=30=30=30.162|OpenPDF=26=26=26.186|PDFjet=26=26=26.217
+Size, one letter|KB|PDFBox **=11=11=10.959|iText=17=17=16.648|OpenPDF=15=15=15.101|PDFjet=15=15=14.676
 #caption|Memory allocated per document|These tests use IBM Plex Sans.
-Memory, the invoice|MB allocated|PDFBox **=1.5=1.5=1.48844|iText=3.6=3.6=3.61884|OpenPDF=2.5=2.5=2.46124|PDFjet=1.0=1.0=0.983736
-Memory, the statement|MB allocated|PDFBox **=5.6=5.6=5.60028|iText=71.5=71.5=71.505144|OpenPDF=56.6=56.6=56.58704|PDFjet=2.5=2.5=2.45344
-Memory, the report|MB allocated|PDFBox **=29.8=29.8=29.81276|iText=26.8=26.8=26.846232|OpenPDF=13.6=13.6=13.58512|PDFjet=13.3=13.3=13.301864
-Memory, the notice|MB allocated|PDFBox **=1.8=1.8=1.815896|iText=1.8=1.8=1.817568|OpenPDF=0.9=0.9=0.873416|PDFjet=1.0=1.0=1.03892
-Memory, one letter|MB allocated|PDFBox **=1.4=1.4=1.375841|iText=2.4=2.4=2.415759|OpenPDF=0.8=0.8=0.815648|PDFjet=1.0=1.0=0.983815
+Memory, the invoice|MB allocated|PDFBox **=1.5=1.5=1.49016|iText=3.6=3.6=3.611392|OpenPDF=2.5=2.5=2.4618|PDFjet=1.0=1.0=0.984416
+Memory, the statement|MB allocated|PDFBox **=5.6=5.6=5.644632|iText=71.3=71.3=71.319192|OpenPDF=56.6=56.6=56.618704|PDFjet=2.5=2.5=2.45412
+Memory, the report|MB allocated|PDFBox **=29.8=29.8=29.812952|iText=26.8=26.8=26.776792|OpenPDF=13.6=13.6=13.588536|PDFjet=13.3=13.3=13.30248
+Memory, the notice|MB allocated|PDFBox **=1.8=1.8=1.816088|iText=1.8=1.8=1.815648|OpenPDF=0.9=0.9=0.873368|PDFjet=1.0=1.0=1.039528
+Memory, one letter|MB allocated|PDFBox **=1.4=1.4=1.375891|iText=2.4=2.4=2.412827|OpenPDF=0.8=0.8=0.816277|PDFjet=1.0=1.0=0.984611
 #page|The first PDF of a fresh process
 #caption|The first PDF of a fresh process, as on a cold start|These tests use IBM Plex Sans.
-The invoice|first PDF, ms|PDFBox **=185.3=185.3=185.35|iText=245.1=245.1=245.12|OpenPDF=218.3=218.3=218.31|PDFjet=52.6=52.6=52.56
-The statement|first PDF, ms|PDFBox **=201.0=201.0=201.01|iText=531.2=531.2=531.18|OpenPDF=259.0=259.0=259.02|PDFjet=67.5=67.5=67.51
-The report|first PDF, ms|PDFBox **=393.0=393.0=392.99|iText=362.3=362.3=362.29|OpenPDF=193.2=193.2=193.25|PDFjet=87.7=87.7=87.65
-The notice|first PDF, ms|PDFBox **=155.7=155.7=155.7|iText=199.7=199.7=199.72|OpenPDF=139.3=139.3=139.3|PDFjet=40.3=40.3=40.3
-The first letter|first PDF, ms|PDFBox **=316.2=316.2=316.21|iText=349.9=349.9=349.94|OpenPDF=449.5=449.5=449.5|PDFjet=42.5=42.5=42.48
+The invoice|first PDF, ms|PDFBox **=189.1=189.1=189.11|iText=243.6=243.6=243.6|OpenPDF=218.4=218.4=218.39|PDFjet=52.3=52.3=52.31
+The statement|first PDF, ms|PDFBox **=200.1=200.1=200.12|iText=536.1=536.1=536.15|OpenPDF=260.3=260.3=260.26|PDFjet=68.4=68.4=68.37
+The report|first PDF, ms|PDFBox **=390.5=390.5=390.53|iText=366.3=366.3=366.3|OpenPDF=193.1=193.1=193.14|PDFjet=87.6=87.6=87.59
+The notice|first PDF, ms|PDFBox **=156.2=156.2=156.24|iText=201.5=201.5=201.53|OpenPDF=141.4=141.4=141.37|PDFjet=40.4=40.4=40.39
+The first letter|first PDF, ms|PDFBox **=313.9=313.9=313.87|iText=350.5=350.5=350.51|OpenPDF=456.6=456.6=456.61|PDFjet=43.2=43.2=43.17
 #caption|The peak memory of a fresh process, making its first PDF|These tests use IBM Plex Sans.
-The invoice|peak MB, the process|PDFBox **=82=82=81.98144|iText=89=89=89.100288|OpenPDF=91=91=90.755072|PDFjet=54=54=54.079488
-The statement|peak MB, the process|PDFBox **=91=91=91.222016|iText=168=168=167.85408|OpenPDF=135=135=135.118848|PDFjet=61=61=61.497344
-The report|peak MB, the process|PDFBox **=115=115=115.318784|iText=137=137=137.007104|OpenPDF=101=101=100.868096|PDFjet=75=75=75.10016
-The notice|peak MB, the process|PDFBox **=80=80=79.966208|iText=85=85=84.713472|OpenPDF=74=74=73.756672|PDFjet=54=54=53.997568
-The first letter|peak MB, the process|PDFBox **=107=107=107.208704|iText=133=133=132.89472|OpenPDF=154=154=153.776128|PDFjet=55=55=54.636544
+The invoice|peak MB, the process|PDFBox **=82=82=81.69472|iText=89=89=88.977408|OpenPDF=91=91=90.673152|PDFjet=54=54=54.288384
+The statement|peak MB, the process|PDFBox **=91=91=91.209728|iText=168=168=168.09984|OpenPDF=137=137=136.8064|PDFjet=62=62=61.779968
+The report|peak MB, the process|PDFBox **=115=115=115.126272|iText=140=140=140.189696|OpenPDF=101=101=101.044224|PDFjet=75=75=75.411456
+The notice|peak MB, the process|PDFBox **=80=80=80.060416|iText=85=85=84.815872|OpenPDF=74=74=73.97376|PDFjet=54=54=54.198272
+The first letter|peak MB, the process|PDFBox **=107=107=107.012096|iText=132=132=132.468736|OpenPDF=154=154=154.013696|PDFjet=55=55=54.796288
 #page|PDFjet in Java, C#, Go, Swift, Rust and WebAssembly
 #caption|Time per document, PDFjet's versions|These tests use IBM Plex Sans.
-Invoice, 1 page|warm, ms|Java=1.3=1.3 \*=1.29|C#=1.0=1.0=1.0|Go=1.1=1.1 \*=1.12|Swift=1.7=1.7 \*=1.71|Rust=1.4=1.4=1.36|Wasm=1.3=1.3=1.34
-Statement, 12 pages|warm, ms|Java=3.4=3.4=3.4|C#=3.0=3.0=2.96|Go=2.9=2.9=2.91|Swift=6.5=6.5=6.46|Rust=4.1=4.1=4.07|Wasm=5.0=5.0=4.98
-Report, 18 pages|warm, ms|Java=5.3=5.3=5.27|C#=7.0=7.0 \*=7.03|Go=6.8=6.8 \*=6.8|Swift=17.7=17.7=17.74|Rust=4.7=4.7=4.68|Wasm=5.5=5.5 \*=5.47
-Multilingual notice|warm, ms|Java=0.9=0.9=0.86|C#=0.7=0.7=0.66|Go=0.8=0.8 \*=0.76|Swift=1.6=1.6=1.6|Rust=0.5=0.5 \*=0.54|Wasm=0.8=0.8=0.77
-1,000 letters, SVG logo|warm, s|Java=0.65=0.65=0.6451399999999999|C#=0.57=0.57=0.5690299999999999|Go=0.69=0.69=0.69349|Swift=1.55=1.55=1.548|Rust=0.40=0.40=0.3999|Wasm=0.62=0.62=0.61756
+Invoice, 1 page|warm, ms|Java=1.3=1.3=1.26|C#=1.0=1.0=1.01|Go=1.1=1.1=1.09|Swift=1.8=1.8 \*=1.77|Rust=1.1=1.1=1.08|Wasm=1.3=1.3=1.31
+Statement, 12 pages|warm, ms|Java=3.4=3.4=3.35|C#=3.0=3.0=2.96|Go=2.8=2.8=2.8|Swift=6.4=6.4=6.4|Rust=4.8=4.8=4.79|Wasm=4.9=4.9=4.92
+Report, 18 pages|warm, ms|Java=5.2=5.2=5.25|C#=7.3=7.3 \*=7.28|Go=7.0=7.0=6.96|Swift=18.0=18.0 \*=18.01|Rust=2.8=2.8=2.8|Wasm=5.4=5.4=5.41
+Multilingual notice|warm, ms|Java=0.9=0.9=0.86|C#=0.7=0.7=0.67|Go=0.8=0.8 \*=0.75|Swift=1.6=1.6=1.6|Rust=0.5=0.5=0.47|Wasm=0.8=0.8=0.77
+1,000 letters, SVG logo|warm, s|Java=0.64=0.64=0.63515|C#=0.57=0.57=0.568|Go=0.71=0.71=0.71041|Swift=1.53=1.53=1.5289000000000001|Rust=0.36=0.36=0.35824|Wasm=0.61=0.61=0.6117999999999999
 #caption|Time per document, Noto Sans, PDFjet's versions|These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.
-Invoice, Noto Sans|warm, ms|Java=1.6=1.6=1.61|C#=1.4=1.4 \*=1.45|Go=1.5=1.5 \*=1.5|Swift=3.0=3.0 \*=2.97|Rust=1.4=1.4 \*=1.44|Wasm=1.5=1.5=1.53
-Statement, Noto Sans|warm, ms|Java=3.8=3.8=3.75|C#=3.6=3.6=3.58|Go=3.2=3.2=3.16|Swift=8.0=8.0=7.95|Rust=4.1=4.1=4.14|Wasm=5.2=5.2=5.18
-Report, Noto Sans|warm, ms|Java=6.0=6.0=5.95|C#=7.9=7.9=7.94|Go=7.4=7.4 \*=7.39|Swift=19.0=19.0=18.96|Rust=5.1=5.1 \*=5.14|Wasm=6.0=6.0 \*=6.05
-Multilingual, Noto Sans|warm, ms|Java=1.2=1.2=1.18|C#=1.2=1.2 \*=1.23|Go=1.1=1.1 \*=1.09|Swift=2.3=2.3 \*=2.34|Rust=0.6=0.6 \*=0.58|Wasm=1.0=1.0=0.98
-1,000 letters, SVG logo|warm, s|Java=1.01=1.01=1.0061|C#=1.04=1.04=1.0429000000000002|Go=1.05=1.05 \*=1.0465|Swift=2.24=2.24=2.24387|Rust=0.45=0.45=0.45356|Wasm=0.85=0.85=0.84964
+Invoice, Noto Sans|warm, ms|Java=1.6=1.6=1.61|C#=1.5=1.5 \*=1.46|Go=1.5=1.5 \*=1.51|Swift=3.0=3.0 \*=2.97|Rust=0.9=0.9=0.88|Wasm=1.5=1.5=1.53
+Statement, Noto Sans|warm, ms|Java=3.7=3.7=3.74|C#=3.6=3.6 \*=3.56|Go=3.2=3.2 \*=3.24|Swift=7.9=7.9=7.93|Rust=4.8=4.8=4.85|Wasm=5.2=5.2=5.15
+Report, Noto Sans|warm, ms|Java=6.2=6.2=6.17|C#=8.2=8.2 \*=8.25|Go=7.0=7.0=7.04|Swift=18.8=18.8=18.79|Rust=3.1=3.1=3.07|Wasm=5.9=5.9 \*=5.92
+Multilingual, Noto Sans|warm, ms|Java=1.2=1.2=1.17|C#=1.2=1.2 \*=1.18|Go=1.2=1.2 \*=1.17|Swift=2.3=2.3=2.27|Rust=0.5=0.5=0.5|Wasm=1.0=1.0=0.98
+1,000 letters, SVG logo|warm, s|Java=1.00=1.00=1.0016|C#=1.07=1.07 \*=1.0656700000000001|Go=1.04=1.04 \*=1.0419500000000002|Swift=2.22=2.22=2.2238|Rust=0.41=0.41=0.40726|Wasm=0.84=0.84=0.83935
 #page|PDFjet in Java, C#, Go, Swift, Rust and WebAssembly: the size of the PDFs and memory
 #caption|The size of the PDFs, PDFjet's versions|These tests use IBM Plex Sans.
-Size, the invoice|KB|Java=17=17=17.355|C#=17=17=17.16|Go=18=18=17.604|Swift=18=18=17.977|Rust=33=33=32.744|Wasm=34=34=34.311
-Size, the statement|KB|Java=40=40=40.33|C#=40=40=39.688|Go=41=41=40.637|Swift=45=45=44.985|Rust=402=402=402.395|Wasm=415=415=415.165
-Size, the report|KB|Java=1816=1,816=1815.77|C#=1815=1,815=1814.977|Go=1816=1,816=1815.953|Swift=1817=1,817=1817.204|Rust=1846=1,846=1846.332|Wasm=1850=1,850=1849.735
-Size, the notice|KB|Java=19=19=18.96|C#=19=19=19.13|Go=19=19=19.409|Swift=20=20=19.662|Rust=27=27=27.462|Wasm=29=29=29.355
-Size, one letter|KB|Java=12=12=11.549|C#=12=12=11.579|Go=12=12=11.677|Swift=12=12=11.99|Rust=19=19=19.011|Wasm=21=21=20.624
+Size, the invoice|KB|Java=17=17=17.359|C#=17=17=17.164|Go=18=18=17.608|Swift=18=18=17.981|Rust=26=26=26.033|Wasm=34=34=34.311
+Size, the statement|KB|Java=40=40=40.334|C#=40=40=39.692|Go=41=41=40.641|Swift=45=45=44.989|Rust=132=132=131.53|Wasm=415=415=415.165
+Size, the report|KB|Java=1816=1,816=1815.774|C#=1815=1,815=1814.981|Go=1816=1,816=1815.957|Swift=1817=1,817=1817.208|Rust=1836=1,836=1836.317|Wasm=1850=1,850=1849.735
+Size, the notice|KB|Java=19=19=18.964|C#=19=19=19.134|Go=19=19=19.413|Swift=20=20=19.666|Rust=27=27=26.591|Wasm=29=29=29.355
+Size, one letter|KB|Java=12=12=11.553|C#=12=12=11.583|Go=12=12=11.681|Swift=12=12=11.994|Rust=19=19=18.632|Wasm=21=21=20.624
 #caption|Memory allocated per document, the ports|These tests use IBM Plex Sans. Wasm has no measure of it here.
-Memory, the invoice|MB allocated|Java=1.2=1.2=1.209248|C#=1.3=1.3=1.261192|Go=0.9=0.9=0.871712|Swift=3.9=3.9=3.865459|Rust=2.0=2.0=1.961024
-Memory, the statement|MB allocated|Java=2.6=2.6=2.6326|C#=2.2=2.2=2.22516|Go=1.8=1.8=1.810088|Swift=5.0=5.0=5.031263|Rust=5.0=5.0=5.043031
-Memory, the report|MB allocated|Java=13.5=13.5=13.521512|C#=13.4=13.4=13.413384|Go=8.8=8.8=8.785896|Swift=18.2=18.2=18.16722|Rust=13.2=13.2=13.205285
-Memory, the notice|MB allocated|Java=1.3=1.3=1.277184|C#=1.3=1.3=1.28036|Go=0.8=0.8=0.827408|Swift=2.7=2.7=2.694374|Rust=1.0=1.0=0.984591
-Memory, one letter|MB allocated|Java=1.2=1.2=1.201634|C#=1.2=1.2=1.175863|Go=1.0=1.0=0.950944|Swift=2.6=2.6=2.633834|Rust=0.9=0.9=0.924638
+Memory, the invoice|MB allocated|Java=1.2=1.2=1.209928|C#=1.3=1.3=1.261728|Go=0.9=0.9=0.871848|Swift=3.9=3.9=3.865951|Rust=2.0=2.0=1.977471
+Memory, the statement|MB allocated|Java=2.6=2.6=2.633216|C#=2.2=2.2=2.225696|Go=1.8=1.8=1.810224|Swift=5.0=5.0=5.030899|Rust=6.3=6.3=6.334816
+Memory, the report|MB allocated|Java=13.5=13.5=13.522096|C#=13.4=13.4=13.413912|Go=8.8=8.8=8.786032|Swift=18.2=18.2=18.167288|Rust=11.9=11.9=11.879768
+Memory, the notice|MB allocated|Java=1.3=1.3=1.27776|C#=1.3=1.3=1.280888|Go=0.8=0.8=0.827544|Swift=2.7=2.7=2.69443|Rust=1.0=1.0=0.970911
+Memory, one letter|MB allocated|Java=1.2=1.2=1.202212|C#=1.2=1.2=1.176379|Go=0.9=0.9=0.940321|Swift=2.6=2.6=2.63381|Rust=0.9=0.9=0.91039
 #page|PDFjet in Java, C#, Go, Swift, Rust and WebAssembly: the first PDF
 #caption|The first PDF of a fresh process, as on a cold start, PDFjet's versions|These tests use IBM Plex Sans.
-The invoice|first PDF, ms|Java=52.6=52.6=52.56|C#=58.7=58.7=58.71|Go=3.4=3.4=3.4|Swift=3.4=3.4=3.35|Rust=1.9=1.9=1.95|Wasm=38.3=38.3=38.33
-The statement|first PDF, ms|Java=67.5=67.5=67.51|C#=55.4=55.4=55.42|Go=4.5=4.5=4.46|Swift=9.8=9.8=9.81|Rust=5.1=5.1=5.14|Wasm=45.9=45.9=45.94
-The report|first PDF, ms|Java=87.7=87.7=87.65|C#=79.5=79.5=79.52|Go=9.8=9.8=9.75|Swift=23.0=23.0=23.03|Rust=7.7=7.7=7.65|Wasm=47.9=47.9=47.89
-The notice|first PDF, ms|Java=40.3=40.3=40.3|C#=47.6=47.6=47.6|Go=2.3=2.3=2.33|Swift=5.4=5.4=5.4|Rust=1.0=1.0=1.01|Wasm=32.5=32.5=32.55
-The first letter|first PDF, ms|Java=42.5=42.5=42.48|C#=62.5=62.5=62.55|Go=2.2=2.2=2.18|Swift=3.1=3.1=3.15|Rust=0.8=0.8=0.84|Wasm=36.8=36.8=36.77
+The invoice|first PDF, ms|Java=52.3=52.3=52.31|C#=59.2=59.2=59.22|Go=3.5=3.5=3.48|Swift=3.3=3.3=3.29|Rust=1.7=1.7=1.71|Wasm=38.1=38.1=38.15
+The statement|first PDF, ms|Java=68.4=68.4=68.37|C#=56.1=56.1=56.06|Go=4.6=4.6=4.62|Swift=9.7=9.7=9.73|Rust=5.8=5.8=5.75|Wasm=45.3=45.3=45.3
+The report|first PDF, ms|Java=87.6=87.6=87.59|C#=80.4=80.4=80.42|Go=10.2=10.2=10.19|Swift=22.9=22.9=22.88|Rust=5.7=5.7=5.74|Wasm=44.8=44.8=44.79
+The notice|first PDF, ms|Java=40.4=40.4=40.39|C#=48.0=48.0=48.01|Go=2.4=2.4=2.43|Swift=5.4=5.4=5.43|Rust=0.9=0.9=0.94|Wasm=32.2=32.2=32.25
+The first letter|first PDF, ms|Java=43.2=43.2=43.17|C#=63.0=63.0=63.05|Go=2.1=2.1=2.1|Swift=3.2=3.2=3.18|Rust=0.8=0.8=0.82|Wasm=36.6=36.6=36.61
 #caption|The peak memory of a fresh process, making its first PDF|These tests use IBM Plex Sans.
-The invoice|peak MB, the process|Java=54=54=54.079488|C#=45=45=44.601344|Go=10=10=9.87136|Swift=29=29=28.65152|Rust=7=7=6.692864|Wasm=76=76=76.013568
-The statement|peak MB, the process|Java=61=61=61.497344|C#=45=45=45.453312|Go=10=10=9.609216|Swift=33=33=33.304576|Rust=7=7=7.450624|Wasm=84=84=84.2752
-The report|peak MB, the process|Java=75=75=75.10016|C#=55=55=55.427072|Go=15=15=14.589952|Swift=34=34=34.496512|Rust=9=9=9.17504|Wasm=87=87=87.18336
-The notice|peak MB, the process|Java=54=54=53.997568|C#=44=44=44.371968|Go=9=9=8.691712|Swift=29=29=28.50816|Rust=6=6=6.397952|Wasm=74=74=73.781248
-The first letter|peak MB, the process|Java=55=55=54.636544|C#=45=45=44.81024|Go=9=9=8.761344|Swift=29=29=28.618752|Rust=6=6=6.402048|Wasm=77=77=77.287424
+The invoice|peak MB, the process|Java=54=54=54.288384|C#=45=45=44.8512|Go=10=10=9.822208|Swift=29=29=28.91776|Rust=7=7=6.516736|Wasm=76=76=75.972608
+The statement|peak MB, the process|Java=62=62=61.779968|C#=46=46=45.604864|Go=10=10=9.691136|Swift=34=34=33.734656|Rust=7=7=7.041024|Wasm=85=85=85.118976
+The report|peak MB, the process|Java=75=75=75.411456|C#=55=55=55.35744|Go=15=15=14.5408|Swift=35=35=34.934784|Rust=9=9=9.191424|Wasm=89=89=88.875008
+The notice|peak MB, the process|Java=54=54=54.198272|C#=45=45=44.515328|Go=9=9=8.773632|Swift=29=29=28.83584|Rust=6=6=6.279168|Wasm=74=74=73.805824
+The first letter|peak MB, the process|Java=55=55=54.796288|C#=45=45=44.965888|Go=9=9=8.904704|Swift=29=29=28.85632|Rust=6=6=6.316032|Wasm=77=77=77.164544
