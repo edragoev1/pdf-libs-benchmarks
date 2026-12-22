@@ -6,11 +6,15 @@
 # own run.sh does it, then the checks of every PDF. The computer is kept from
 # sleeping while it runs; everything goes to results/overnight-<date>.log.
 #
-#   ./run-all.sh              each library on the font files it does best with:
-#                             PDFjet the .otf, the others the .ttf (SPEC.md)
+#   ./run-all.sh              every library on the .otf files (PDFBox embeds
+#                             them whole: it cannot subset an .otf), as
+#                             FONTS=otf ./run-all.sh
 #   FONTS=ttf ./run-all.sh    every library on the .ttf files
-#   FONTS=otf ./run-all.sh    every library on the .otf files (PDFBox embeds
-#                             them whole: it cannot subset an .otf)
+#   FONTS= ./run-all.sh       each library on the font files it does best with:
+#                             PDFjet the .otf, the others the .ttf (SPEC.md)
+#
+# Each port's results folder holds the last run, of whichever fonts: keep it
+# as results/run-*, which report/make-report.sh reads (ALL_TTF, ALL_OTF).
 #
 # Start it from a terminal with nothing else open (each run.sh: "Nothing else
 # should run"), and leave the computer alone. About an hour and a half.
@@ -22,6 +26,8 @@
 # 5 November 2026). The machine's settings are written at the top of the log,
 # for the report.
 cd "$(dirname "$0")" || exit 1
+# .otf unless FONTS is set; set and empty, each library on its best files
+export FONTS=${FONTS-otf}
 mkdir -p results
 log="results/overnight-$(date +%Y-%m-%d).log"
 exec > >(tee -a "$log") 2>&1

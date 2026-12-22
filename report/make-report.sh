@@ -6,20 +6,28 @@
 #
 #   ./make-report.sh [article.md]   (default ../ARTICLE.md)
 #
-# The main results, in each port's results folder, are of every library on
-# the .ttf files (a run of FONTS=ttf run-all.sh). The web page has a switch:
-# those, and every library on the .otf files, with ALL_OTF set to a run of
-# FONTS=otf run-all.sh, kept as results/run-*. The PDF has the first, and
-# the time, size and memory of the .otf run on more pages.
+#   ALL_TTF=../results/run-…-all-ttf ALL_OTF=../results/run-…-all-otf ./make-report.sh
+#
+# The figures come from runs kept as results/run-*, never from the ports'
+# results folders, which hold whichever run was last: ALL_TTF, a run of
+# FONTS=ttf run-all.sh, every library on the .ttf files, is the report's
+# main figures, and needed; ALL_OTF, a run of every library on the .otf
+# files (FONTS=otf, run-all.sh's default), the other side of the web page's
+# switch, .ttf first. The PDF has the first, and the time, size and memory
+# of the .otf run on more pages.
 set -e
 cd "$(dirname "$0")"
 ARTICLE=${1:-../ARTICLE.md}
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
+[ -n "$ALL_TTF" ] || { echo "ALL_TTF: a run of every library on the .ttf files, results/run-*" >&2; exit 1; }
+TTF=$(realpath "$ALL_TTF")
 OTF=${ALL_OTF:+$(realpath "$ALL_OTF")}
+grep -q '^fonts: every library .ttf$' "$TTF/java/environment.txt" || { echo "$ALL_TTF: not a run on the .ttf files" >&2; exit 1; }
+[ -z "$OTF" ] || grep -q '^fonts: every library .otf$' "$OTF/java/environment.txt" || { echo "$ALL_OTF: not a run on the .otf files" >&2; exit 1; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-../make-tables.py "$ARTICLE"
-../make-tables.py --charts charts.txt
+BENCH_RESULTS=$TTF ../make-tables.py "$ARTICLE"
+BENCH_RESULTS=$TTF ../make-tables.py --charts charts.txt
 # The article as published: without the draft's note, its open decisions and
 # the markers of the generated tables
 publish() {
