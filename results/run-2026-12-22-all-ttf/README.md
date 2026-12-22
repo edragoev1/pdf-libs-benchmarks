@@ -6,3 +6,6 @@ library, PDFjet's versions too, reading the .ttf files (FONTS=ttf
 14:16. Every step passed (overnight.log). The report's switch shows "All
 .ttf" from this run: PDFjet's figures beside the other libraries' of the
 main run.
+
+PDFjet.wasm run again the same day, alone, with @pdfjet/core 1.0.13 of npm
+(16:01 to 16:03, every PDF passed ports-check.sh): wasm/ holds that run.

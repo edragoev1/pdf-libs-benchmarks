@@ -5,3 +5,6 @@ library, PDFjet's versions too, reading the .otf files (FONTS=otf
 ./run-all.sh), right after it on the same quiet machine, 13:01 to 13:49.
 Every step passed (overnight.log). The report's switch shows "All .otf"
 from this run: the other libraries' figures beside PDFjet's of the main run.
+
+PDFjet.wasm run again the same day, alone, with @pdfjet/core 1.0.13 of npm
+(15:59 to 16:01, every PDF passed ports-check.sh): wasm/ holds that run.
