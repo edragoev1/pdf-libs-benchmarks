@@ -1,200 +1,200 @@
-1 PDFjetFair multilingual first-process-wall-s 0.09 max-rss-kb 52296
-1 pdfjet plex first multilingual median-ms 40.53 bytes 18964
-4 ITextFair statement first-process-wall-s 0.67 max-rss-kb 168520
-4 itext plex first statement median-ms 553.07 bytes 78012
-4 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73016
-4 openpdf plex first multilingual median-ms 142.62 bytes 30499
-1 OpenPDFFair svgletters first-process-wall-s 0.81 max-rss-kb 148564
-1 openpdf plex first svgletters median-ms 452.47 bytes 21495
-2 ITextFair invoice first-process-wall-s 0.31 max-rss-kb 87924
-2 itext plex first invoice median-ms 256.96 bytes 38708
-5 PDFBoxFair multilingual first-process-wall-s 0.22 max-rss-kb 79640
-5 pdfbox plex first multilingual median-ms 169.88 bytes 173381
-2 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81992
-2 pdfbox plex first invoice median-ms 207.66 bytes 177027
-2 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52416
-2 pdfjet plex first multilingual median-ms 40.89 bytes 18964
-5 ITextFair report first-process-wall-s 0.45 max-rss-kb 150204
-5 itext plex first report median-ms 380.60 bytes 1840030
-2 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 97020
-2 openpdf plex first report median-ms 199.23 bytes 1823655
-1 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 53324
-1 pdfjet plex first svgletters median-ms 42.43 bytes 11350
-1 ITextFair invoice first-process-wall-s 0.31 max-rss-kb 87752
-1 itext plex first invoice median-ms 257.95 bytes 38708
-3 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 87140
-3 itext plex first multilingual median-ms 209.26 bytes 38961
-4 OpenPDFFair report first-process-wall-s 0.26 max-rss-kb 99556
-4 openpdf plex first report median-ms 210.15 bytes 1823655
-4 OpenPDFFair invoice first-process-wall-s 0.28 max-rss-kb 88312
-4 openpdf plex first invoice median-ms 228.74 bytes 29085
-5 ITextFair svgletters first-process-wall-s 0.42 max-rss-kb 127436
-5 itext plex first svgletters median-ms 359.76 bytes 33028
-2 ITextFair multilingual first-process-wall-s 0.27 max-rss-kb 84256
-2 itext plex first multilingual median-ms 212.12 bytes 38961
-5 OpenPDFFair statement first-process-wall-s 0.34 max-rss-kb 134132
-5 openpdf plex first statement median-ms 283.83 bytes 65747
-1 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88256
-1 openpdf plex first invoice median-ms 220.40 bytes 29085
-2 OpenPDFFair statement first-process-wall-s 0.33 max-rss-kb 133188
-2 openpdf plex first statement median-ms 270.49 bytes 65747
-5 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81992
-5 pdfbox plex first invoice median-ms 208.24 bytes 177027
-4 ITextFair multilingual first-process-wall-s 0.27 max-rss-kb 84188
-4 itext plex first multilingual median-ms 216.60 bytes 38961
-3 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88748
-3 pdfbox plex first statement median-ms 217.57 bytes 204985
-5 OpenPDFFair svgletters first-process-wall-s 0.64 max-rss-kb 150244
-5 openpdf plex first svgletters median-ms 456.54 bytes 21495
-4 PDFBoxFair multilingual first-process-wall-s 0.22 max-rss-kb 79528
-4 pdfbox plex first multilingual median-ms 168.43 bytes 173381
-1 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 84340
+3 PDFBoxFair svgletters first-process-wall-s 0.53 max-rss-kb 104216
+3 pdfbox plex first svgletters median-ms 337.12 bytes 173564
+4 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 120104
+4 pdfbox plex first report median-ms 415.42 bytes 1976685
+5 ITextFair invoice first-process-wall-s 0.32 max-rss-kb 88264
+5 itext plex first invoice median-ms 263.81 bytes 38708
+4 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 74016
+4 pdfjet plex first report median-ms 88.70 bytes 1815774
+4 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81756
+4 pdfbox plex first invoice median-ms 209.29 bytes 177027
+2 OpenPDFFair svgletters first-process-wall-s 0.74 max-rss-kb 148080
+2 openpdf plex first svgletters median-ms 460.96 bytes 21495
+2 PDFBoxFair svgletters first-process-wall-s 0.46 max-rss-kb 105884
+2 pdfbox plex first svgletters median-ms 335.93 bytes 173564
+2 PDFBoxFair multilingual first-process-wall-s 0.22 max-rss-kb 79056
+2 pdfbox plex first multilingual median-ms 170.97 bytes 173381
+1 OpenPDFFair report first-process-wall-s 0.26 max-rss-kb 100724
+1 openpdf plex first report median-ms 210.95 bytes 1823655
+2 PDFBoxFair statement first-process-wall-s 0.29 max-rss-kb 88284
+2 pdfbox plex first statement median-ms 236.78 bytes 204985
+5 OpenPDFFair invoice first-process-wall-s 0.29 max-rss-kb 89236
+5 openpdf plex first invoice median-ms 242.07 bytes 29085
+3 OpenPDFFair statement first-process-wall-s 0.35 max-rss-kb 134108
+3 openpdf plex first statement median-ms 264.06 bytes 65747
+2 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 97684
+2 openpdf plex first report median-ms 200.08 bytes 1823655
+2 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 52920
+2 pdfjet plex first svgletters median-ms 42.79 bytes 11350
+1 ITextFair invoice first-process-wall-s 0.31 max-rss-kb 87512
+1 itext plex first invoice median-ms 257.41 bytes 38708
+5 OpenPDFFair svgletters first-process-wall-s 0.75 max-rss-kb 147968
+5 openpdf plex first svgletters median-ms 460.95 bytes 21495
+4 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73588
+4 openpdf plex first multilingual median-ms 144.68 bytes 30499
+4 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 99568
+4 openpdf plex first report median-ms 199.76 bytes 1823655
+3 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52704
+3 pdfjet plex first multilingual median-ms 40.23 bytes 18964
+2 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73160
+2 openpdf plex first multilingual median-ms 144.40 bytes 30499
+3 ITextFair report first-process-wall-s 0.48 max-rss-kb 150616
+3 itext plex first report median-ms 377.96 bytes 1840030
+1 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 53392
+1 pdfjet plex first svgletters median-ms 42.31 bytes 11350
+1 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60348
+1 pdfjet plex first statement median-ms 67.53 bytes 40334
+2 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 52800
+2 pdfjet plex first invoice median-ms 52.31 bytes 17359
+1 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88384
+1 openpdf plex first invoice median-ms 220.52 bytes 29085
+3 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88864
+3 openpdf plex first invoice median-ms 223.17 bytes 29085
+2 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81496
+2 pdfbox plex first invoice median-ms 206.45 bytes 177027
+5 PDFBoxFair report first-process-wall-s 0.48 max-rss-kb 120160
+5 pdfbox plex first report median-ms 419.31 bytes 1976685
+3 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 52892
+3 pdfjet plex first invoice median-ms 54.74 bytes 17359
+3 ITextFair svgletters first-process-wall-s 0.42 max-rss-kb 130344
+3 itext plex first svgletters median-ms 364.99 bytes 33028
+3 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60044
+3 pdfjet plex first statement median-ms 69.29 bytes 40334
+1 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 52776
+1 pdfjet plex first invoice median-ms 52.09 bytes 17359
+1 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88380
+1 pdfbox plex first statement median-ms 215.51 bytes 204985
+4 ITextFair invoice first-process-wall-s 0.32 max-rss-kb 89712
+4 itext plex first invoice median-ms 259.51 bytes 38708
+4 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52324
+4 pdfjet plex first multilingual median-ms 40.70 bytes 18964
+4 PDFBoxFair statement first-process-wall-s 0.28 max-rss-kb 88684
+4 pdfbox plex first statement median-ms 222.52 bytes 204985
+1 ITextFair statement first-process-wall-s 0.69 max-rss-kb 167736
+1 itext plex first statement median-ms 543.33 bytes 78012
+1 PDFBoxFair multilingual first-process-wall-s 0.22 max-rss-kb 79436
+1 pdfbox plex first multilingual median-ms 171.75 bytes 173381
+3 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 100308
+3 openpdf plex first report median-ms 205.87 bytes 1823655
+5 PDFBoxFair invoice first-process-wall-s 0.25 max-rss-kb 81624
+5 pdfbox plex first invoice median-ms 202.60 bytes 177027
+2 ITextFair report first-process-wall-s 0.46 max-rss-kb 149180
+2 itext plex first report median-ms 381.58 bytes 1840030
+2 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 119740
+2 pdfbox plex first report median-ms 411.67 bytes 1976685
+3 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88652
+3 pdfbox plex first statement median-ms 218.31 bytes 204985
+3 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 119992
+3 pdfbox plex first report median-ms 409.50 bytes 1976685
+3 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81616
+3 pdfbox plex first invoice median-ms 203.80 bytes 177027
+4 PDFjetFair svgletters first-process-wall-s 0.09 max-rss-kb 54052
+4 pdfjet plex first svgletters median-ms 46.70 bytes 11350
+1 PDFBoxFair svgletters first-process-wall-s 0.50 max-rss-kb 104544
+1 pdfbox plex first svgletters median-ms 338.42 bytes 173564
+5 ITextFair report first-process-wall-s 0.47 max-rss-kb 151136
+5 itext plex first report median-ms 380.77 bytes 1840030
+2 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88648
+2 openpdf plex first invoice median-ms 222.67 bytes 29085
+1 OpenPDFFair svgletters first-process-wall-s 0.68 max-rss-kb 149672
+1 openpdf plex first svgletters median-ms 457.12 bytes 21495
+1 PDFBoxFair invoice first-process-wall-s 0.27 max-rss-kb 81184
+1 pdfbox plex first invoice median-ms 209.94 bytes 177027
+5 PDFBoxFair svgletters first-process-wall-s 0.50 max-rss-kb 104020
+5 pdfbox plex first svgletters median-ms 334.16 bytes 173564
+5 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 52836
+5 pdfjet plex first invoice median-ms 52.25 bytes 17359
+2 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 53056
+2 pdfjet plex first multilingual median-ms 40.47 bytes 18964
+1 PDFBoxFair report first-process-wall-s 0.48 max-rss-kb 120332
+1 pdfbox plex first report median-ms 416.09 bytes 1976685
+5 ITextFair statement first-process-wall-s 0.69 max-rss-kb 160244
+5 itext plex first statement median-ms 546.19 bytes 78012
+5 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88884
+5 pdfbox plex first statement median-ms 217.26 bytes 204985
+1 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 84040
 1 itext plex first multilingual median-ms 211.61 bytes 38961
-3 OpenPDFFair svgletters first-process-wall-s 0.61 max-rss-kb 149580
-3 openpdf plex first svgletters median-ms 456.56 bytes 21495
-4 ITextFair invoice first-process-wall-s 0.32 max-rss-kb 87852
-4 itext plex first invoice median-ms 260.30 bytes 38708
-3 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 100944
-3 openpdf plex first report median-ms 198.49 bytes 1823655
-2 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88884
-2 pdfbox plex first statement median-ms 219.03 bytes 204985
-5 PDFBoxFair svgletters first-process-wall-s 0.46 max-rss-kb 105520
-5 pdfbox plex first svgletters median-ms 335.47 bytes 173564
-3 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 56184
-3 pdfjet plex first svgletters median-ms 43.05 bytes 11350
-2 PDFjetFair statement first-process-wall-s 0.10 max-rss-kb 56812
-2 pdfjet plex first statement median-ms 67.55 bytes 40334
-2 ITextFair report first-process-wall-s 0.46 max-rss-kb 147484
-2 itext plex first report median-ms 380.58 bytes 1840030
-2 OpenPDFFair svgletters first-process-wall-s 0.69 max-rss-kb 147692
-2 openpdf plex first svgletters median-ms 459.44 bytes 21495
-2 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88844
-2 openpdf plex first invoice median-ms 220.30 bytes 29085
-5 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52264
-5 pdfjet plex first multilingual median-ms 41.01 bytes 18964
-3 ITextFair statement first-process-wall-s 0.67 max-rss-kb 169404
-3 itext plex first statement median-ms 542.82 bytes 78012
-2 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 72092
-2 pdfjet plex first report median-ms 87.25 bytes 1815774
-2 PDFBoxFair svgletters first-process-wall-s 0.54 max-rss-kb 105172
-2 pdfbox plex first svgletters median-ms 338.26 bytes 173564
-3 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73136
-3 openpdf plex first multilingual median-ms 143.97 bytes 30499
-2 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 120240
-2 pdfbox plex first report median-ms 410.10 bytes 1976685
-1 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 52664
-1 pdfjet plex first invoice median-ms 51.74 bytes 17359
-1 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60100
-1 pdfjet plex first statement median-ms 68.25 bytes 40334
-4 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 53216
-4 pdfjet plex first svgletters median-ms 42.08 bytes 11350
-3 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52776
-3 pdfjet plex first multilingual median-ms 40.29 bytes 18964
-3 ITextFair invoice first-process-wall-s 0.32 max-rss-kb 87764
-3 itext plex first invoice median-ms 260.27 bytes 38708
-5 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 100516
-5 openpdf plex first report median-ms 204.27 bytes 1823655
-1 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 74412
-1 openpdf plex first multilingual median-ms 142.75 bytes 30499
-2 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 52772
-2 pdfjet plex first invoice median-ms 52.29 bytes 17359
-5 ITextFair statement first-process-wall-s 0.67 max-rss-kb 164888
-5 itext plex first statement median-ms 541.93 bytes 78012
-2 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 53288
-2 pdfjet plex first svgletters median-ms 42.70 bytes 11350
-5 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 83880
-5 itext plex first multilingual median-ms 209.70 bytes 38961
-1 ITextFair report first-process-wall-s 0.45 max-rss-kb 152248
-1 itext plex first report median-ms 379.04 bytes 1840030
-4 ITextFair svgletters first-process-wall-s 0.41 max-rss-kb 127408
-4 itext plex first svgletters median-ms 357.10 bytes 33028
-5 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 55864
-5 pdfjet plex first svgletters median-ms 43.85 bytes 11350
-5 PDFBoxFair statement first-process-wall-s 0.28 max-rss-kb 88576
-5 pdfbox plex first statement median-ms 223.04 bytes 204985
-1 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 113292
-1 pdfbox plex first report median-ms 405.70 bytes 1976685
-4 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60352
-4 pdfjet plex first statement median-ms 67.78 bytes 40334
-3 PDFBoxFair svgletters first-process-wall-s 0.53 max-rss-kb 104976
-3 pdfbox plex first svgletters median-ms 336.63 bytes 173564
-3 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88648
-3 openpdf plex first invoice median-ms 220.84 bytes 29085
-4 PDFBoxFair svgletters first-process-wall-s 0.60 max-rss-kb 105232
-4 pdfbox plex first svgletters median-ms 333.12 bytes 173564
-2 ITextFair svgletters first-process-wall-s 0.42 max-rss-kb 131936
-2 itext plex first svgletters median-ms 362.67 bytes 33028
-1 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88996
-1 pdfbox plex first statement median-ms 217.59 bytes 204985
-4 ITextFair report first-process-wall-s 0.46 max-rss-kb 149108
-4 itext plex first report median-ms 385.73 bytes 1840030
-2 PDFBoxFair multilingual first-process-wall-s 0.23 max-rss-kb 79640
-2 pdfbox plex first multilingual median-ms 176.60 bytes 173381
-4 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 52792
-4 pdfjet plex first invoice median-ms 52.42 bytes 17359
-2 ITextFair statement first-process-wall-s 0.67 max-rss-kb 167216
-2 itext plex first statement median-ms 545.12 bytes 78012
-5 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73120
-5 openpdf plex first multilingual median-ms 143.58 bytes 30499
-4 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52856
-4 pdfjet plex first multilingual median-ms 40.28 bytes 18964
-4 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 73332
-4 pdfjet plex first report median-ms 86.35 bytes 1815774
-3 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 74124
-3 pdfjet plex first report median-ms 87.59 bytes 1815774
-3 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 53020
-3 pdfjet plex first invoice median-ms 52.35 bytes 17359
-3 PDFBoxFair multilingual first-process-wall-s 0.23 max-rss-kb 79808
-3 pdfbox plex first multilingual median-ms 174.07 bytes 173381
-5 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 120476
-5 pdfbox plex first report median-ms 406.73 bytes 1976685
-1 PDFBoxFair svgletters first-process-wall-s 0.59 max-rss-kb 105160
-1 pdfbox plex first svgletters median-ms 335.98 bytes 173564
-1 OpenPDFFair statement first-process-wall-s 0.32 max-rss-kb 134796
-1 openpdf plex first statement median-ms 261.73 bytes 65747
-3 OpenPDFFair statement first-process-wall-s 0.34 max-rss-kb 132352
-3 openpdf plex first statement median-ms 260.15 bytes 65747
-5 ITextFair invoice first-process-wall-s 0.31 max-rss-kb 87792
-5 itext plex first invoice median-ms 254.36 bytes 38708
-5 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88548
-5 openpdf plex first invoice median-ms 223.44 bytes 29085
-2 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73908
-2 openpdf plex first multilingual median-ms 143.58 bytes 30499
-3 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81712
-3 pdfbox plex first invoice median-ms 206.15 bytes 177027
-5 PDFjetFair invoice first-process-wall-s 0.08 max-rss-kb 53208
-5 pdfjet plex first invoice median-ms 52.47 bytes 17359
-4 PDFBoxFair statement first-process-wall-s 0.27 max-rss-kb 88468
-4 pdfbox plex first statement median-ms 217.80 bytes 204985
-1 ITextFair statement first-process-wall-s 0.67 max-rss-kb 172996
-1 itext plex first statement median-ms 548.52 bytes 78012
-3 PDFBoxFair report first-process-wall-s 0.47 max-rss-kb 120544
-3 pdfbox plex first report median-ms 408.35 bytes 1976685
-4 OpenPDFFair svgletters first-process-wall-s 0.82 max-rss-kb 149032
-4 openpdf plex first svgletters median-ms 460.43 bytes 21495
-5 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 72172
-5 pdfjet plex first report median-ms 86.02 bytes 1815774
-1 OpenPDFFair report first-process-wall-s 0.25 max-rss-kb 99676
-1 openpdf plex first report median-ms 200.12 bytes 1823655
-3 ITextFair svgletters first-process-wall-s 0.43 max-rss-kb 134764
-3 itext plex first svgletters median-ms 369.35 bytes 33028
-1 ITextFair svgletters first-process-wall-s 0.42 max-rss-kb 131624
-1 itext plex first svgletters median-ms 360.15 bytes 33028
-1 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 73116
-1 pdfjet plex first report median-ms 87.67 bytes 1815774
-3 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60632
-3 pdfjet plex first statement median-ms 70.02 bytes 40334
-4 PDFBoxFair report first-process-wall-s 0.48 max-rss-kb 120020
-4 pdfbox plex first report median-ms 418.87 bytes 1976685
-5 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60340
-5 pdfjet plex first statement median-ms 69.69 bytes 40334
-3 ITextFair report first-process-wall-s 0.47 max-rss-kb 151636
-3 itext plex first report median-ms 384.07 bytes 1840030
-1 PDFBoxFair multilingual first-process-wall-s 0.22 max-rss-kb 79524
-1 pdfbox plex first multilingual median-ms 171.28 bytes 173381
-4 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81768
-4 pdfbox plex first invoice median-ms 205.02 bytes 177027
-1 PDFBoxFair invoice first-process-wall-s 0.26 max-rss-kb 81388
-1 pdfbox plex first invoice median-ms 209.27 bytes 177027
-4 OpenPDFFair statement first-process-wall-s 0.32 max-rss-kb 131612
-4 openpdf plex first statement median-ms 259.80 bytes 65747
+5 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 72404
+5 pdfjet plex first report median-ms 87.58 bytes 1815774
+3 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 54620
+3 pdfjet plex first svgletters median-ms 42.81 bytes 11350
+4 ITextFair multilingual first-process-wall-s 0.27 max-rss-kb 84208
+4 itext plex first multilingual median-ms 214.51 bytes 38961
+4 ITextFair report first-process-wall-s 0.45 max-rss-kb 153172
+4 itext plex first report median-ms 381.22 bytes 1840030
+4 ITextFair statement first-process-wall-s 0.66 max-rss-kb 166500
+4 itext plex first statement median-ms 547.90 bytes 78012
+5 ITextFair svgletters first-process-wall-s 0.43 max-rss-kb 129692
+5 itext plex first svgletters median-ms 371.61 bytes 33028
+4 OpenPDFFair statement first-process-wall-s 0.32 max-rss-kb 132104
+4 openpdf plex first statement median-ms 259.21 bytes 65747
+5 PDFjetFair svgletters first-process-wall-s 0.08 max-rss-kb 53236
+5 pdfjet plex first svgletters median-ms 43.71 bytes 11350
+3 ITextFair invoice first-process-wall-s 0.32 max-rss-kb 87880
+3 itext plex first invoice median-ms 261.69 bytes 38708
+3 PDFBoxFair multilingual first-process-wall-s 0.23 max-rss-kb 79560
+3 pdfbox plex first multilingual median-ms 174.46 bytes 173381
+1 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 71728
+1 pdfjet plex first report median-ms 86.20 bytes 1815774
+1 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52792
+1 pdfjet plex first multilingual median-ms 40.37 bytes 18964
+2 OpenPDFFair statement first-process-wall-s 0.33 max-rss-kb 133360
+2 openpdf plex first statement median-ms 258.05 bytes 65747
+2 ITextFair svgletters first-process-wall-s 0.43 max-rss-kb 131388
+2 itext plex first svgletters median-ms 364.88 bytes 33028
+2 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 84032
+2 itext plex first multilingual median-ms 208.90 bytes 38961
+3 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 83996
+3 itext plex first multilingual median-ms 210.16 bytes 38961
+3 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73192
+3 openpdf plex first multilingual median-ms 145.03 bytes 30499
+1 ITextFair report first-process-wall-s 0.47 max-rss-kb 150848
+1 itext plex first report median-ms 382.52 bytes 1840030
+2 ITextFair statement first-process-wall-s 0.68 max-rss-kb 163200
+2 itext plex first statement median-ms 546.41 bytes 78012
+4 OpenPDFFair svgletters first-process-wall-s 0.59 max-rss-kb 148908
+4 openpdf plex first svgletters median-ms 461.64 bytes 21495
+4 PDFjetFair statement first-process-wall-s 0.10 max-rss-kb 56064
+4 pdfjet plex first statement median-ms 68.52 bytes 40334
+3 PDFjetFair report first-process-wall-s 0.13 max-rss-kb 74252
+3 pdfjet plex first report median-ms 87.49 bytes 1815774
+4 OpenPDFFair invoice first-process-wall-s 0.27 max-rss-kb 88608
+4 openpdf plex first invoice median-ms 226.29 bytes 29085
+5 PDFBoxFair multilingual first-process-wall-s 0.22 max-rss-kb 79472
+5 pdfbox plex first multilingual median-ms 170.77 bytes 173381
+2 ITextFair invoice first-process-wall-s 0.31 max-rss-kb 88336
+2 itext plex first invoice median-ms 256.97 bytes 38708
+2 PDFjetFair report first-process-wall-s 0.14 max-rss-kb 73324
+2 pdfjet plex first report median-ms 92.78 bytes 1815774
+5 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52728
+5 pdfjet plex first multilingual median-ms 40.53 bytes 18964
+5 OpenPDFFair report first-process-wall-s 0.26 max-rss-kb 99228
+5 openpdf plex first report median-ms 207.16 bytes 1823655
+2 PDFjetFair statement first-process-wall-s 0.10 max-rss-kb 55388
+2 pdfjet plex first statement median-ms 67.82 bytes 40334
+4 PDFBoxFair svgletters first-process-wall-s 0.48 max-rss-kb 103672
+4 pdfbox plex first svgletters median-ms 339.64 bytes 173564
+5 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73488
+5 openpdf plex first multilingual median-ms 148.35 bytes 30499
+1 OpenPDFFair statement first-process-wall-s 0.34 max-rss-kb 135688
+1 openpdf plex first statement median-ms 272.48 bytes 65747
+4 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 53084
+4 pdfjet plex first invoice median-ms 52.47 bytes 17359
+1 OpenPDFFair multilingual first-process-wall-s 0.19 max-rss-kb 73100
+1 openpdf plex first multilingual median-ms 145.24 bytes 30499
+5 PDFjetFair statement first-process-wall-s 0.11 max-rss-kb 60620
+5 pdfjet plex first statement median-ms 69.35 bytes 40334
+1 ITextFair svgletters first-process-wall-s 0.43 max-rss-kb 131312
+1 itext plex first svgletters median-ms 366.24 bytes 33028
+4 PDFBoxFair multilingual first-process-wall-s 0.24 max-rss-kb 78668
+4 pdfbox plex first multilingual median-ms 188.53 bytes 173381
+3 OpenPDFFair svgletters first-process-wall-s 0.82 max-rss-kb 147352
+3 openpdf plex first svgletters median-ms 461.33 bytes 21495
+3 ITextFair statement first-process-wall-s 0.66 max-rss-kb 167756
+3 itext plex first statement median-ms 550.03 bytes 78012
+5 OpenPDFFair statement first-process-wall-s 0.33 max-rss-kb 133556
+5 openpdf plex first statement median-ms 269.85 bytes 65747
+4 ITextFair svgletters first-process-wall-s 0.43 max-rss-kb 129856
+4 itext plex first svgletters median-ms 369.68 bytes 33028
+5 ITextFair multilingual first-process-wall-s 0.26 max-rss-kb 83516
+5 itext plex first multilingual median-ms 211.41 bytes 38961

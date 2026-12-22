@@ -8,3 +8,6 @@ from this run: the other libraries' figures beside PDFjet's of the main run.
 
 PDFjet.wasm run again the same day, alone, with @pdfjet/core 1.0.13 of npm
 (15:59 to 16:01, every PDF passed ports-check.sh): wasm/ holds that run.
+
+The Java programs run again the same day, alone, with iText 9.8.2 (16:34 to 17:09,
+java/check.sh passed): java/ holds that run.

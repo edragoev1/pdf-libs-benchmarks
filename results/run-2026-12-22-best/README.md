@@ -16,5 +16,10 @@ which packs the structure tree as PDFjet for Rust does: wasm/ holds that run
 (15:57 to 15:59, every PDF passed ports-check.sh). Its statement went from
 415 to 137 KB, and from 4.9 to 6.2 ms.
 
+The Java programs run again the same day, alone, with iText 9.8.2 of 17
+December in place of 9.8.1 (16:19 to 16:33, java/check.sh passed): java/
+holds that run. iText's PDFs are the same size; its times within a few
+percent of 9.8.1's.
+
 The same files are in each port's results folder, which make-tables.py
 reads: the report and pdfjet.com/benchmarks are made from this run.

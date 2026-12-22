@@ -16,11 +16,11 @@ PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
 export PDFJET
 LIBS="PDFjetFair ITextFair OpenPDFFair PDFBoxFair"
 
-# The libraries, at their latest releases on Maven Central (13 December 2026),
+# The libraries, at their latest releases on Maven Central (22 December 2026),
 # and for the letters with an SVG logo the modules they need to draw SVG, at
 # their latest releases (26 October 2026): iText's svg module, Apache Batik,
 # and for PDFBox the pdfbox-graphics2d bridge.
-IT=9.8.1
+IT=9.8.2
 OP=4.0.1
 BOX=3.0.8
 mkdir -p lib
