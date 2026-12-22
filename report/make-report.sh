@@ -6,47 +6,18 @@
 #
 #   ./make-report.sh [article.md]   (default ../ARTICLE.md)
 #
-# The web page has a switch of three: each library on the font files it does
-# best with, the main run (run-all.sh); every library on the .otf files, with
-# ALL_OTF set to a run of FONTS=otf run-all.sh, kept as results/run-*, whose
-# other libraries' figures go beside PDFjet's of the main run; every library
-# on the .ttf files, with PDFJET_TTF set to a run of FONTS=ttf, whose PDFjet
-# figures go beside the other libraries' of the main run. The PDF has the
-# first, and the time, size and memory of the others on more pages.
+# The main results, in each port's results folder, are of every library on
+# the .ttf files (a run of FONTS=ttf run-all.sh). The web page has a switch:
+# those, and every library on the .otf files, with ALL_OTF set to a run of
+# FONTS=otf run-all.sh, kept as results/run-*. The PDF has the first, and
+# the time, size and memory of the .otf run on more pages.
 set -e
 cd "$(dirname "$0")"
 ARTICLE=${1:-../ARTICLE.md}
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
-TTF=${PDFJET_TTF:+$(realpath "$PDFJET_TTF")}
 OTF=${ALL_OTF:+$(realpath "$ALL_OTF")}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-# merge OUT FROM pdfjet|others: the main run's results copied to OUT, with the
-# lines of PDFjet, or of the other libraries, in every file taken from FROM
-merge() {
-python3 - "$@" <<'EOF'
-import os, shutil, sys
-out, src, which = sys.argv[1:4]
-def pdfjet(line, field):
-    f = line.split()
-    return len(f) > field and f[field].lower().startswith("pdfjet")
-for port in ["java", "dotnet", "go", "swift", "rust", "wasm"]:
-    main_dir = os.path.join("..", port, "results")
-    if not os.path.exists(main_dir):
-        continue        # A run before 12 December 2026: no Rust or WebAssembly
-    os.makedirs(os.path.join(out, port))
-    for name in os.listdir(main_dir):
-        shutil.copy2(os.path.join(main_dir, name), os.path.join(out, port, name))
-    if which == "others" and port != "java":
-        continue        # C#, Go and Swift: PDFjet alone
-    for name, field in [("runs.txt", 1), ("first.txt", 1), ("memory.txt", 2)]:
-        take = lambda l: pdfjet(l, field) == (which == "pdfjet")
-        keep = [l for l in open(os.path.join(main_dir, name)) if not take(l)]
-        new = [l for l in open(os.path.join(src, port, name)) if take(l)]
-        assert new, (port, name)
-        open(os.path.join(out, port, name), "w").write("".join(keep + new))
-EOF
-}
 ../make-tables.py "$ARTICLE"
 ../make-tables.py --charts charts.txt
 # The article as published: without the draft's note, its open decisions and
@@ -82,19 +53,18 @@ open(sys.argv[2], 'w').write(s)
 EOF
 }
 publish "$ARTICLE" article.md
-# view NAME FROM pdfjet|others: the article and charts of a view of the switch
+# view NAME RUN: the article and charts of a view of the switch, from a run's
+# results folder
 VIEWS=()
 view() {
-    merge "$tmp/$1" "$2" "$3"
-    cp "$ARTICLE" "$tmp/$1/article.md"
-    BENCH_RESULTS=$tmp/$1 ../make-tables.py "$tmp/$1/article.md"
-    BENCH_RESULTS=$tmp/$1 ../make-tables.py --charts "charts-$1.txt"
-    publish "$tmp/$1/article.md" "article-$1.md"
+    cp "$ARTICLE" "$tmp/article-$1.md"
+    BENCH_RESULTS=$2 ../make-tables.py "$tmp/article-$1.md"
+    BENCH_RESULTS=$2 ../make-tables.py --charts "charts-$1.txt"
+    publish "$tmp/article-$1.md" "article-$1.md"
     VIEWS+=("$1")
 }
 rm -f article-otf.md charts-otf.txt article-ttf.md charts-ttf.txt
-[ -n "$OTF" ] && view otf "$OTF" others
-[ -n "$TTF" ] && view ttf "$TTF" pdfjet
+[ -n "$OTF" ] && view otf "$OTF"
 rm -rf classes && mkdir classes
 (cd "$PDFJET" && javac -O -encoding utf-8 -nowarn $(find com/pdfjet -name '*.java') -d "$OLDPWD/classes")
 javac -nowarn -encoding utf-8 -cp classes -d classes Report.java
@@ -105,7 +75,7 @@ if [ ${#VIEWS[@]} -gt 0 ]; then
     PDF_CHARTS=charts-pdf.txt
     python3 - "$PDF_CHARTS" "${VIEWS[@]}" <<'EOF'
 import sys
-TITLES = {"otf": "Every library on the .otf files", "ttf": "Every library on the .ttf files"}
+TITLES = {"otf": "Every library on the .otf files"}
 read = lambda f: open(f, encoding="utf-8").read().split("\n")
 main = read("charts.txt")
 cut = main.index("#page|The first PDF of a fresh process")

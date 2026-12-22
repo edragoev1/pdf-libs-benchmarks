@@ -21,5 +21,6 @@ December in place of 9.8.1 (16:19 to 16:33, java/check.sh passed): java/
 holds that run. iText's PDFs are the same size; its times within a few
 percent of 9.8.1's.
 
-The same files are in each port's results folder, which make-tables.py
-reads: the report and pdfjet.com/benchmarks are made from this run.
+The report and pdfjet.com/benchmarks were made from this run until the
+evening of 22 December; since then from run-2026-12-22-all-ttf, every
+library on the .ttf files, with this run's raw results published beside it.
