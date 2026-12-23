@@ -371,10 +371,9 @@ for Swift: Swift offers none on Linux, so the Swift port has an encoder of
 its own, which searches less than zlib. Its PDFs are larger because of that
 encoder, not because of Swift. The Rust program draws with the crate's
 TextFrame, Table, BigTable and images, as the other ports do. PDFjet.wasm
-takes a document of JSON, headings, paragraphs, a table and images, and
-lays it out itself, near the other documents but not the same (its
-statement is 15 pages, its rows roomier); it has no second statement, and
-its first PDF includes loading the module.
+draws the same with @pdfjet/core/draw, the classes of TypeScript named and
+set as Java's, so its pages are the Rust port's; its first PDF includes
+loading the module.
 
 ## Reproduce it
 

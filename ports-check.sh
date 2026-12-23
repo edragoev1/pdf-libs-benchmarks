@@ -80,18 +80,11 @@ for port in "${ports[@]}"; do
                 "Invoice INV-2026-0042" "Total 4,859.00" "Service item 15"
         check "$dir/$lib-report.pdf" $font report 16 24 \
                 "Section 4" "Sentence 6 of paragraph 30 in section 4" "Figure 4" "Page @N@"
-        # PDFjet.wasm lays out its JSON itself: the large table's rows are
-        # roomier, 15 pages
-        most=14
-        [ "$port" = wasm ] && most=16
-        check "$dir/$lib-statement.pdf" $font statement 11 $most \
+        check "$dir/$lib-statement.pdf" $font statement 11 14 \
                 "Transaction 600" "47,155.00" "Page @N@ of @N@"
-        # The statement with Table, beside the one with BigTable; not in the
-        # JSON of PDFjet.wasm, whose one table of thousands of rows is BigTable
-        if [ "$port" != wasm ]; then
-            check "$dir/$lib-statement-table.pdf" $font statement 11 14 \
-                    "Transaction 600" "47,155.00" "Page @N@ of @N@"
-        fi
+        # The statement with Table, beside the one with BigTable
+        check "$dir/$lib-statement-table.pdf" $font statement 11 14 \
+                "Transaction 600" "47,155.00" "Page @N@ of @N@"
         check "$dir/$lib-svgletters.pdf" $font letters 1 1 \
                 "Dear customer 1000,"
         # The letters with the PNG logo are made with Plex alone (SPEC.md)

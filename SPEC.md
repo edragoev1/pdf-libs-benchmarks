@@ -74,13 +74,12 @@ documents the same way; the text is generated, so no data file is needed.
     in their tagged run, and not beside the libraries' untagged PDFs. Its
     allocations are counted by a global allocator.
   - **PDFjet.wasm** is the package `@pdfjet/core` of npm, Rust compiled to
-    WebAssembly, run in Node. Its API is a document of JSON, laid out by the
-    engine: headings, paragraphs, a table, images, columns, a footer, in the
-    SPEC's fonts, sizes, margins and gaps, but not at the SPEC's points, so
-    its pages are near the others' and not the same (the statement's rows
-    are roomier, 15 pages). Every PDF it makes is PDF/UA-1 and PDF/A-3a, so
-    it is compared with the other ports in their tagged run. It
-    has no statement-table (its one long table is BigTable), and no figure
+    WebAssembly, run in Node. It draws with @pdfjet/core/draw, whose classes
+    are named and set as Java's: TextLine, TextFrame, Table, BigTable, Image
+    and SVGImage, at the SPEC's points, as the Rust program does, so its
+    pages are the Rust port's (JSON documents laid out by the engine until
+    @pdfjet/core 9.3.1). Every PDF it makes is PDF/UA-1 and PDF/A-3a, so it
+    is compared with the other ports in their tagged run. It has no figure
     of the memory allocated (as Swift). Its first document includes loading
     the module.
 
