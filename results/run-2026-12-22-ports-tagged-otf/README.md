@@ -10,3 +10,8 @@ and as PDF/UA-1.
 The ports are compared with each other tagged, as PDFjet for Rust and
 PDFjet.wasm make every PDF; the libraries untagged (SPEC.md).
 report/make-report.sh reads this run as PORTS_OTF, beside ALL_OTF.
+
+WebAssembly was run again on 23 December, 14:00 to 14:03, alone on the same
+machine, with @pdfjet/core 9.3.1 from npm and its program drawing with
+@pdfjet/core/draw (wasm/); the ports check passed. It replaces the run of
+1.0.13, whose program was a document of JSON. overnight.log is of the 22nd.

@@ -197,20 +197,22 @@ their own, in which every port makes every PDF PDF/UA-1 and PDF/A-3a: a
 structure tree for every heading, paragraph and table cell, the logo and
 the photos described, the metadata and the color profile of PDF/A. Every
 PDF of that run passes veraPDF as both. The figures below are of that run;
-those above, of the libraries' untagged one.
+those above, of the libraries' untagged one. PDFjet.wasm's are of
+@pdfjet/core 9.3.1, run by itself on 23 December 2026 on the same computer,
+the day after the other ports.
 
 Time per document, warm, ms (the letters: the batch of 1,000, s), the best
 of the six in bold:
 
 | Document | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
 |---|---:|---:|---:|---:|---:|---:|
-| invoice, 1 page | 1.5 | 1.2 \* | 1.2 \* | 2.1 \* | **1.1** | 1.4 |
+| invoice, 1 page | 1.5 | 1.2 \* | 1.2 \* | 2.1 \* | **1.1** | 1.5 |
 | statement, 12 pages | 7.6 | 7.4 | 6.1 \* | 15.6 | **4.8** | 6.2 |
-| statement, PDFjet's Table | 8.3 | 9.2 | 7.5 | 19.3 | **5.2** | — |
-| report, 18 pages | 6.1 | 8.2 \* | 7.8 | 18.7 | **2.9** | 5.5 \* |
+| statement, PDFjet's Table | 8.3 | 9.2 | 7.5 | 19.3 | **5.2** | 9.0 \* |
+| report, 18 pages | 6.1 | 8.2 \* | 7.8 | 18.7 | **2.9** | 5.5 |
 | multilingual, 1 page | 0.9 | 0.7 | 0.9 \* | 1.7 | **0.5** | 0.8 |
-| the 1,000 letters, PNG logo, s | 1.20 | 1.01 | 1.13 | 1.54 | **0.69** | 1.06 |
-| the 1,000 letters, SVG logo, s | 0.71 | 0.62 | 0.74 | 1.62 | **0.36** | 0.64 |
+| the 1,000 letters, PNG logo, s | 1.20 | 1.01 | 1.13 | 1.54 | **0.69** | 1.10 |
+| the 1,000 letters, SVG logo, s | 0.71 | 0.62 | 0.74 | 1.62 | **0.36** | 0.67 |
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
@@ -219,8 +221,8 @@ The size of the PDFs, KB:
 | Document | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
 |---|---:|---:|---:|---:|---:|---:|
 | invoice | 27 | **27** | 27 | 28 | 27 | 27 |
-| statement | 126 | 123 | **123** | 137 | 133 | 137 |
-| statement, PDFjet's Table | 115 | **113** | 114 | 128 | 124 | — |
+| statement | 126 | 123 | **123** | 137 | 133 | 133 |
+| statement, PDFjet's Table | 115 | **113** | 114 | 128 | 124 | 125 |
 | report | 1,836 | **1,835** | 1,836 | 1,838 | 1,837 | 1,837 |
 | multilingual | **27** | 27 | 28 | 28 | 28 | 28 |
 | one letter | **20** | 20 | 20 | 20 | 20 | 20 |
@@ -243,22 +245,22 @@ and the peak memory of each process, MB:
 
 | | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
 |---|---:|---:|---:|---:|---:|---:|
-| the invoice, ms | 57.2 | 62.9 | 3.8 | 3.8 | **1.7** | 38.8 |
-| the statement, ms | 92.6 | 78.2 | 9.2 | 19.8 | **5.7** | 47.6 |
-| the report, ms | 94.9 | 90.5 | 10.8 | 24.6 | **5.8** | 46.6 |
-| the notice, ms | 42.4 | 50.2 | 2.6 | 5.7 | **0.9** | 30.2 |
-| the first letter, ms | 46.2 | 66.4 | 2.3 | 3.3 | **0.8** | 34.6 |
+| the invoice, ms | 57.2 | 62.9 | 3.8 | 3.8 | **1.7** | 38.9 |
+| the statement, ms | 92.6 | 78.2 | 9.2 | 19.8 | **5.7** | 45.5 |
+| the report, ms | 94.9 | 90.5 | 10.8 | 24.6 | **5.8** | 47.7 |
+| the notice, ms | 42.4 | 50.2 | 2.6 | 5.7 | **0.9** | 33.8 |
+| the first letter, ms | 46.2 | 66.4 | 2.3 | 3.3 | **0.8** | 38.3 |
 | the invoice, the whole process, ms | 90 | 90 | **under 10** | 10 | **under 10** | 70 |
 | the invoice, peak memory, MB | 55 | 45 | 10 | 29 | **7** | 76 |
-| the statement, peak memory, MB | 66 | 55 | 12 | 34 | **7** | 85 |
+| the statement, peak memory, MB | 66 | 55 | 12 | 34 | **7** | 84 |
 | the report, peak memory, MB | 75 | 57 | 15 | 35 | **9** | 87 |
 | the notice, peak memory, MB | 54 | 45 | 9 | 29 | **6** | 74 |
-| the first letter, peak memory, MB | 55 | 45 | 9 | 29 | **6** | 78 |
+| the first letter, peak memory, MB | 55 | 45 | 9 | 29 | **6** | 77 |
 
 The peak memory of a fresh process is the whole process: the runtime the
 program runs in, and then its first PDF. Java's and PDFjet.wasm's are
 mostly their runtimes: on this computer the JVM printing its version takes
-39 MB, and Node running nothing 43 MB, of the 54 and 74 MB of their
+39 MB, and Node running nothing 43 MB, of the 55 and 76 MB of their
 invoices. Go, Rust and Swift are programs of their own, with a runtime of a
 few MB or none.
 
@@ -267,10 +269,9 @@ for Swift: Swift offers none on Linux, so the Swift port has an encoder of
 its own, which searches less than zlib. Its PDFs are larger because of that
 encoder, not because of Swift. The Rust program draws with the crate's
 TextFrame, Table, BigTable and images, as the other ports do. PDFjet.wasm
-takes a document of JSON, headings, paragraphs, a table and images, and
-lays it out itself, near the other documents but not the same (its
-statement is 15 pages, its rows roomier); it has no second statement, and
-its first PDF includes loading the module.
+draws the same with @pdfjet/core/draw, the classes of TypeScript named and
+set as Java's, so its pages are the Rust port's; its first PDF includes
+loading the module.
 
 ## Reproduce it
 
