@@ -265,6 +265,21 @@ mostly their runtimes: on this computer the JVM printing its version takes
 invoices. Go, Rust and Swift are programs of their own, with a runtime of a
 few MB or none.
 
+A process that goes on making PDFs, as a server does, is another matter. The
+peak memory of the timed run, about half a minute of making every document
+again and again, is:
+
+| | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
+|---|---:|---:|---:|---:|---:|---:|
+| the timed run, IBM Plex Sans, peak memory, MB | 559 | 125 | 26 | 44 | **15** | 313 |
+| the timed run, Noto Sans, peak memory, MB | 558 | 126 | 28 | 46 | **16** | 308 |
+
+Here the JVM takes the most, more than Node, which takes more for a single
+PDF. Java's figure is its default heap, which starts at about 500 MB on this
+computer of 30 GB and is filled before much of it is cleaned. It is not what
+PDFjet needs: with the heap limited to 64 MB (-Xmx64m), the .otf run in IBM
+Plex Sans peaked at 230 MB, its documents at most 12% slower, in one run.
+
 Each port compresses its pages with the Deflate its language offers, but
 for Swift: Swift offers none on Linux, so the Swift port has an encoder of
 its own, which searches less than zlib. Its PDFs are larger because of that

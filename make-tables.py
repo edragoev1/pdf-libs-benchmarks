@@ -50,6 +50,7 @@ def lib_of(name):
 rounds = defaultdict(list)      # (lib, font, task) -> [(ms, bytes, alloc)]
 first = defaultdict(list)
 process = defaultdict(list)
+long_run = defaultdict(list)
 
 # The ports of PDFjet compared with each other tagged, every PDF PDF/UA-1
 # and PDF/A-3a: PORTS_RESULTS names a run of TAGGED=1 run-all.sh, whose
@@ -81,6 +82,11 @@ def load(base, prefix=""):
             m = re.match(r"\d+ (\S+) (\S+) first-process-wall-s ([\d.]+) max-rss-kb (\d+)", line)
             if m:
                 process[(prefix + lib_of(m.group(1)), m.group(2))].append((float(m.group(3)), int(m.group(4))))
+        # The peak memory of each process of the timed runs, by library and font
+        for line in open(os.path.join(results, "memory.txt")):
+            m = re.match(r"\d+ (\S+) (\S+) max-rss-kb (\d+)", line)
+            if m:
+                long_run[(prefix + lib_of(m.group(2)), m.group(1))].append(int(m.group(3)))
 
 
 # BENCH_RESULTS names a folder of results laid out as results/run-*; by
@@ -238,6 +244,15 @@ def first_pdf(libs, names):
     return "\n".join(out) + pdfbox_note(libs)
 
 
+def long_memory(libs, names):
+    """The median peak resident memory of the processes of the timed runs, MB."""
+    out = ["| | %s |" % " | ".join(names), "|---|%s" % ("---:|" * len(names))]
+    for font, label in [("plex", "IBM Plex Sans"), ("noto", "Noto Sans")]:
+        values = [statistics.median(long_run[(l, font)]) * 1024 / 1e6 for l in libs]
+        out.append(row("the timed run, %s, peak memory, MB" % label, [(v, "%.0f" % v) for v in values]))
+    return "\n".join(out)
+
+
 def svg_needs():
     out = ["| Library | to draw SVG it needs |", "|---|---|"]
     for lib, name in zip(LIBS, LIB_NAMES):
@@ -260,6 +275,7 @@ TABLES = {
     "ports-sizes": lambda: sizes(PORTS, PORT_NAMES),
     "ports-memory": lambda: memory(PORTS, PORT_NAMES),
     "ports-first-pdf": lambda: first_pdf(PORTS, PORT_NAMES),
+    "ports-long-memory": lambda: long_memory(PORTS, PORT_NAMES),
 }
 
 
