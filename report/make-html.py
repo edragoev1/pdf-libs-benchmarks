@@ -6,11 +6,11 @@ figure is typed by hand. The page keeps the PDF's order and look on one long
 page; the Markdown is the small part of it the article uses: headings,
 paragraphs, lists, tables, bold, italics, code and the repository's address.
 
-    ./make-html.py article.md charts.txt pdf-libs-benchmarks.html [otf article-otf.md charts-otf.txt]
+    ./make-html.py article.md charts.txt pdf-libs-benchmarks.html [ttf article-ttf.md charts-ttf.txt]
 
-The first article and charts are of every library on the .ttf files. Given
-those of every library on the .otf files (otf), the page has both, and a
-switch at the top shows one, .ttf first:
+The first article and charts are of every library on the .otf files. Given
+those of every library on the .ttf files (ttf), the page has both, and a
+switch at the top shows one, .otf first:
 each line of the page that differs between them is there once per version,
 the ones not chosen hidden.
 """
@@ -96,7 +96,7 @@ td b, th b { font-weight: 600; }
 .switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .fonts-note { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
 .only { display: none; }
-body.v-ttf .v-ttf, body.v-otf .v-otf { display: contents; }
+body.v-otf .v-otf, body.v-ttf .v-ttf { display: contents; }
 footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
 """
 
@@ -212,14 +212,14 @@ def plain(paragraph):
     return re.sub(r"\s*\n\s*", " ", paragraph).strip()
 
 
-VIEWS = {"ttf": "All .ttf", "otf": "All .otf"}
+VIEWS = {"otf": "All .otf", "ttf": "All .ttf"}
 
 
 def switch(views):
     buttons = "".join('<button type="button" data-fonts="%s" aria-pressed="%s">%s</button>'
-                      % (v, str(v == "ttf").lower(), html.escape(VIEWS[v])) for v in views)
+                      % (v, str(v == "otf").lower(), html.escape(VIEWS[v])) for v in views)
     return ('<div class="fonts"><b>Fonts:</b> <span class="switch" role="group" aria-label="Fonts">%s</span></div>'
-            '<p class="fonts-note">Every library reads the same font files, the .ttf or the .otf of each font. '
+            '<p class="fonts-note">Every library reads the same font files, the .otf or the .ttf of each font. '
             'PDFBox cannot subset an .otf font, so on .otf it embeds the whole font.</p>' % buttons)
 
 
@@ -238,8 +238,8 @@ document.querySelectorAll('.switch button').forEach(function (b) {
 def main():
     out_file = sys.argv[3]
     rest = sys.argv[4:]
-    assert len(rest) % 3 == 0 and all(v == "otf" for v in rest[0::3]), rest
-    views = ["ttf"] + rest[0::3]
+    assert len(rest) % 3 == 0 and all(v == "ttf" for v in rest[0::3]), rest
+    views = ["otf"] + rest[0::3]
     files = [(sys.argv[1], sys.argv[2])] + list(zip(rest[1::3], rest[2::3]))
     pages = [build(a, c, views) for a, c in files]
     page = pages[0]
@@ -255,7 +255,7 @@ def main():
             for line in dict.fromkeys(versions):
                 names = " ".join("v-" + v for v, x in zip(views, versions) if x == line)
                 lines.append('<div class="only %s">%s</div>' % (names, line))
-        page = ("\n".join(lines).replace("<body>", '<body class="v-ttf">', 1)
+        page = ("\n".join(lines).replace("<body>", '<body class="v-otf">', 1)
                 .replace("</main>", "</main>\n" + SCRIPT))
     open(out_file, "w", encoding="utf-8").write(page)
 

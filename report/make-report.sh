@@ -6,28 +6,28 @@
 #
 #   ./make-report.sh [article.md]   (default ../ARTICLE.md)
 #
-#   ALL_TTF=../results/run-…-all-ttf ALL_OTF=../results/run-…-all-otf ./make-report.sh
+#   ALL_OTF=../results/run-…-all-otf ALL_TTF=../results/run-…-all-ttf ./make-report.sh
 #
 # The figures come from runs kept as results/run-*, never from the ports'
-# results folders, which hold whichever run was last: ALL_TTF, a run of
-# FONTS=ttf run-all.sh, every library on the .ttf files, is the report's
-# main figures, and needed; ALL_OTF, a run of every library on the .otf
-# files (FONTS=otf, run-all.sh's default), the other side of the web page's
-# switch, .ttf first. The PDF has the first, and the time, size and memory
-# of the .otf run on more pages.
+# results folders, which hold whichever run was last: ALL_OTF, a run of
+# every library on the .otf files (FONTS=otf, run-all.sh's default), is the
+# report's main figures, and needed; ALL_TTF, a run of FONTS=ttf
+# run-all.sh, every library on the .ttf files, the other side of the web
+# page's switch, .otf first. The PDF has the first, and the time, size and
+# memory of the .ttf run on more pages.
 set -e
 cd "$(dirname "$0")"
 ARTICLE=${1:-../ARTICLE.md}
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
-[ -n "$ALL_TTF" ] || { echo "ALL_TTF: a run of every library on the .ttf files, results/run-*" >&2; exit 1; }
-TTF=$(realpath "$ALL_TTF")
-OTF=${ALL_OTF:+$(realpath "$ALL_OTF")}
-grep -q '^fonts: every library .ttf$' "$TTF/java/environment.txt" || { echo "$ALL_TTF: not a run on the .ttf files" >&2; exit 1; }
-[ -z "$OTF" ] || grep -q '^fonts: every library .otf$' "$OTF/java/environment.txt" || { echo "$ALL_OTF: not a run on the .otf files" >&2; exit 1; }
+[ -n "$ALL_OTF" ] || { echo "ALL_OTF: a run of every library on the .otf files, results/run-*" >&2; exit 1; }
+OTF=$(realpath "$ALL_OTF")
+TTF=${ALL_TTF:+$(realpath "$ALL_TTF")}
+grep -q '^fonts: every library .otf$' "$OTF/java/environment.txt" || { echo "$ALL_OTF: not a run on the .otf files" >&2; exit 1; }
+[ -z "$TTF" ] || grep -q '^fonts: every library .ttf$' "$TTF/java/environment.txt" || { echo "$ALL_TTF: not a run on the .ttf files" >&2; exit 1; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-BENCH_RESULTS=$TTF ../make-tables.py "$ARTICLE"
-BENCH_RESULTS=$TTF ../make-tables.py --charts charts.txt
+BENCH_RESULTS=$OTF ../make-tables.py "$ARTICLE"
+BENCH_RESULTS=$OTF ../make-tables.py --charts charts.txt
 # The article as published: without the draft's note, its open decisions and
 # the markers of the generated tables
 publish() {
@@ -72,7 +72,7 @@ view() {
     VIEWS+=("$1")
 }
 rm -f article-otf.md charts-otf.txt article-ttf.md charts-ttf.txt
-[ -n "$OTF" ] && view otf "$OTF"
+[ -n "$TTF" ] && view ttf "$TTF"
 rm -rf classes && mkdir classes
 (cd "$PDFJET" && javac -O -encoding utf-8 -nowarn $(find com/pdfjet -name '*.java') -d "$OLDPWD/classes")
 javac -nowarn -encoding utf-8 -cp classes -d classes Report.java
@@ -83,7 +83,7 @@ if [ ${#VIEWS[@]} -gt 0 ]; then
     PDF_CHARTS=charts-pdf.txt
     python3 - "$PDF_CHARTS" "${VIEWS[@]}" <<'EOF'
 import sys
-TITLES = {"otf": "Every library on the .otf files"}
+TITLES = {"ttf": "Every library on the .ttf files"}
 read = lambda f: open(f, encoding="utf-8").read().split("\n")
 main = read("charts.txt")
 cut = main.index("#page|The first PDF of a fresh process")

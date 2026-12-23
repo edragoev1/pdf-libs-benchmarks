@@ -22,5 +22,5 @@ holds that run. iText's PDFs are the same size; its times within a few
 percent of 9.8.1's.
 
 The report and pdfjet.com/benchmarks were made from this run until the
-evening of 22 December; since then from run-2026-12-22-all-ttf, every
-library on the .ttf files, with this run's raw results published beside it.
+evening of 22 December; since then from run-2026-12-22-all-otf, every
+library on the .otf files (for a few hours all-ttf), with this run's raw results published beside it.
