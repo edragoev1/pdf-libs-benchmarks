@@ -368,11 +368,13 @@ def charts(path):
     names = ["WebAssembly" if n == "Wasm" else n for _, n in ports]
     VERSIONS = "PDFjet in " + ", ".join(names[:-1]) + " and " + names[-1]
     PORTS_WORD = "the four ports" if len(names) == 4 else "PDFjet's versions"
-    # The ports' PDFs of a tagged run, PDF/UA-1 and PDF/A-3a, which each
-    # caption says
-    TAGGED_NOTE = " Every PDF is tagged, PDF/UA-1 and PDF/A-3a." if PORTS_RESULTS else ""
-    page(VERSIONS)
-    caption("Time per document, " + PORTS_WORD, "These tests use IBM Plex Sans." + TAGGED_NOTE)
+    # The ports' PDFs of a tagged run, PDF/UA-1 and PDF/A-3a, which the
+    # title of each of their pages says; not the captions, which a longer
+    # note would wrap under the charts
+    page(VERSIONS + (", every PDF PDF/UA-1 and PDF/A-3a" if PORTS_RESULTS else ""))
+    if PORTS_RESULTS:
+        VERSIONS += ", tagged"
+    caption("Time per document, " + PORTS_WORD, "These tests use IBM Plex Sans.")
     for task, title, seconds in [("invoice", "Invoice, 1 page", False), ("statement", "Statement, 12 pages", False),
                                  ("report", "Report, 18 pages", False), ("multilingual", "Multilingual notice", False),
                                  ("svgletters", "1,000 letters, SVG logo", True)]:
@@ -382,7 +384,7 @@ def charts(path):
             values.append((name, v[0], v[1]))
         add(title, "warm, s" if seconds else "warm, ms", values)
     caption("Time per document, Noto Sans, " + PORTS_WORD,
-            "These tests use Noto Sans, which has many more glyphs than IBM Plex Sans." + TAGGED_NOTE)
+            "These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.")
     for task, title, seconds in [("invoice", "Invoice, Noto Sans", False), ("statement", "Statement, Noto Sans", False),
                                  ("report", "Report, Noto Sans", False), ("multilingual", "Multilingual, Noto Sans", False),
                                  ("svgletters", "1,000 letters, SVG logo", True)]:
@@ -392,7 +394,7 @@ def charts(path):
             values.append((name, v[0], v[1]))
         add(title, "warm, s" if seconds else "warm, ms", values)
     page(VERSIONS + ": the size of the PDFs and memory")
-    caption("The size of the PDFs, " + PORTS_WORD, "These tests use IBM Plex Sans." + TAGGED_NOTE)
+    caption("The size of the PDFs, " + PORTS_WORD, "These tests use IBM Plex Sans.")
     for task, title in [("invoice", "Size, the invoice"), ("statement", "Size, the statement"),
                         ("report", "Size, the report"), ("multilingual", "Size, the notice"),
                         ("svgletters", "Size, one letter")]:
@@ -402,19 +404,18 @@ def charts(path):
     # runs before its count) has no bar, and the note says so
     missing = [name for lib, name in ports if not stat(lib, "plex", "invoice")["alloc"]]
     caption("Memory allocated per document, " + PORTS_WORD if not missing else "Memory allocated per document, the ports",
-            "These tests use IBM Plex Sans." + TAGGED_NOTE + "".join(" %s has no measure of it here." % n for n in missing))
+            "These tests use IBM Plex Sans." + "".join(" %s has no measure of it here." % n for n in missing))
     for task, title in [("invoice", "Memory, the invoice"), ("statement", "Memory, the statement"),
                         ("report", "Memory, the report"), ("multilingual", "Memory, the notice"),
                         ("svgletters", "Memory, one letter")]:
         add(title, "MB allocated", [(name, stat(lib, "plex", task)["alloc"], "%.1f" % stat(lib, "plex", task)["alloc"])
                                     for lib, name in ports if stat(lib, "plex", task)["alloc"]])
     page(VERSIONS + ": the first PDF")
-    caption("The first PDF of a fresh process, as on a cold start, " + PORTS_WORD, "These tests use IBM Plex Sans." + TAGGED_NOTE)
+    caption("The first PDF of a fresh process, as on a cold start, " + PORTS_WORD, "These tests use IBM Plex Sans.")
     for doc, label in FIRST_DOCS:
         add(label[0].upper() + label[1:], "first PDF, ms", [(name, first_ms(lib, doc), fmt(first_ms(lib, doc))) for lib, name in ports])
     caption("The peak memory of a fresh process, making its first PDF",
-            "These tests use IBM Plex Sans." + TAGGED_NOTE + " The whole process: most of Java's and WebAssembly's"
-            " is the JVM's and Node's own, 39 and 43 MB running nothing.")
+            "IBM Plex Sans. Java's and Wasm's are mostly the JVM and Node: 39 and 43 MB idle.")
     for doc, label in FIRST_DOCS:
         add(label[0].upper() + label[1:], "peak MB, the process", [(name, peak_mb(lib, doc), "%.0f" % peak_mb(lib, doc))
                                                           for lib, name in ports])

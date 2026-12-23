@@ -1,0 +1,6 @@
+1 plex PDFjetFair max-rss-kb 545440 wall-s 29.16
+2 plex PDFjetFair max-rss-kb 544780 wall-s 29.08
+3 plex PDFjetFair max-rss-kb 556700 wall-s 29.09
+1 noto PDFjetFair max-rss-kb 544672 wall-s 23.41
+2 noto PDFjetFair max-rss-kb 544556 wall-s 23.50
+3 noto PDFjetFair max-rss-kb 544976 wall-s 23.47

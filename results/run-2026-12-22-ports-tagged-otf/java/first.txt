@@ -1,0 +1,50 @@
+4 PDFjetFair report first-process-wall-s 0.14 max-rss-kb 72024
+4 pdfjet plex first report median-ms 93.38 bytes 1836288
+2 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52576
+2 pdfjet plex first multilingual median-ms 42.43 bytes 27161
+2 PDFjetFair report first-process-wall-s 0.14 max-rss-kb 75576
+2 pdfjet plex first report median-ms 94.91 bytes 1836288
+5 PDFjetFair svgletters first-process-wall-s 0.09 max-rss-kb 53592
+5 pdfjet plex first svgletters median-ms 45.66 bytes 19310
+3 PDFjetFair svgletters first-process-wall-s 0.09 max-rss-kb 53976
+3 pdfjet plex first svgletters median-ms 45.47 bytes 19310
+4 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52572
+4 pdfjet plex first multilingual median-ms 42.41 bytes 27161
+5 PDFjetFair statement first-process-wall-s 0.13 max-rss-kb 70208
+5 pdfjet plex first statement median-ms 93.15 bytes 126268
+2 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 53588
+2 pdfjet plex first invoice median-ms 56.92 bytes 27027
+1 PDFjetFair svgletters first-process-wall-s 0.09 max-rss-kb 60284
+1 pdfjet plex first svgletters median-ms 46.87 bytes 19310
+3 PDFjetFair statement first-process-wall-s 0.13 max-rss-kb 69808
+3 pdfjet plex first statement median-ms 93.45 bytes 126268
+1 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 53548
+1 pdfjet plex first invoice median-ms 57.18 bytes 27027
+2 PDFjetFair svgletters first-process-wall-s 0.09 max-rss-kb 54112
+2 pdfjet plex first svgletters median-ms 47.59 bytes 19310
+1 PDFjetFair report first-process-wall-s 0.14 max-rss-kb 72948
+1 pdfjet plex first report median-ms 96.74 bytes 1836288
+3 PDFjetFair report first-process-wall-s 0.14 max-rss-kb 73376
+3 pdfjet plex first report median-ms 94.15 bytes 1836288
+5 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52880
+5 pdfjet plex first multilingual median-ms 42.68 bytes 27161
+1 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 53172
+1 pdfjet plex first multilingual median-ms 42.33 bytes 27161
+2 PDFjetFair statement first-process-wall-s 0.13 max-rss-kb 63840
+2 pdfjet plex first statement median-ms 92.56 bytes 126268
+5 PDFjetFair report first-process-wall-s 0.14 max-rss-kb 75732
+5 pdfjet plex first report median-ms 94.95 bytes 1836288
+3 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 53424
+3 pdfjet plex first invoice median-ms 57.37 bytes 27027
+1 PDFjetFair statement first-process-wall-s 0.13 max-rss-kb 64492
+1 pdfjet plex first statement median-ms 90.63 bytes 126268
+4 PDFjetFair statement first-process-wall-s 0.13 max-rss-kb 64504
+4 pdfjet plex first statement median-ms 92.15 bytes 126268
+4 PDFjetFair svgletters first-process-wall-s 0.09 max-rss-kb 54200
+4 pdfjet plex first svgletters median-ms 46.23 bytes 19310
+5 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 53308
+5 pdfjet plex first invoice median-ms 57.43 bytes 27027
+4 PDFjetFair invoice first-process-wall-s 0.09 max-rss-kb 53308
+4 pdfjet plex first invoice median-ms 56.94 bytes 27027
+3 PDFjetFair multilingual first-process-wall-s 0.08 max-rss-kb 52984
+3 pdfjet plex first multilingual median-ms 42.47 bytes 27161

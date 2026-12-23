@@ -1,0 +1,8 @@
+openjdk version "25.0.4.1" 2026-08-18 LTS
+PDFjet v9.2.9-7-g969bf2c1e, 969bf2c1e TODO.md: what Write does that the library should, and the crate's public API
+iText 9.8.2, OpenPDF 4.0.1, PDFBox 3.0.8
+fonts: every library .otf
+tagged: PDF/UA-1 and PDF/A-3a, PDFjet alone
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-22T20:12:25-05:00
+2026-12-22T20:15:05-05:00

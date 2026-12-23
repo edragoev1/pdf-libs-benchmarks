@@ -1,0 +1,6 @@
+go version go1.27.2 linux/amd64
+PDFjet v9.2.9-7-g969bf2c1e, 969bf2c1e TODO.md: what Write does that the library should, and the crate's public API
+tagged: PDF/UA-1 and PDF/A-3a
+cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
+2026-12-22T20:17:45-05:00
+2026-12-22T20:20:22-05:00
