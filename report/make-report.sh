@@ -61,8 +61,7 @@ def move(m):
     moved.append('### ' + TITLES[m.group('id')] + '\n\n' + m.group(0))
     return '' if len(moved) > 1 else POINTER
 POINTER = ('Every measurement is drawn as a chart on the first pages, and the tables of '
-           'every figure, with PDFjet in C#, Go and Swift beside the four libraries, are '
-           'in the appendix at the end.\n\n')
+           'every figure are in the appendix at the end.\n\n')
 s = re.sub(r'(?:[^\n]+\n)+\n<!-- table (?P<id>java-plex|java-noto|first-pdf|memory|sizes) -->\n.*?'
            r'<!-- end [a-z-]+ -->\n\n', move, s, flags=re.S)
 assert len(moved) == 5, len(moved)

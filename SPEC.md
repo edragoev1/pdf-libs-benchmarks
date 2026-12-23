@@ -40,8 +40,8 @@ documents the same way; the text is generated, so no data file is needed.
 - No tagging, no PDF/A, no encryption, where the four libraries are
   compared. PDFjet's five ports are compared with each other in a run of
   their own, TAGGED=1 run-all.sh, in which every PDF of every port is
-  PDF/UA-1 and PDF/A-3a, as PDFjet for Rust and PDFjet.wasm make every PDF
-  (the owner, 22 December 2026): the compliance, the title and the
+  PDF/UA-1 and PDF/A-3a, as PDFjet for Rust and PDFjet.wasm make every PDF,
+  and never from an untagged run (the owner, 22 and 23 December 2026): the compliance, the title and the
   language, the logo's and the photos' alt text ("PDFjet", "A map") and the
   report's headings H1 and H2; footers and page numbers are artifacts.
   Every PDF of it passes veraPDF as PDF/A-3a and PDF/UA-1. Each library at its default

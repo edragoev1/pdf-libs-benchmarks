@@ -15,6 +15,7 @@ each line of the page that differs between them is there once per version,
 the ones not chosen hidden.
 """
 import html
+import difflib
 import re
 import sys
 
@@ -235,6 +236,25 @@ document.querySelectorAll('.switch button').forEach(function (b) {
 </script>"""
 
 
+def aligned(a, b):
+    """The lines of two views side by side, those that differ in their figures
+    alone together; None for the view that lacks a line, which may only be
+    the note of a table with an asterisk that the other view has not."""
+    def words(line):
+        return re.sub(r"[\d.,]+|</?b>| ?\*| style=\"[^\"]*\"| class=\"[^\"]*\"", "", line)
+    out = []
+    matcher = difflib.SequenceMatcher(None, [words(x) for x in a], [words(x) for x in b], autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if i2 - i1 == j2 - j1:
+            out += zip(a[i1:i2], b[j1:j2])
+            continue
+        alone = a[i1:i2] + b[j1:j2]
+        assert tag in ("insert", "delete") and all(not x or "The three rounds of this figure" in x for x in alone), \
+            "the pages differ in more than their figures: %s" % alone
+        out += [(x, None) for x in a[i1:i2]] + [(None, x) for x in b[j1:j2]]
+    return out
+
+
 def main():
     out_file = sys.argv[3]
     rest = sys.argv[4:]
@@ -244,15 +264,13 @@ def main():
     pages = [build(a, c, views) for a, c in files]
     page = pages[0]
     if len(pages) > 1:
-        split = [p.split("\n") for p in pages]
-        assert len(set(map(len, split))) == 1, "the pages differ in more than their figures"
         lines = []
-        for versions in zip(*split):
+        for versions in aligned(*(p.split("\n") for p in pages)):
             if len(set(versions)) == 1:
                 lines.append(versions[0])
                 continue
             # one div per different line, for the views that have it
-            for line in dict.fromkeys(versions):
+            for line in dict.fromkeys(v for v in versions if v is not None):
                 names = " ".join("v-" + v for v, x in zip(views, versions) if x == line)
                 lines.append('<div class="only %s">%s</div>' % (names, line))
         page = ("\n".join(lines).replace("<body>", '<body class="v-otf">', 1)

@@ -22,9 +22,6 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBS = ["pdfbox", "itext", "openpdf", "pdfjet"]
 LIB_NAMES = ["PDFBox \\*\\*", "iText", "OpenPDF", "PDFjet"]
-# The four Java libraries, then PDFjet's other ports, which are shown with
-# them but not ranked against them
-ALL = LIBS + ["pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
 # PDFBox has no layout of its own: its programs lay out the pages with the
 # benchmark's own code, a small BigTable and TextFlow of their own. Its
 # figures are ranked as the others', with a double asterisk that says so
@@ -32,9 +29,6 @@ ALL = LIBS + ["pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfj
 # not ranked
 UNRANKED = set()
 MARKED = {"pdfbox"}
-ALL_NAMES = ["PDFBox \\*\\*", "iText", "OpenPDF", "PDFjet Java", "PDFjet C#", "PDFjet Go", "PDFjet Swift", "PDFjet Rust",
-             "PDFjet.wasm"]
-RANKED = 4
 PORTS = ["pdfjet", "pdfjet-dotnet", "pdfjet-go", "pdfjet-swift", "pdfjet-rust", "pdfjet-wasm"]
 PORT_NAMES = ["Java (OpenJDK 25)", "C# (.NET)", "Go", "Swift", "Rust", "WebAssembly (Node)"]
 # The statement: PDFjet's with BigTable, its class for long tables of
@@ -90,15 +84,16 @@ def load(base, prefix=""):
 
 
 # BENCH_RESULTS names a folder of results laid out as results/run-*; by
-# default each port's own results folder
+# default each port's own results folder. Only the four Java libraries'
+# figures are used of it.
 load(os.environ.get("BENCH_RESULTS"))
-if PORTS_RESULTS:
-    load(PORTS_RESULTS, TAGGED)
-    # Rust and WebAssembly have no untagged PDF: they are compared with the
-    # ports, tagged, and not beside the libraries' untagged PDFs
-    ALL_NAMES = [n for l, n in zip(ALL, ALL_NAMES) if l not in ("pdfjet-rust", "pdfjet-wasm")]
-    ALL = [l for l in ALL if l not in ("pdfjet-rust", "pdfjet-wasm")]
-    PORTS = [TAGGED + l for l in PORTS]
+# The ports are compared with each other tagged alone, never from an untagged
+# run (the owner, 23 December 2026)
+if not PORTS_RESULTS:
+    sys.exit("PORTS_RESULTS: a run of TAGGED=1 run-all.sh, results/run-*, which the ports are compared from")
+load(PORTS_RESULTS, TAGGED)
+PORTS = [TAGGED + l for l in PORTS]
+
 
 # A run before 12 December 2026 has no Rust or WebAssembly: its tables
 # leave them out
@@ -106,8 +101,6 @@ def ran(lib):
     return any(key[0] == lib for key in rounds)
 
 
-ALL_NAMES = [n for l, n in zip(ALL, ALL_NAMES) if ran(l)]
-ALL = [l for l in ALL if ran(l)]
 PORT_NAMES = [n for l, n in zip(PORTS, PORT_NAMES) if ran(l)]
 PORTS = [l for l in PORTS if ran(l)]
 
@@ -163,14 +156,6 @@ def row(label, values, ranked=None, skip=()):
     return "| %s | %s |" % (label, " | ".join(cells))
 
 
-def ranked_of(libs):
-    """How many of the columns are ranked: the four Java libraries of a table
-    of all of them, the ports after them shown and not ranked; every column of
-    a table of PDFjet's ports, Rust and WebAssembly too (they were left out
-    of the bold since 12 December 2026, when they joined the run)."""
-    return RANKED if libs == ALL else None
-
-
 def unranked(libs):
     """The columns of the libraries that are shown and not ranked."""
     return {i for i, lib in enumerate(libs) if lib in UNRANKED}
@@ -197,7 +182,7 @@ def times(libs, names, font, docs):
         values = [time_value(stat(lib, font, task), task.endswith("letters")) for lib in libs]
         if all(v is None for v in values):
             continue
-        out.append(row(label, values, ranked_of(libs), unranked(libs)))
+        out.append(row(label, values, skip=unranked(libs)))
     # The asterisk explained under the table that uses it, where a reader
     # looks for it
     if any("\\*" in line for line in out[2:]):
@@ -217,7 +202,7 @@ def memory(libs, names):
             values.append((s["alloc"], "%.1f" % s["alloc"]) if s and s["alloc"] else None)
         if all(v is None for v in values):
             continue
-        out.append(row(label, values, ranked_of(libs), unranked(libs)))
+        out.append(row(label, values, skip=unranked(libs)))
     return "\n".join(out) + pdfbox_note(libs)
 
 
@@ -232,24 +217,24 @@ def sizes(libs, names):
             values.append((s["kb"], "{:,.0f}".format(s["kb"])) if s else None)
         if all(v is None for v in values):
             continue
-        out.append(row(label, values, ranked_of(libs)))
+        out.append(row(label, values))
     return "\n".join(out) + pdfbox_note(libs)
 
 
 def first_pdf(libs, names):
     out = ["| | %s |" % " | ".join(names), "|---|%s" % ("---:|" * len(names))]
     for doc, label in FIRST_DOCS:
-        out.append(row(label + ", ms", [(first_ms(l, doc), fmt(first_ms(l, doc))) for l in libs], ranked_of(libs),
-                       unranked(libs)))
+        out.append(row(label + ", ms", [(first_ms(l, doc), fmt(first_ms(l, doc))) for l in libs],
+                       skip=unranked(libs)))
     # The whole process of the invoice, the runtime's start included, which
     # the first-PDF figures leave out; /usr/bin/time counts in 10 ms steps
     def whole(l):
         v = statistics.median(x[0] for x in process[(l, "invoice")]) * 1000
         return (v, "%.0f" % v if v >= 10 else "under 10")
-    out.append(row("the invoice, the whole process, ms", [whole(l) for l in libs], ranked_of(libs), unranked(libs)))
+    out.append(row("the invoice, the whole process, ms", [whole(l) for l in libs], skip=unranked(libs)))
     for doc, label in FIRST_DOCS:
         out.append(row(label + ", peak memory, MB", [(peak_mb(l, doc), "%.0f" % peak_mb(l, doc)) for l in libs],
-                       ranked_of(libs), unranked(libs)))
+                       skip=unranked(libs)))
     return "\n".join(out) + pdfbox_note(libs)
 
 
@@ -262,14 +247,14 @@ def svg_needs():
 
 
 TABLES = {
-    "java-plex": lambda: times(ALL, ALL_NAMES, "plex", DOCS),
-    "java-noto": lambda: times(ALL, ALL_NAMES, "noto",
+    "java-plex": lambda: times(LIBS, LIB_NAMES, "plex", DOCS),
+    "java-noto": lambda: times(LIBS, LIB_NAMES, "noto",
                                [("invoice", "invoice"), ("statement", "statement"),
                                 ("statement-table", "statement, PDFjet's Table"), ("report", "report"),
                                 ("multilingual", "multilingual"), ("svgletters", "the 1,000 letters, SVG logo, s")]),
-    "first-pdf": lambda: first_pdf(ALL, ALL_NAMES),
-    "memory": lambda: memory(ALL, ALL_NAMES),
-    "sizes": lambda: sizes(ALL, ALL_NAMES),
+    "first-pdf": lambda: first_pdf(LIBS, LIB_NAMES),
+    "memory": lambda: memory(LIBS, LIB_NAMES),
+    "sizes": lambda: sizes(LIBS, LIB_NAMES),
     "svg-needs": svg_needs,
     "ports-plex": lambda: times(PORTS, PORT_NAMES, "plex", DOCS),
     "ports-sizes": lambda: sizes(PORTS, PORT_NAMES),
