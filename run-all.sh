@@ -12,6 +12,12 @@
 #   FONTS=ttf ./run-all.sh    every library on the .ttf files
 #   FONTS= ./run-all.sh       each library on the font files it does best with:
 #                             PDFjet the .otf, the others the .ttf (SPEC.md)
+#   TAGGED=1 ./run-all.sh     the five ports of PDFjet alone, every PDF
+#                             PDF/UA-1 and PDF/A-3a, as they are compared with
+#                             each other: PDFjet Java without the other three
+#                             libraries, then C#, Go, Swift, Rust and
+#                             WebAssembly. The libraries are compared untagged,
+#                             in a run without it (SPEC.md)
 #
 # Each port's results folder holds the last run, of whichever fonts: keep it
 # as results/run-*, which report/make-report.sh reads (ALL_TTF, ALL_OTF).
@@ -28,6 +34,7 @@
 cd "$(dirname "$0")" || exit 1
 # .otf unless FONTS is set; set and empty, each library on its best files
 export FONTS=${FONTS-otf}
+export TAGGED=${TAGGED-}
 mkdir -p results
 log="results/overnight-$(date +%Y-%m-%d).log"
 exec > >(tee -a "$log") 2>&1
@@ -56,19 +63,31 @@ if [ -n "$FONTS" ]; then
 else
     echo "Fonts: PDFjet reads the .otf files, the others the .ttf (FONTS=otf or FONTS=ttf for one format for all)"
 fi
+if [ "$TAGGED" = 1 ]; then
+    echo "Tagged: every PDF PDF/UA-1 and PDF/A-3a, the five ports of PDFjet alone"
+else
+    echo "Tagged: no, but Rust and WebAssembly, which always tag (PDF/UA-1 and PDF/A-3a)"
+fi
 echo "PDFjet for Rust: $(git -C ../pdfjet-rust describe --tags --always --dirty), $(git -C ../pdfjet-rust log --oneline -1 | cat)"
 echo "PDFjet.wasm: @pdfjet/core $(sed -n 's/.*"@pdfjet\/core": "\(.*\)".*/\1/p' wasm/package.json), Node $(node --version)"
 echo "Libraries: $(ls java/lib | grep -E '^(pdfbox|kernel|layout|openpdf)-[0-9]' | tr '\n' ' ')"
 exec_inhibited() {
     status=0
     run "java" bash -c 'cd java && ./run.sh'
-    run "java check" bash -c 'cd java && ./check.sh'
+    # The check of the four libraries' PDFs, which a tagged run has not
+    if [ "$TAGGED" != 1 ]; then
+        run "java check" bash -c 'cd java && ./check.sh'
+    fi
     run "dotnet" bash -c 'cd dotnet && ./run.sh'
     run "go" bash -c 'cd go && ./run.sh'
     run "swift" bash -c 'cd swift && ./run.sh'
     run "rust" bash -c 'cd rust && ./run.sh'
     run "wasm" bash -c 'cd wasm && ./run.sh'
-    run "ports check" ./ports-check.sh
+    if [ "$TAGGED" = 1 ]; then
+        run "ports check" ./ports-check.sh java dotnet go swift rust wasm
+    else
+        run "ports check" ./ports-check.sh
+    fi
     return $status
 }
 export -f run step exec_inhibited

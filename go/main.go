@@ -20,10 +20,17 @@ import (
 	"github.com/edragoev1/pdfjet/v9/src/alignment"
 	"github.com/edragoev1/pdfjet/v9/src/border"
 	"github.com/edragoev1/pdfjet/v9/src/color"
+	"github.com/edragoev1/pdfjet/v9/src/compliance"
 	"github.com/edragoev1/pdfjet/v9/src/letter"
+	"github.com/edragoev1/pdfjet/v9/src/structelem"
 )
 
 const label = "pdfjet-go"
+
+// tagged is TAGGED=1: every PDF PDF/UA-1 and PDF/A-3a, as the five ports of
+// PDFjet are compared with each other (SPEC.md); untagged otherwise, as the
+// libraries are compared.
+var tagged = os.Getenv("TAGGED") == "1"
 
 var regularBytes, boldBytes, logoBytes, svgLogoBytes []byte
 
@@ -200,6 +207,34 @@ func letterParagraph(n int) string {
 }
 
 // task helpers
+// newPDF is the PDF of a document of the title: tagged for PDF/UA-1 and
+// PDF/A-3a, with its title and language, when the run is tagged.
+func newPDF(buf *bytes.Buffer, title string) *pdfjet.PDF {
+	pdf := pdfjet.NewPDF(bufio.NewWriter(buf))
+	if tagged {
+		pdf.SetCompliance(compliance.PDF_A_3A_UA_1)
+		pdf.SetTitle(title)
+		pdf.SetLanguage("en")
+	}
+	return pdf
+}
+
+// alt sets the alternate description of an image of a tagged PDF.
+func alt(image *pdfjet.Image, description string) *pdfjet.Image {
+	if tagged {
+		image.SetAltDescription(description)
+	}
+	return image
+}
+
+// headingOf marks the paragraph as a heading of the level in a tagged PDF.
+func headingOf(paragraph *pdfjet.Paragraph, level structelem.StructElem) *pdfjet.Paragraph {
+	if tagged {
+		paragraph.SetStructureType(level)
+	}
+	return paragraph
+}
+
 func newFont(pdf *pdfjet.PDF, b []byte) *pdfjet.Font {
 	return pdfjet.NewFont(pdf, bytes.NewReader(b))
 }
@@ -244,12 +279,12 @@ func tableData(regular, bold *pdfjet.Font, header []string, rows [][]string, wid
 // task invoice
 func invoice() []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, "Invoice INV-2026-0042")
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	page := pdfjet.NewPage(pdf, letter.Portrait())
 
-	logo := pdfjet.NewImageFromBytes(pdf, logoBytes)
+	logo := alt(pdfjet.NewImageFromBytes(pdf, logoBytes), "PDFjet")
 	logo.ResizeWidth(logoW)
 	logo.SetLocation(M, M)
 	logo.DrawOn(page)
@@ -288,7 +323,7 @@ func invoice() []byte {
 // task statement
 func statement() []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, "Account statement")
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	regular.SetSize(tableSize)
@@ -329,7 +364,7 @@ func statement() []byte {
 // task statement-table
 func statementTable() []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, "Account statement")
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	first := pdfjet.NewPageDetached(pdf, letter.Portrait())
@@ -361,22 +396,23 @@ func statementTable() []byte {
 // task report
 func report() []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, "Annual report 2026")
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	flow := pdfjet.NewTextFlow(pdf, letter.Portrait()).SetMargins(M)
-	flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, "Annual report 2026").SetFontSize(heading)))
+	flow.Add(headingOf(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, "Annual report 2026").SetFontSize(heading)),
+		structelem.H1))
 	for s := 1; s <= 4; s++ {
 		flow.AddSpace(16)
-		flow.Add(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold, "Section "+strconv.Itoa(s)+": Results of the year").
-			SetFontSize(heading))).AddSpace(4)
+		flow.Add(headingOf(pdfjet.NewParagraph().Add(pdfjet.NewTextLine(bold,
+			"Section "+strconv.Itoa(s)+": Results of the year").SetFontSize(heading)), structelem.H2)).AddSpace(4)
 		paragraphs := make([]*pdfjet.Paragraph, 0, 30)
 		for p := 1; p <= 30; p++ {
 			paragraphs = append(paragraphs, pdfjet.NewParagraph().Add(pdfjet.NewTextLine(regular, paragraph(s, p)).
 				SetFontSize(body)))
 		}
 		flow.AddParagraphs(paragraphs, paragraphGap).AddSpace(12)
-		photo := pdfjet.NewImageFromBytes(pdf, photoBytes[s-1])
+		photo := alt(pdfjet.NewImageFromBytes(pdf, photoBytes[s-1]), "A map")
 		photo.ResizeWidth(textW)
 		if photo.GetHeight() > photoMaxH {
 			photo.ResizeHeight(photoMaxH)
@@ -403,11 +439,11 @@ func report() []byte {
 // task letters
 func letter1(n int) []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, "Letter "+strconv.Itoa(n))
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	page := pdfjet.NewPage(pdf, letter.Portrait())
-	logo := pdfjet.NewImageFromBytes(pdf, logoBytes)
+	logo := alt(pdfjet.NewImageFromBytes(pdf, logoBytes), "PDFjet")
 	logo.ResizeWidth(logoW)
 	logo.SetLocation(M, M).DrawOn(page)
 	line(bold, heading, "Dear customer "+strconv.Itoa(n)+",", M, 160).DrawOn(page)
@@ -433,7 +469,7 @@ func letter1(n int) []byte {
 // task svgletters
 func svgLetter1(n int) []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, "Letter "+strconv.Itoa(n))
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	page := pdfjet.NewPage(pdf, letter.Portrait())
@@ -442,6 +478,9 @@ func svgLetter1(n int) []byte {
 		panic(err)
 	}
 	logo.ScaleBy(logoW / logo.GetWidth())
+	if tagged {
+		logo.SetAltDescription("PDFjet")
+	}
 	logo.SetLocation(M, M).DrawOn(page)
 	line(bold, heading, "Dear customer "+strconv.Itoa(n)+",", M, 160).DrawOn(page)
 	paragraphs := make([]*pdfjet.Paragraph, 0, 3)
@@ -464,7 +503,7 @@ func svgLetter1(n int) []byte {
 // task multilingual
 func multilingual() []byte {
 	var buf bytes.Buffer
-	pdf := pdfjet.NewPDF(bufio.NewWriter(&buf))
+	pdf := newPDF(&buf, noticeTitle)
 	regular := newFont(pdf, regularBytes)
 	bold := newFont(pdf, boldBytes)
 	page := pdfjet.NewPage(pdf, letter.Portrait())

@@ -30,6 +30,7 @@ fi
 {
     dotnet --version
     echo "PDFjet $(cat results/pdfjet-version.txt), $(cat results/pdfjet-commit.txt)"
+    echo "tagged: $([ "$TAGGED" = 1 ] && echo "PDF/UA-1 and PDF/A-3a" || echo "no")"
     echo "cpus $(nproc), $(grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //')"
 } > $ENVFILE
 [ -n "$BUILD_ONLY" ] && { echo "Built."; exit 0; }

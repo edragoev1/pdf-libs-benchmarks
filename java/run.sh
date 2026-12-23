@@ -15,6 +15,10 @@ cd "$(dirname "$0")"
 PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
 export PDFJET
 LIBS="PDFjetFair ITextFair OpenPDFFair PDFBoxFair"
+# TAGGED=1: PDFjet alone, every PDF PDF/UA-1 and PDF/A-3a, for the five ports
+# of PDFjet compared with each other; the libraries are compared untagged
+# (SPEC.md)
+if [ "$TAGGED" = 1 ]; then LIBS="PDFjetFair"; fi
 
 # The libraries, at their latest releases on Maven Central (22 December 2026),
 # and for the letters with an SVG logo the modules they need to draw SVG, at
@@ -69,6 +73,7 @@ fi
     echo "PDFjet $(cat results/pdfjet-version.txt), $(cat results/pdfjet-commit.txt)"
     echo "iText $IT, OpenPDF $OP, PDFBox $BOX"
     echo "fonts: ${FONTS:+every library .$FONTS}$([ -z "$FONTS" ] && echo "PDFjet .otf, the others .ttf")"
+    echo "tagged: $([ "$TAGGED" = 1 ] && echo "PDF/UA-1 and PDF/A-3a, PDFjet alone" || echo "no")"
     echo "cpus $(nproc), $(grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //')"
 } > $ENVFILE
 [ -n "$BUILD_ONLY" ] && { echo "Built."; exit 0; }

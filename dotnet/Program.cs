@@ -14,6 +14,39 @@ using PDFjet.NET;
 static class Bench {
     const string Label = "pdfjet-dotnet";
 
+    // TAGGED=1: every PDF PDF/UA-1 and PDF/A-3a, as the five ports of PDFjet
+    // are compared with each other (SPEC.md); untagged otherwise, as the
+    // libraries are compared.
+    static readonly bool TAGGED = Environment.GetEnvironmentVariable("TAGGED") == "1";
+
+    // The PDF of a document of the title: tagged for PDF/UA-1 and PDF/A-3a,
+    // with its title and language, when the run is tagged.
+    static PDF NewPDF(MemoryStream buf, string title) {
+        PDF pdf = new PDF(buf);
+        if (TAGGED) {
+            pdf.SetCompliance(Compliance.PDF_A_3A_UA_1);
+            pdf.SetTitle(title);
+            pdf.SetLanguage("en");
+        }
+        return pdf;
+    }
+
+    // The alternate description of an image of a tagged PDF
+    static Image Alt(Image image, string description) {
+        if (TAGGED) {
+            image.SetAltDescription(description);
+        }
+        return image;
+    }
+
+    // The paragraph marked as a heading of the level in a tagged PDF
+    static Paragraph HeadingOf(Paragraph paragraph, StructElem level) {
+        if (TAGGED) {
+            paragraph.SetStructureType(level);
+        }
+        return paragraph;
+    }
+
     // The geometry, in points, y from the top of the page, as in Common.java.
     const float W = 612f, H = 792f, M = 50f, TEXT_W = W - 2 * M;
     const float BODY = 10f, LEADING = 13f, HEADING = 16f, TABLE = 9f, FOOTER = 8f;
@@ -177,12 +210,12 @@ static class Bench {
     // task invoice
     static byte[] Invoice() {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, "Invoice INV-2026-0042");
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);
 
-        Image logo = new Image(pdf, LOGO);
+        Image logo = Alt(new Image(pdf, LOGO), "PDFjet");
         logo.ResizeWidth(LOGO_W);
         logo.SetLocation(M, M);
         logo.DrawOn(page);
@@ -215,7 +248,7 @@ static class Bench {
     // task statement
     static byte[] Statement() {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, "Account statement");
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         regular.SetSize(TABLE);
@@ -251,7 +284,7 @@ static class Bench {
     // task statement-table
     static byte[] StatementTable() {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, "Account statement");
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         Page first = new Page(pdf, Letter.PORTRAIT, Page.DETACHED);
@@ -280,20 +313,21 @@ static class Bench {
     // task report
     static byte[] Report() {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, "Annual report 2026");
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         TextFlow flow = new TextFlow(pdf, Letter.PORTRAIT).SetMargins(M);
-        flow.Add(new Paragraph(new TextLine(bold, "Annual report 2026").SetFontSize(HEADING)));
+        flow.Add(HeadingOf(new Paragraph(new TextLine(bold, "Annual report 2026").SetFontSize(HEADING)), StructElem.H1));
         for (int s = 1; s <= 4; s++) {
             flow.AddSpace(16f);
-            flow.Add(new Paragraph(new TextLine(bold, "Section " + s + ": Results of the year").SetFontSize(HEADING))).AddSpace(4f);
+            flow.Add(HeadingOf(new Paragraph(new TextLine(bold, "Section " + s + ": Results of the year")
+                    .SetFontSize(HEADING)), StructElem.H2)).AddSpace(4f);
             List<Paragraph> paragraphs = new List<Paragraph>();
             for (int p = 1; p <= 30; p++) {
                 paragraphs.Add(new Paragraph(new TextLine(regular, Paragraph(s, p)).SetFontSize(BODY)));
             }
             flow.Add(paragraphs, PARAGRAPH_GAP).AddSpace(12f);
-            Image photo = new Image(pdf, PHOTOS[s - 1]);
+            Image photo = Alt(new Image(pdf, PHOTOS[s - 1]), "A map");
             photo.ResizeWidth(TEXT_W);
             if (photo.GetHeight() > PHOTO_MAX_H) {
                 photo.ResizeHeight(PHOTO_MAX_H);
@@ -315,11 +349,11 @@ static class Bench {
     // task letters
     static byte[] Letter1(int n) {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, "Letter " + n);
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);
-        Image logo = new Image(pdf, LOGO);
+        Image logo = Alt(new Image(pdf, LOGO), "PDFjet");
         logo.ResizeWidth(LOGO_W);
         logo.SetLocation(M, M).DrawOn(page);
         Line(bold, HEADING, "Dear customer " + n + ",", M, 160f).DrawOn(page);
@@ -340,12 +374,15 @@ static class Bench {
     // task svgletters
     static byte[] SvgLetter1(int n) {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, "Letter " + n);
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);
         SVGImage logo = new SVGImage(new MemoryStream(SVG_LOGO));
         logo.ScaleBy(LOGO_W / logo.GetWidth());
+        if (TAGGED) {
+            logo.SetAltDescription("PDFjet");
+        }
         logo.SetLocation(M, M).DrawOn(page);
         Line(bold, HEADING, "Dear customer " + n + ",", M, 160f).DrawOn(page);
         List<Paragraph> paragraphs = new List<Paragraph>();
@@ -363,7 +400,7 @@ static class Bench {
     // task multilingual
     static byte[] Multilingual() {
         MemoryStream buf = new MemoryStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = NewPDF(buf, NOTICE_TITLE);
         Font regular = NewFont(pdf, REGULAR);
         Font bold = NewFont(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);

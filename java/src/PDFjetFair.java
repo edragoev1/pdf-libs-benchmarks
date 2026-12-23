@@ -21,7 +21,40 @@ public class PDFjetFair extends Common {
         new PDFjetFair().run("pdfjet", args);
     }
 
+    // TAGGED=1: every PDF PDF/UA-1 and PDF/A-3a, as the five ports of PDFjet
+    // are compared with each other (SPEC.md); untagged otherwise, as the
+    // libraries are compared.
+    static final boolean TAGGED = "1".equals(System.getenv("TAGGED"));
+
     // task helpers
+    // The PDF of a document of the title: tagged for PDF/UA-1 and PDF/A-3a,
+    // with its title and language, when the run is tagged.
+    static PDF newPDF(ByteArrayOutputStream buf, String title) throws Exception {
+        PDF pdf = new PDF(buf);
+        if (TAGGED) {
+            pdf.setCompliance(Compliance.PDF_A_3A_UA_1);
+            pdf.setTitle(title);
+            pdf.setLanguage("en");
+        }
+        return pdf;
+    }
+
+    // The alternate description of an image of a tagged PDF
+    static Image alt(Image image, String description) {
+        if (TAGGED) {
+            image.setAltDescription(description);
+        }
+        return image;
+    }
+
+    // The paragraph marked as a heading of the level in a tagged PDF
+    static Paragraph headingOf(Paragraph paragraph, StructElem level) {
+        if (TAGGED) {
+            paragraph.setStructureType(level);
+        }
+        return paragraph;
+    }
+
     static Font font(PDF pdf, byte[] bytes) throws Exception {
         return new Font(pdf, new ByteArrayInputStream(bytes));
     }
@@ -67,12 +100,12 @@ public class PDFjetFair extends Common {
     // task invoice
     @Override byte[] invoice() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, INVOICE_TITLE);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);
 
-        Image logo = new Image(pdf, LOGO);
+        Image logo = alt(new Image(pdf, LOGO), "PDFjet");
         logo.resizeWidth(LOGO_W);
         logo.setLocation(M, M);
         logo.drawOn(page);
@@ -104,7 +137,7 @@ public class PDFjetFair extends Common {
     // task statement
     @Override byte[] statement() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, STATEMENT_TITLE);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         regular.setSize(TABLE);
@@ -140,7 +173,7 @@ public class PDFjetFair extends Common {
     // task statement-table
     @Override byte[] statementTable() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, STATEMENT_TITLE);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         Page first = new Page(pdf, Letter.PORTRAIT, Page.DETACHED);
@@ -169,20 +202,21 @@ public class PDFjetFair extends Common {
     // task report
     @Override byte[] report() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, REPORT_TITLE);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         TextFlow flow = new TextFlow(pdf, Letter.PORTRAIT).setMargins(M);
-        flow.add(new Paragraph(new TextLine(bold, REPORT_TITLE).setFontSize(HEADING)));
+        flow.add(headingOf(new Paragraph(new TextLine(bold, REPORT_TITLE).setFontSize(HEADING)), StructElem.H1));
         for (int s = 1; s <= SECTIONS; s++) {
             flow.addSpace(16f);
-            flow.add(new Paragraph(new TextLine(bold, sectionHeading(s)).setFontSize(HEADING))).addSpace(4f);
+            flow.add(headingOf(new Paragraph(new TextLine(bold, sectionHeading(s)).setFontSize(HEADING)), StructElem.H2))
+                    .addSpace(4f);
             List<Paragraph> paragraphs = new ArrayList<>();
             for (int p = 1; p <= PARAGRAPHS; p++) {
                 paragraphs.add(new Paragraph(new TextLine(regular, paragraph(s, p)).setFontSize(BODY)));
             }
             flow.add(paragraphs, PARAGRAPH_GAP).addSpace(12f);
-            Image photo = new Image(pdf, PHOTOS[s - 1]);
+            Image photo = alt(new Image(pdf, PHOTOS[s - 1]), "A map");
             photo.resizeWidth(TEXT_W);
             if (photo.getHeight() > PHOTO_MAX_H) {
                 photo.resizeHeight(PHOTO_MAX_H);
@@ -204,11 +238,11 @@ public class PDFjetFair extends Common {
     // task letters
     @Override byte[] letter(int n) throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, "Letter " + n);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);
-        Image logo = new Image(pdf, LOGO);
+        Image logo = alt(new Image(pdf, LOGO), "PDFjet");
         logo.resizeWidth(LOGO_W);
         logo.setLocation(M, M).drawOn(page);
         line(bold, HEADING, salutation(n), M, 160f).drawOn(page);
@@ -229,12 +263,15 @@ public class PDFjetFair extends Common {
     // task svgletters
     @Override byte[] svgLetter(int n) throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, "Letter " + n);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);
         SVGImage logo = new SVGImage(new ByteArrayInputStream(SVG_LOGO));
         logo.scaleBy(LOGO_W / logo.getWidth());
+        if (TAGGED) {
+            logo.setAltDescription("PDFjet");
+        }
         logo.setLocation(M, M).drawOn(page);
         line(bold, HEADING, salutation(n), M, 160f).drawOn(page);
         List<Paragraph> paragraphs = new ArrayList<>();
@@ -252,7 +289,7 @@ public class PDFjetFair extends Common {
     // task multilingual
     @Override byte[] multilingual() throws Exception {
         ByteArrayOutputStream buf = new ByteArrayOutputStream();
-        PDF pdf = new PDF(buf);
+        PDF pdf = newPDF(buf, NOTICE_TITLE);
         Font regular = font(pdf, REGULAR);
         Font bold = font(pdf, BOLD);
         Page page = new Page(pdf, Letter.PORTRAIT);

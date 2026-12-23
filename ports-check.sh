@@ -2,10 +2,12 @@
 # Checks every PDF of the C#, Go and Swift PDFjet programs (SPEC.md, "How
 # each PDF is checked"): MuPDF opens it with no warning and the page count is
 # the expected one, the extracted text has the check strings, pdffonts shows
-# the two fonts embedded as subsets, and qpdf --check passes. Exits non-zero
+# the two fonts embedded as subsets, and qpdf --check passes; and, with
+# TAGGED=1, veraPDF passes it as PDF/A-3a and as PDF/UA-1. Exits non-zero
 # when any check fails.
 #
-#   ./ports-check.sh [port ...]      (default: dotnet go swift rust wasm)
+#   ./ports-check.sh [port ...]      (default: dotnet go swift rust wasm;
+#                                     java, the PDFs of PDFjet Java)
 cd "$(dirname "$0")"
 ports=("$@")
 [ ${#ports[@]} -eq 0 ] && ports=(dotnet go swift rust wasm)
@@ -60,6 +62,12 @@ check() {
     done
     [ "$(echo "$fonts" | grep -c .)" -eq 2 ] || fail "$pdf" "$(echo "$fonts" | grep -c .) fonts, expected 2"
     qpdf --check "$pdf" > /dev/null 2>&1 || fail "$pdf" "qpdf --check: $(qpdf --check "$pdf" 2>&1 | tail -1)"
+    if [ "$TAGGED" = 1 ]; then
+        for flavour in 3a ua1; do
+            verapdf -f $flavour --format text "$pdf" 2>/dev/null | head -1 | grep -q '^PASS' \
+                || fail "$pdf" "veraPDF $flavour"
+        done
+    fi
     printf '%-48s %3s pages\n' "$pdf" "$pages"
 }
 
@@ -67,6 +75,7 @@ for port in "${ports[@]}"; do
     for font in plex noto; do
         dir=$port/out-$font
         lib=pdfjet-$port
+        [ "$port" = java ] && lib=pdfjet
         check "$dir/$lib-invoice.pdf" $font invoice 1 1 \
                 "Invoice INV-2026-0042" "Total 4,859.00" "Service item 15"
         check "$dir/$lib-report.pdf" $font report 16 24 \

@@ -4,9 +4,9 @@
 //!
 //!     ./fairbench <plex|noto> <warm|first> <warm-ups> <runs> [min-warm-seconds] [tasks]
 //!
-//! PDFjet for Rust tags every PDF for PDF/UA-1 (it has no untagged PDF), so
-//! its documents carry a structure tree the other programs' do not: the
-//! lighter of its two modes, PdfUa1, without PDF/A.
+//! PDFjet for Rust tags every PDF for PDF/UA-1 (it has no untagged PDF):
+//! PDF/UA-1 and PDF/A-3a, as the other ports tag theirs when the five ports
+//! are compared with each other (TAGGED=1, SPEC.md).
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::Arc;
@@ -209,7 +209,7 @@ fn letter_paragraph(n: usize) -> String {
 }
 
 fn new_pdf(input: &Input, title: &str) -> (Pdf, FontId, FontId) {
-    let mut pdf = Pdf::new(PdfOptions { compliance: Compliance::PdfUa1, ..Default::default() });
+    let mut pdf = Pdf::new(PdfOptions { compliance: Compliance::PdfA3aUa1, ..Default::default() });
     pdf.set_title(title);
     pdf.set_language("en");
     let regular = pdf.add_font(input.regular.clone()).unwrap();

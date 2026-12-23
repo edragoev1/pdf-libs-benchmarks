@@ -9,6 +9,11 @@ import PDFjet
 
 let label = "pdfjet-swift"
 
+// TAGGED=1: every PDF PDF/UA-1 and PDF/A-3a, as the five ports of PDFjet are
+// compared with each other (SPEC.md); untagged otherwise, as the libraries
+// are compared.
+let TAGGED = ProcessInfo.processInfo.environment["TAGGED"] == "1"
+
 // The geometry, in points, y from the top of the page, as in Common.java.
 let W: Float = 612, H: Float = 792, M: Float = 50, TEXT_W: Float = 612 - 2 * 50
 let BODY: Float = 10, LEADING: Float = 13, HEADING: Float = 16, TABLE: Float = 9, FOOTER: Float = 8
@@ -141,10 +146,34 @@ func letterParagraph(_ n: Int) -> String {
 }
 
 // task helpers
-func newPDF() -> (PDF, OutputStream) {
+// The PDF of a document of the title: tagged for PDF/UA-1 and PDF/A-3a,
+// with its title and language, when the run is tagged
+func newPDF(_ title: String) -> (PDF, OutputStream) {
     let stream = OutputStream(toMemory: ())
     stream.open()
-    return (PDF(stream), stream)
+    let pdf = PDF(stream)
+    if TAGGED {
+        _ = pdf.setCompliance(.PDF_A_3A_UA_1)
+        _ = pdf.setTitle(title)
+        _ = pdf.setLanguage("en")
+    }
+    return (pdf, stream)
+}
+
+// The alternate description of an image of a tagged PDF
+func alt(_ image: Image, _ description: String) -> Image {
+    if TAGGED {
+        _ = image.setAltDescription(description)
+    }
+    return image
+}
+
+// The paragraph marked as a heading of the level in a tagged PDF
+func headingOf(_ paragraph: Paragraph, _ level: StructElem) -> Paragraph {
+    if TAGGED {
+        _ = paragraph.setStructureType(level)
+    }
+    return paragraph
 }
 
 func finish(_ pdf: PDF, _ stream: OutputStream) throws -> Data {
@@ -198,12 +227,12 @@ func tableData(_ regular: Font, _ bold: Font, _ header: [String], _ rows: [[Stri
 
 // task invoice
 func invoice() throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF("Invoice INV-2026-0042")
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     let page = Page(pdf, Letter.PORTRAIT)
 
-    let logo = try Image(pdf, LOGO_BYTES)
+    let logo = alt(try Image(pdf, LOGO_BYTES), "PDFjet")
     logo.resizeWidth(LOGO_W)
     logo.setLocation(M, M)
     logo.drawOn(page)
@@ -233,7 +262,7 @@ func invoice() throws -> Data {
 
 // task statement
 func statement() throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF("Account statement")
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     regular.setSize(TABLE)
@@ -264,7 +293,7 @@ func statement() throws -> Data {
 
 // task statement-table
 func statementTable() throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF("Account statement")
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     let first = Page(pdf, Letter.PORTRAIT, Page.DETACHED)
@@ -290,20 +319,21 @@ func statementTable() throws -> Data {
 
 // task report
 func report() throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF("Annual report 2026")
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     let flow = TextFlow(pdf, Letter.PORTRAIT).setMargins(M)
-    flow.add(Paragraph(TextLine(bold, "Annual report 2026").setFontSize(HEADING)))
+    flow.add(headingOf(Paragraph(TextLine(bold, "Annual report 2026").setFontSize(HEADING)), .H1))
     for s in 1...4 {
         flow.addSpace(16)
-        flow.add(Paragraph(TextLine(bold, "Section \(s): Results of the year").setFontSize(HEADING))).addSpace(4)
+        flow.add(headingOf(Paragraph(TextLine(bold, "Section \(s): Results of the year").setFontSize(HEADING)), .H2))
+            .addSpace(4)
         var paragraphs = [Paragraph]()
         for p in 1...30 {
             paragraphs.append(Paragraph(TextLine(regular, paragraph(s, p)).setFontSize(BODY)))
         }
         flow.add(paragraphs, PARAGRAPH_GAP).addSpace(12)
-        let photo = try Image(pdf, PHOTO_BYTES[s - 1])
+        let photo = alt(try Image(pdf, PHOTO_BYTES[s - 1]), "A map")
         photo.resizeWidth(TEXT_W)
         if photo.getHeight() > PHOTO_MAX_H {
             photo.resizeHeight(PHOTO_MAX_H)
@@ -324,11 +354,11 @@ func report() throws -> Data {
 
 // task letters
 func letter(_ n: Int) throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF("Letter \(n)")
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     let page = Page(pdf, Letter.PORTRAIT)
-    let logo = try Image(pdf, LOGO_BYTES)
+    let logo = alt(try Image(pdf, LOGO_BYTES), "PDFjet")
     logo.resizeWidth(LOGO_W)
     logo.setLocation(M, M).drawOn(page)
     line(bold, HEADING, "Dear customer \(n),", M, 160).drawOn(page)
@@ -347,12 +377,15 @@ func letter(_ n: Int) throws -> Data {
 // the logo the one difference.
 // task svgletters
 func svgLetter(_ n: Int) throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF("Letter \(n)")
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     let page = Page(pdf, Letter.PORTRAIT)
     let logo = try SVGImage(stream: InputStream(data: SVG_LOGO))
     logo.scaleBy(LOGO_W / logo.getWidth())
+    if TAGGED {
+        _ = logo.setAltDescription("PDFjet")
+    }
     logo.setLocation(M, M).drawOn(page)
     line(bold, HEADING, "Dear customer \(n),", M, 160).drawOn(page)
     var paragraphs = [Paragraph]()
@@ -368,7 +401,7 @@ func svgLetter(_ n: Int) throws -> Data {
 
 // task multilingual
 func multilingual() throws -> Data {
-    let (pdf, stream) = newPDF()
+    let (pdf, stream) = newPDF(NOTICE_TITLE)
     let regular = try font(pdf, REGULAR)
     let bold = try font(pdf, BOLD)
     let page = Page(pdf, Letter.PORTRAIT)
