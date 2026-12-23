@@ -4,6 +4,6 @@
   "type": "module",
   "description": "The fair test, PDFjet.wasm (@pdfjet/core) in Node: the documents of ../SPEC.md, drawn with @pdfjet/core/draw",
   "dependencies": {
-    "@pdfjet/core": "1.0.13"
+    "@pdfjet/core": "9.3.1"
   }
 }
