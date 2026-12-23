@@ -106,7 +106,7 @@ question; iText also has a company behind it with paid support.
 | Ligatures (GSUB) | **✓** on by default | no; only with pdfCalligraph, a paid add-on | no: its glyph substitution is on by default, but a paragraph drew no fi, ff or fl in IBM Plex Sans (.ttf, .otf) or Noto Sans; through Java AWT | **✓** standard ligatures (liga), off by default |
 | Kerning and ligatures in this benchmark | off (setEnableGsub(false)) | none | off (setGlyphSubstitutionEnabled(false)); its PDFs are the same with it on | off, its default |
 | Arabic | no | only with pdfCalligraph, a paid add-on | **✓** | **✓** |
-| Hindi, Khmer and other complex scripts | Devanagari, Bengali, Gujarati, without mark positioning; not Khmer | only with pdfCalligraph, a paid add-on | through Java AWT | as outlines, through Java AWT \* |
+| Hindi, Khmer and other complex scripts | Devanagari, Bengali, Gujarati, without mark positioning; not Khmer | only with pdfCalligraph, a paid add-on | as text, with mark positioning, through Java AWT | as outlines, with mark positioning, through Java AWT \* |
 | Hyphenation | no | hyph module | **✓** patterns not included | soft hyphens; five languages in Pro, commercial |
 | Extract text | **✓** | **✓** | **✓** | no |
 | Render a page to an image | **✓** | pdfRender, commercial | openpdf-renderer module | no |
