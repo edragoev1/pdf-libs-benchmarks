@@ -47,10 +47,11 @@ caching.
 
 ## Features
 
-What each library has, as of the versions above, from its source at the
-release tag, its Maven POM and its documentation; only the features the
-documents use were tested here. A module is another jar of the same
-project; an add-on is a separate product of the same company.
+What each library has, as of the versions above, PDFjet's as of 9.3.1 of
+23 December, from its source at the release tag, its Maven POM and its
+documentation; only the features the documents use were tested here. A
+module is another jar of the same project; an add-on is a separate product
+of the same company.
 
 *PDFBox has no table of its own, so its programs here draw the tables by
 hand: a gray box behind the header, each cell's text measured to align the
@@ -108,14 +109,14 @@ question; iText also has a company behind it with paid support.
 | Extract text | **✓** | **✓** | **✓** | no |
 | Render a page to an image | **✓** | pdfRender, commercial | openpdf-renderer module | no |
 | Variable fonts, an instance at any axis values | no | no | no | **✓** |
-| Change existing PDFs | **✓** | **✓** | **✓** | add content (text, images, notes, links, stamps, layers), merge, split |
+| Change existing PDFs | **✓** | **✓** | **✓** | add content (text, images, notes, links, stamps, layers), merge, split, rotate, reorder and delete pages |
 | Fill or create form fields | **✓** | forms module | **✓** | no |
 | Digital signatures | **✓** with Bouncy Castle | sign module, with Bouncy Castle | **✓** with Bouncy Castle, PKCS #7, not PAdES; ML-DSA (post-quantum) with the JDK alone | Pro, commercial |
 | Long-term signatures, PAdES B-LT and B-LTA | by copying its example code (AddValidationInformation), not in the library | sign module | no | Pro, commercial |
 | Password encryption, AES-256 | **✓** | **✓** | **✓** | **✓** |
 | Certificate encryption | **✓** with Bouncy Castle | **✓** with Bouncy Castle | **✓** with Bouncy Castle; ML-KEM (post-quantum) | no |
 | PDF 2.0 | a 2.0 header, setVersion | **✓** | a 2.0 header by default | no, PDF 1.7 |
-| Object streams, for smaller files | **✓** by default | **✓** an option | **✓** an option | no |
+| Object streams, for smaller files | **✓** by default | **✓** an option | **✓** an option | **✓** by default, in tagged PDFs |
 | Redaction | no | pdfSweep add-on | no | no |
 | OCR | no | pdfOCR add-on | no | no |
 | XFA forms | reads the data | fills the data, forms module; flattens, pdfXFA, commercial | reads, fills the data | no |
@@ -292,8 +293,9 @@ table of this report from the results.
 - OpenPDF uses `setStrictImageSequence(true)`, or it moves text above a
   photo that goes to the next page.
 - Every library is at its default compression: all four compress their
-  streams, and PDFBox alone writes object streams, its default, which make
-  its files smaller; iText and OpenPDF can write them too, as an option.
+  streams, and PDFBox alone writes object streams in these untagged PDFs, its
+  default, which make its files smaller; iText and OpenPDF can write them too,
+  as an option, and PDFjet writes them for the tags of a tagged PDF.
 - PDFBox shapes ligatures (GSUB) by default on every showText, a cost that
   grows with the font's tables; the others do none, so it is turned off here
   (setEnableGsub(false)), as a PDFBox user who wants speed does. OpenPDF
