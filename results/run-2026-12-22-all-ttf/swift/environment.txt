@@ -1,5 +1,6 @@
 Swift version 6.4.1 (swift-6.4.1-RELEASE)
-PDFjet v9.2.9-4-gf085aff45, f085aff45 Object streams for the structure elements in Java, C#, Go and Swift
+PDFjet v9.3.1-2-gd0edeabad, d0edeabad Swift: a report in 13.1 ms, not 19.4, and SVG letters in 1.24 s, not 1.66
+tagged: no
 cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
-2026-12-22T14:09:11-05:00
-2026-12-22T14:12:26-05:00
+2026-12-23T14:43:01-05:00
+2026-12-23T14:45:55-05:00

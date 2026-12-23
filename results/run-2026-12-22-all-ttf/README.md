@@ -12,3 +12,8 @@ PDFjet.wasm run again the same day, alone, with @pdfjet/core 1.0.13 of npm
 
 The Java programs run again the same day, alone, with iText 9.8.2 (17:09 to 17:23,
 java/check.sh passed): java/ holds that run.
+
+Swift was run again on 23 December, 14:43 to 14:45, alone on the same machine,
+with PDFjet main at d0edeabad (9.3.1 and the commits after it), where the
+Swift port draws text and SVG faster (swift/); the ports check passed. It
+replaces the run of the 22nd, which overnight.log is of.

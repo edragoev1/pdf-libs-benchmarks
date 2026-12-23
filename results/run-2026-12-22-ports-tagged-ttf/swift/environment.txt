@@ -1,6 +1,6 @@
 Swift version 6.4.1 (swift-6.4.1-RELEASE)
-PDFjet v9.2.9-7-g969bf2c1e, 969bf2c1e TODO.md: what Write does that the library should, and the crate's public API
+PDFjet v9.3.1-2-gd0edeabad, d0edeabad Swift: a report in 13.1 ms, not 19.4, and SVG letters in 1.24 s, not 1.66
 tagged: PDF/UA-1 and PDF/A-3a
 cpus 12, AMD Ryzen 5 5600G with Radeon Graphics
-2026-12-22T20:39:56-05:00
-2026-12-22T20:43:19-05:00
+2026-12-23T14:49:48-05:00
+2026-12-23T14:52:49-05:00

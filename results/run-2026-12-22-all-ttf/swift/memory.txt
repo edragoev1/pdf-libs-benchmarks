@@ -1,6 +1,6 @@
-1 plex pdfjet-swift max-rss-kb 41592 wall-s 36.28
-2 plex pdfjet-swift max-rss-kb 42072 wall-s 36.13
-3 plex pdfjet-swift max-rss-kb 42208 wall-s 36.25
-1 noto pdfjet-swift max-rss-kb 44164 wall-s 28.51
-2 noto pdfjet-swift max-rss-kb 43580 wall-s 28.49
-3 noto pdfjet-swift max-rss-kb 45876 wall-s 28.75
+1 plex pdfjet-swift max-rss-kb 42200 wall-s 32.18
+2 plex pdfjet-swift max-rss-kb 42112 wall-s 32.24
+3 plex pdfjet-swift max-rss-kb 43380 wall-s 32.10
+1 noto pdfjet-swift max-rss-kb 45268 wall-s 25.59
+2 noto pdfjet-swift max-rss-kb 45640 wall-s 25.64
+3 noto pdfjet-swift max-rss-kb 45364 wall-s 25.64

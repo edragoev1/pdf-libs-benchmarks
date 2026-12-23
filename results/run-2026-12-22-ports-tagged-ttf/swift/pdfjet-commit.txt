@@ -1,1 +1,1 @@
-969bf2c1e TODO.md: what Write does that the library should, and the crate's public API
+d0edeabad Swift: a report in 13.1 ms, not 19.4, and SVG letters in 1.24 s, not 1.66

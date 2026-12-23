@@ -15,3 +15,8 @@ WebAssembly was run again on 23 December, 14:03 to 14:06, alone on the same
 machine, with @pdfjet/core 9.3.1 from npm and its program drawing with
 @pdfjet/core/draw (wasm/); the ports check passed. It replaces the run of
 1.0.13, whose program was a document of JSON. overnight.log is of the 22nd.
+
+Swift was run again on 23 December, 14:49 to 14:52, alone on the same machine,
+with PDFjet main at d0edeabad (9.3.1 and the commits after it), where the
+Swift port draws text and SVG faster (swift/); the ports check passed. It
+replaces the run of the 22nd, which overnight.log is of.

@@ -197,22 +197,24 @@ their own, in which every port makes every PDF PDF/UA-1 and PDF/A-3a: a
 structure tree for every heading, paragraph and table cell, the logo and
 the photos described, the metadata and the color profile of PDF/A. Every
 PDF of that run passes veraPDF as both. The figures below are of that run;
-those above, of the libraries' untagged one. PDFjet.wasm's are of
-@pdfjet/core 9.3.1, run by itself on 23 December 2026 on the same computer,
-the day after the other ports.
+those above, of the libraries' untagged one. Two ports
+were run again by themselves on 23 December 2026, on the same computer, the
+day after the others: PDFjet.wasm, with @pdfjet/core 9.3.1, and Swift, in
+the untagged run too, with PDFjet's main branch after 9.3.1, not yet
+released, whose Swift port draws text and SVG faster and makes the same PDFs.
 
 Time per document, warm, ms (the letters: the batch of 1,000, s), the best
 of the six in bold:
 
 | Document | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
 |---|---:|---:|---:|---:|---:|---:|
-| invoice, 1 page | 1.5 | 1.2 \* | 1.2 \* | 2.1 \* | **1.1** | 1.5 |
-| statement, 12 pages | 7.6 | 7.4 | 6.1 \* | 15.6 | **4.8** | 6.2 |
-| statement, PDFjet's Table | 8.3 | 9.2 | 7.5 | 19.3 | **5.2** | 9.0 \* |
-| report, 18 pages | 6.1 | 8.2 \* | 7.8 | 18.7 | **2.9** | 5.5 |
-| multilingual, 1 page | 0.9 | 0.7 | 0.9 \* | 1.7 | **0.5** | 0.8 |
-| the 1,000 letters, PNG logo, s | 1.20 | 1.01 | 1.13 | 1.54 | **0.69** | 1.10 |
-| the 1,000 letters, SVG logo, s | 0.71 | 0.62 | 0.74 | 1.62 | **0.36** | 0.67 |
+| invoice, 1 page | 1.5 | 1.2 \* | 1.2 \* | 2.0 | **1.1** | 1.5 |
+| statement, 12 pages | 7.6 | 7.4 | 6.1 \* | 14.1 | **4.8** | 6.2 |
+| statement, PDFjet's Table | 8.3 | 9.2 | 7.5 | 17.8 | **5.2** | 9.0 \* |
+| report, 18 pages | 6.1 | 8.2 \* | 7.8 | 12.3 | **2.9** | 5.5 |
+| multilingual, 1 page | 0.9 | 0.7 | 0.9 \* | 1.5 | **0.5** | 0.8 |
+| the 1,000 letters, PNG logo, s | 1.20 | 1.01 | 1.13 | 1.41 | **0.69** | 1.10 |
+| the 1,000 letters, SVG logo, s | 0.71 | 0.62 | 0.74 | 1.24 | **0.36** | 0.67 |
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
@@ -234,22 +236,22 @@ so PDFjet.wasm has no figure:
 | Document | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
 |---|---:|---:|---:|---:|---:|---:|
 | invoice | 1.5 | 1.5 | **1.0** | 4.1 | 2.0 | — |
-| statement | 6.8 | 7.3 | **4.8** | 9.4 | 6.3 | — |
-| statement, PDFjet's Table | 9.1 | 11.1 | **6.6** | 12.1 | 9.9 | — |
-| report | 14.2 | 14.3 | **9.2** | 18.8 | 11.9 | — |
-| multilingual | 1.4 | 1.4 | **0.9** | 2.8 | 1.0 | — |
-| one letter | 1.3 | 1.3 | 1.0 | 2.7 | **0.9** | — |
+| statement | 6.8 | 7.3 | **4.8** | 8.1 | 6.3 | — |
+| statement, PDFjet's Table | 9.1 | 11.1 | **6.6** | 10.9 | 9.9 | — |
+| report | 14.2 | 14.3 | **9.2** | 14.4 | 11.9 | — |
+| multilingual | 1.4 | 1.4 | **0.9** | 2.7 | 1.0 | — |
+| one letter | 1.3 | 1.3 | 1.0 | 2.6 | **0.9** | — |
 
 The first PDF of a fresh process, ms, the whole process of the invoice,
 and the peak memory of each process, MB:
 
 | | Java (OpenJDK 25) | C# (.NET) | Go | Swift | Rust | WebAssembly (Node) |
 |---|---:|---:|---:|---:|---:|---:|
-| the invoice, ms | 57.2 | 62.9 | 3.8 | 3.8 | **1.7** | 38.9 |
-| the statement, ms | 92.6 | 78.2 | 9.2 | 19.8 | **5.7** | 45.5 |
-| the report, ms | 94.9 | 90.5 | 10.8 | 24.6 | **5.8** | 47.7 |
-| the notice, ms | 42.4 | 50.2 | 2.6 | 5.7 | **0.9** | 33.8 |
-| the first letter, ms | 46.2 | 66.4 | 2.3 | 3.3 | **0.8** | 38.3 |
+| the invoice, ms | 57.2 | 62.9 | 3.8 | 3.7 | **1.7** | 38.9 |
+| the statement, ms | 92.6 | 78.2 | 9.2 | 17.9 | **5.7** | 45.5 |
+| the report, ms | 94.9 | 90.5 | 10.8 | 18.0 | **5.8** | 47.7 |
+| the notice, ms | 42.4 | 50.2 | 2.6 | 5.4 | **0.9** | 33.8 |
+| the first letter, ms | 46.2 | 66.4 | 2.3 | 2.8 | **0.8** | 38.3 |
 | the invoice, the whole process, ms | 90 | 90 | **under 10** | 10 | **under 10** | 70 |
 | the invoice, peak memory, MB | 55 | 45 | 10 | 29 | **7** | 76 |
 | the statement, peak memory, MB | 66 | 55 | 12 | 34 | **7** | 84 |
@@ -340,13 +342,13 @@ compared with the other ports further down, all of them tagged.
 
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| invoice, 1 page | 12.8 | 5.5 | 3.2 | **1.3** | 1.0 | 1.1 | 1.5 \* |
-| statement, 12 pages | 16.4 | 72.2 | 19.2 | **3.4** | 3.0 | 2.9 | 6.4 |
-| statement, PDFjet's Table | — | — | — | 4.1 | 4.7 | 4.2 | 10.2 |
-| report, 18 pages | 160.8 | 25.9 | 6.8 | **5.2** | 7.3 \* | 6.8 | 17.5 |
-| multilingual, 1 page | 10.8 | 2.7 | 1.7 | **0.9** | 0.7 | 0.8 \* | 1.6 |
-| the 1,000 letters, PNG logo, s | 12.28 | 2.70 | 2.43 | **1.12** | 0.96 | 1.09 | 1.45 |
-| the 1,000 letters, SVG logo, s | 11.05 | 2.60 | 1.49 | **0.64** | 0.57 \* | 0.70 | 1.53 |
+| invoice, 1 page | 12.8 | 5.5 | 3.2 | **1.3** | 1.0 | 1.1 | 1.5 |
+| statement, 12 pages | 16.4 | 72.2 | 19.2 | **3.4** | 3.0 | 2.9 | 6.2 |
+| statement, PDFjet's Table | — | — | — | 4.1 | 4.7 | 4.2 | 10.1 \* |
+| report, 18 pages | 160.8 | 25.9 | 6.8 | **5.2** | 7.3 \* | 6.8 | 11.8 |
+| multilingual, 1 page | 10.8 | 2.7 | 1.7 | **0.9** | 0.7 | 0.8 \* | 1.4 |
+| the 1,000 letters, PNG logo, s | 12.28 | 2.70 | 2.43 | **1.12** | 0.96 | 1.09 | 1.31 |
+| the 1,000 letters, SVG logo, s | 11.05 | 2.60 | 1.49 | **0.64** | 0.57 \* | 0.70 | 1.13 |
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
@@ -358,12 +360,12 @@ With Noto Sans, a large font, ms (the letters: the batch of 1,000, s):
 
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| invoice | 35.2 | 11.3 \* | 7.0 | **1.6** | 1.4 \* | 1.4 \* | 3.0 |
-| statement | 37.1 | 77.9 \* | 22.6 | **3.8** | 3.6 | 3.2 | 7.9 |
-| statement, PDFjet's Table | — | — | — | 4.4 | 5.3 \* | 4.6 | 10.9 \* |
-| report | 182.3 | 31.9 \* | 10.6 | **6.2** | 8.1 \* | 7.4 | 19.1 |
-| multilingual | 31.9 | 7.7 | 5.5 | **1.2** | 1.2 \* | 1.2 \* | 2.3 |
-| the 1,000 letters, SVG logo, s | 32.26 | 7.51 | 5.16 | **1.01** | 1.06 | 1.09 \* | 2.23 |
+| invoice | 35.2 | 11.3 \* | 7.0 | **1.6** | 1.4 \* | 1.4 \* | 2.9 |
+| statement | 37.1 | 77.9 \* | 22.6 | **3.8** | 3.6 | 3.2 | 7.8 |
+| statement, PDFjet's Table | — | — | — | 4.4 | 5.3 \* | 4.6 | 11.5 |
+| report | 182.3 | 31.9 \* | 10.6 | **6.2** | 8.1 \* | 7.4 | 12.9 |
+| multilingual | 31.9 | 7.7 | 5.5 | **1.2** | 1.2 \* | 1.2 \* | 2.1 |
+| the 1,000 letters, SVG logo, s | 32.26 | 7.51 | 5.16 | **1.01** | 1.06 | 1.09 \* | 1.85 |
 
 \* The three rounds of this figure differ by more than 5%; the figure is their median.
 
@@ -395,9 +397,9 @@ the process (Go's TotalAlloc), Swift every malloc of the thread:
 | invoice | 2.6 | 4.0 | 2.5 | **1.2** | 1.3 | 0.9 | 3.9 |
 | statement | 7.1 | 71.9 | 56.5 | **2.6** | 2.2 | 1.8 | 5.0 |
 | statement, PDFjet's Table | — | — | — | 5.2 | 6.0 | 4.6 | 7.9 |
-| report | 30.5 | 27.7 | 13.9 | **13.5** | 13.4 | 8.8 | 18.2 |
-| multilingual | 2.6 | 2.0 | **0.9** | 1.3 | 1.3 | 0.8 | 2.7 |
-| one letter | 2.7 | 2.8 | **0.9** | 1.2 | 1.2 | 0.9 | 2.6 |
+| report | 30.5 | 27.7 | 13.9 | **13.5** | 13.4 | 8.8 | 13.9 |
+| multilingual | 2.6 | 2.0 | **0.9** | 1.3 | 1.3 | 0.8 | 2.6 |
+| one letter | 2.7 | 2.8 | **0.9** | 1.2 | 1.2 | 0.9 | 2.5 |
 
 \*\* PDFBox has no table, text wrapping or page flow: its programs lay out the pages with the benchmark's own code (rows, word wrapping, page breaks, page numbers), which does not come with PDFBox.
 
@@ -409,14 +411,14 @@ or a desktop app on its first export, ms; then the peak memory of the whole proc
 
 | | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| the invoice, ms | 206.4 | 259.5 | 223.2 | **52.3** | 59.5 | 3.5 | 3.4 |
-| the statement, ms | 218.3 | 546.4 | 264.1 | **68.5** | 56.2 | 4.6 | 9.7 |
-| the report, ms | 415.4 | 381.2 | 205.9 | **87.6** | 80.9 | 9.8 | 22.8 |
-| the notice, ms | 171.8 | 211.4 | 145.0 | **40.5** | 48.1 | 2.4 | 5.5 |
-| the first letter, ms | 337.1 | 366.2 | 461.0 | **42.8** | 63.3 | 2.2 | 3.4 |
+| the invoice, ms | 206.4 | 259.5 | 223.2 | **52.3** | 59.5 | 3.5 | 3.2 |
+| the statement, ms | 218.3 | 546.4 | 264.1 | **68.5** | 56.2 | 4.6 | 9.6 |
+| the report, ms | 415.4 | 381.2 | 205.9 | **87.6** | 80.9 | 9.8 | 16.6 |
+| the notice, ms | 171.8 | 211.4 | 145.0 | **40.5** | 48.1 | 2.4 | 5.2 |
+| the first letter, ms | 337.1 | 366.2 | 461.0 | **42.8** | 63.3 | 2.2 | 2.7 |
 | the invoice, the whole process, ms | 260 | 320 | 270 | **80** | 90 | under 10 | 10 |
 | the invoice, peak memory, MB | 84 | 90 | 91 | **54** | 45 | 10 | 29 |
-| the statement, peak memory, MB | 91 | 170 | 137 | **61** | 46 | 10 | 34 |
+| the statement, peak memory, MB | 91 | 170 | 137 | **61** | 46 | 10 | 33 |
 | the report, peak memory, MB | 123 | 154 | 102 | **75** | 55 | 15 | 35 |
 | the notice, peak memory, MB | 81 | 86 | 75 | **54** | 44 | 9 | 29 |
 | the first letter, peak memory, MB | 107 | 133 | 152 | **55** | 45 | 9 | 29 |
