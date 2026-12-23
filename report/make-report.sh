@@ -6,7 +6,8 @@
 #
 #   ./make-report.sh [article.md]   (default ../ARTICLE.md)
 #
-#   ALL_OTF=../results/run-…-all-otf ALL_TTF=../results/run-…-all-ttf ./make-report.sh
+#   ALL_OTF=../results/run-…-all-otf ALL_TTF=../results/run-…-all-ttf \
+#   PORTS_OTF=../results/run-…-ports-tagged-otf PORTS_TTF=../results/run-…-ports-tagged-ttf ./make-report.sh
 #
 # The figures come from runs kept as results/run-*, never from the ports'
 # results folders, which hold whichever run was last: ALL_OTF, a run of
@@ -14,7 +15,11 @@
 # report's main figures, and needed; ALL_TTF, a run of FONTS=ttf
 # run-all.sh, every library on the .ttf files, the other side of the web
 # page's switch, .otf first. The PDF has the first, and the time, size and
-# memory of the .ttf run on more pages.
+# memory of the .ttf run on more pages. PORTS_OTF and PORTS_TTF are runs of
+# TAGGED=1 run-all.sh, the five ports of PDFjet alone, every PDF PDF/UA-1
+# and PDF/A-3a, on the .otf and on the .ttf files: the figures of the ports
+# compared with each other, needed with ALL_OTF and ALL_TTF; the libraries
+# are compared untagged (SPEC.md).
 set -e
 cd "$(dirname "$0")"
 ARTICLE=${1:-../ARTICLE.md}
@@ -22,12 +27,22 @@ PDFJET=${PDFJET:-$HOME/Projects/pdfjet}
 [ -n "$ALL_OTF" ] || { echo "ALL_OTF: a run of every library on the .otf files, results/run-*" >&2; exit 1; }
 OTF=$(realpath "$ALL_OTF")
 TTF=${ALL_TTF:+$(realpath "$ALL_TTF")}
+[ -n "$PORTS_OTF" ] || { echo "PORTS_OTF: a run of TAGGED=1 run-all.sh on the .otf files, results/run-*" >&2; exit 1; }
+[ -z "$TTF" ] || [ -n "$PORTS_TTF" ] || { echo "PORTS_TTF: a run of TAGGED=1 FONTS=ttf run-all.sh" >&2; exit 1; }
+P_OTF=$(realpath "$PORTS_OTF")
+P_TTF=${PORTS_TTF:+$(realpath "$PORTS_TTF")}
+tagged() {
+    grep -q '^fonts: every library .'"$2"'$' "$1/java/environment.txt" \
+        && grep -q '^tagged: PDF/UA-1 and PDF/A-3a' "$1/java/environment.txt"
+}
+tagged "$P_OTF" otf || { echo "$PORTS_OTF: not a tagged run on the .otf files" >&2; exit 1; }
+[ -z "$P_TTF" ] || tagged "$P_TTF" ttf || { echo "$PORTS_TTF: not a tagged run on the .ttf files" >&2; exit 1; }
 grep -q '^fonts: every library .otf$' "$OTF/java/environment.txt" || { echo "$ALL_OTF: not a run on the .otf files" >&2; exit 1; }
 [ -z "$TTF" ] || grep -q '^fonts: every library .ttf$' "$TTF/java/environment.txt" || { echo "$ALL_TTF: not a run on the .ttf files" >&2; exit 1; }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-BENCH_RESULTS=$OTF ../make-tables.py "$ARTICLE"
-BENCH_RESULTS=$OTF ../make-tables.py --charts charts.txt
+BENCH_RESULTS=$OTF PORTS_RESULTS=$P_OTF ../make-tables.py "$ARTICLE"
+BENCH_RESULTS=$OTF PORTS_RESULTS=$P_OTF ../make-tables.py --charts charts.txt
 # The article as published: without the draft's note, its open decisions and
 # the markers of the generated tables
 publish() {
@@ -61,18 +76,18 @@ open(sys.argv[2], 'w').write(s)
 EOF
 }
 publish "$ARTICLE" article.md
-# view NAME RUN: the article and charts of a view of the switch, from a run's
-# results folder
+# view NAME RUN PORTS: the article and charts of a view of the switch, from a
+# run's results folder and a tagged run's
 VIEWS=()
 view() {
     cp "$ARTICLE" "$tmp/article-$1.md"
-    BENCH_RESULTS=$2 ../make-tables.py "$tmp/article-$1.md"
-    BENCH_RESULTS=$2 ../make-tables.py --charts "charts-$1.txt"
+    BENCH_RESULTS=$2 PORTS_RESULTS=$3 ../make-tables.py "$tmp/article-$1.md"
+    BENCH_RESULTS=$2 PORTS_RESULTS=$3 ../make-tables.py --charts "charts-$1.txt"
     publish "$tmp/article-$1.md" "article-$1.md"
     VIEWS+=("$1")
 }
 rm -f article-otf.md charts-otf.txt article-ttf.md charts-ttf.txt
-[ -n "$TTF" ] && view ttf "$TTF"
+[ -n "$TTF" ] && view ttf "$TTF" "$P_TTF"
 rm -rf classes && mkdir classes
 (cd "$PDFJET" && javac -O -encoding utf-8 -nowarn $(find com/pdfjet -name '*.java') -d "$OLDPWD/classes")
 javac -nowarn -encoding utf-8 -cp classes -d classes Report.java

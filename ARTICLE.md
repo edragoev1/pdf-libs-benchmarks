@@ -173,9 +173,10 @@ the notice), both fonts are embedded as subsets, and qpdf --check passes.
 
 Time per document, warm, ms (the letters: the batch of 1,000, s). In every
 table lower is better, faster, less memory, smaller files, and the best of
-the four Java libraries is in bold. The last five columns are PDFjet in C#,
-Go, Swift and Rust, and PDFjet.wasm, Rust as WebAssembly in Node, shown with
-them but not ranked against them.
+the four Java libraries is in bold. The last three columns are PDFjet in
+C#, Go and Swift, untagged as the rest, shown with them but not ranked
+against them; PDFjet for Rust and PDFjet.wasm, which tag every PDF, are
+compared with the other ports further down, all of them tagged.
 
 <!-- table java-plex -->
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
@@ -239,8 +240,7 @@ The size of the PDFs, KB:
 
 Memory allocated per document, MB. Each runtime counts it its own way:
 Java and C# the bytes the timing thread allocates, Go every allocation of
-the process (Go's TotalAlloc), Swift every malloc of the thread, Rust every
-allocation of the process; Node does not count the memory of WebAssembly:
+the process (Go's TotalAlloc), Swift every malloc of the thread:
 
 <!-- table memory -->
 | Document | PDFBox \*\* | iText | OpenPDF | PDFjet Java | PDFjet C# | PDFjet Go | PDFjet Swift | PDFjet Rust | PDFjet.wasm |
@@ -282,26 +282,58 @@ or a desktop app on its first export, ms; then the peak memory of the whole proc
 PDFjet is also written in C#, Go and Swift: the same classes and the same
 public API in each, and the same documents laid out the same way, which an
 automated check compares on every change. The columns after PDFjet Java in
-the tables above are the same documents made by each of them. For a
-program that makes PDFs, what counts is what the port of its language
-makes, and how fast: that is what those columns show.
+the tables above are the same documents made by each of them, untagged, as
+the four libraries make theirs.
+
+PDFjet for Rust has an API of its own, and is compiled to WebAssembly as
+PDFjet.wasm, the npm package @pdfjet/core. Neither makes an untagged PDF:
+every PDF of theirs is tagged for screen readers (PDF/UA-1) and archival
+(PDF/A-3a). So the five ports are compared with each other in a run of
+their own, in which every port makes every PDF PDF/UA-1 and PDF/A-3a: a
+structure tree for every heading, paragraph and table cell, the logo and
+the photos described, the metadata and the color profile of PDF/A. Every
+PDF of that run passes veraPDF as both. The figures below are of that run;
+those above, of the libraries' untagged one.
+
+Time per document, warm, ms (the letters: the batch of 1,000, s), the best
+of the six in bold:
+
+<!-- table ports-plex -->
+<!-- end ports-plex -->
+
+The size of the PDFs, KB:
+
+<!-- table ports-sizes -->
+<!-- end ports-sizes -->
+
+Memory allocated per document, MB, counted as above, and Rust every
+allocation of the process; Node does not count the memory of WebAssembly,
+so PDFjet.wasm has no figure:
+
+<!-- table ports-memory -->
+<!-- end ports-memory -->
+
+The first PDF of a fresh process, ms, the whole process of the invoice,
+and the peak memory of each process, MB:
+
+<!-- table ports-first-pdf -->
+<!-- end ports-first-pdf -->
+
+The peak memory of a fresh process is the whole process: the runtime the
+program runs in, and then its first PDF. Java's and PDFjet.wasm's are
+mostly their runtimes: on this computer the JVM printing its version takes
+39 MB, and Node running nothing 43 MB, of the 54 and 74 MB of their
+invoices. Go, Rust and Swift are programs of their own, with a runtime of a
+few MB or none.
 
 Each port compresses its pages with the Deflate its language offers, but
 for Swift: Swift offers none on Linux, so the Swift port has an encoder of
-its own, which searches less than zlib. Its PDFs, the largest of the four,
-are larger because of that encoder, not because of Swift.
-
-PDFjet for Rust has an API of its own and is compiled to WebAssembly as
-PDFjet.wasm, the npm package @pdfjet/core. Both make every PDF tagged for
-screen readers (PDF/UA-1), which the other programs' PDFs are not: a
-structure tree for every heading, paragraph and table cell. That is why
-their files are larger, and part of their time. Both pack the
-structure tree in compressed object streams, so their statement of 3,600
-cells is three times the size of the other ports'. The Rust program draws with the crate's TextFrame, Table,
-BigTable and images, as the other ports do. PDFjet.wasm takes a document of
-JSON, headings, paragraphs, a table and images, and lays it out itself, near
-the other documents but not the same (its statement is 15 pages, its rows
-roomier), and its PDFs are also PDF/A-3a; it has no second statement, and
+its own, which searches less than zlib. Its PDFs are larger because of that
+encoder, not because of Swift. The Rust program draws with the crate's
+TextFrame, Table, BigTable and images, as the other ports do. PDFjet.wasm
+takes a document of JSON, headings, paragraphs, a table and images, and
+lays it out itself, near the other documents but not the same (its
+statement is 15 pages, its rows roomier); it has no second statement, and
 its first PDF includes loading the module.
 
 ## Reproduce it
@@ -310,8 +342,10 @@ Everything is in github.com/edragoev1/pdf-libs-benchmarks: SPEC.md, the text of
 the notice, the logo and the photos, the program of each library and port,
 the run and check scripts, and the raw results with their logs. java/run.sh
 runs the four Java libraries (about 15 minutes) and java/check.sh checks
-every PDF; run-all.sh runs everything, as for these results; dotnet/, go/, swift/, rust/ and wasm/ run PDFjet's other versions the same way;
-make-tables.py makes every table of this report from the results.
+every PDF; run-all.sh runs everything, as for these results, and
+TAGGED=1 run-all.sh the five ports tagged; dotnet/, go/, swift/, rust/ and
+wasm/ run PDFjet's other versions the same way; make-tables.py makes every
+table of this report from the results.
 
 ## Judgment calls
 

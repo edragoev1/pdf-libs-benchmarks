@@ -37,7 +37,14 @@ documents the same way; the text is generated, so no data file is needed.
   left-aligned).
   Image bytes read once into memory.
 - Each document is written to an in-memory buffer and its bytes returned.
-- No tagging, no PDF/A, no encryption. Each library at its default
+- No tagging, no PDF/A, no encryption, where the four libraries are
+  compared. PDFjet's five ports are compared with each other in a run of
+  their own, TAGGED=1 run-all.sh, in which every PDF of every port is
+  PDF/UA-1 and PDF/A-3a, as PDFjet for Rust and PDFjet.wasm make every PDF
+  (the owner, 22 December 2026): the compliance, the title and the
+  language, the logo's and the photos' alt text ("PDFjet", "A map") and the
+  report's headings H1 and H2; footers and page numbers are artifacts.
+  Every PDF of it passes veraPDF as PDF/A-3a and PDF/UA-1. Each library at its default
   compression: streams compressed by all four; object streams by PDFBox 3
   alone, whose default they are (smaller files, a little more work); iText
   and OpenPDF without, as PDFjet (until 5 November 2026 they were set to full
@@ -62,16 +69,17 @@ documents the same way; the text is generated, so no data file is needed.
   - **Rust** draws with the crate's own API, as the other ports do: TextLine,
     TextFrame, Table, BigTable, Image and SvgImage. It has no TextFlow, so
     the report flows its frames over the pages in the program itself, as
-    TextFlow does. It always tags its PDFs: the lighter of its two modes,
-    PDF/UA-1 without PDF/A, so each PDF carries a structure tree the other
-    programs' do not (the statement's 3,600 cells make it about ten times
-    larger). Its allocations are counted by a global allocator.
+    TextFlow does. It always tags its PDFs, PDF/UA-1 and PDF/A-3a (PDF/UA-1
+    alone until 22 December 2026), so it is compared with the other ports
+    in their tagged run, and not beside the libraries' untagged PDFs. Its
+    allocations are counted by a global allocator.
   - **PDFjet.wasm** is the package `@pdfjet/core` of npm, Rust compiled to
     WebAssembly, run in Node. Its API is a document of JSON, laid out by the
     engine: headings, paragraphs, a table, images, columns, a footer, in the
     SPEC's fonts, sizes, margins and gaps, but not at the SPEC's points, so
     its pages are near the others' and not the same (the statement's rows
-    are roomier, 15 pages). Every PDF it makes is PDF/UA-1 and PDF/A-3a. It
+    are roomier, 15 pages). Every PDF it makes is PDF/UA-1 and PDF/A-3a, so
+    it is compared with the other ports in their tagged run. It
     has no statement-table (its one long table is BigTable), and no figure
     of the memory allocated (as Swift). Its first document includes loading
     the module.

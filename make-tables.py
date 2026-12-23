@@ -56,27 +56,49 @@ def lib_of(name):
 rounds = defaultdict(list)      # (lib, font, task) -> [(ms, bytes, alloc)]
 first = defaultdict(list)
 process = defaultdict(list)
-for port in ["java", "dotnet", "go", "swift", "rust", "wasm"]:
-    # BENCH_RESULTS names a folder of results laid out as results/run-*,
-    # a folder per port; by default each port's own results folder. Runs
-    # before 12 December 2026 have no Rust or WebAssembly
-    results = (os.path.join(os.environ["BENCH_RESULTS"], port) if os.environ.get("BENCH_RESULTS")
-               else os.path.join(HERE, port, "results"))
-    if port in ("rust", "wasm") and not os.path.exists(os.path.join(results, "runs.txt")):
-        continue
-    for line in open(os.path.join(results, "runs.txt")):
-        m = re.match(r"(\d+) (\S+) (\S+) (\S+) median-ms ([\d.]+) .* bytes (\d+)(?: alloc-bytes (\d+))?", line)
-        if m:
-            _, lib, font, task, ms, size, alloc = m.groups()
-            rounds[(lib, font, task)].append((float(ms), int(size), int(alloc) if alloc else None))
-    # The first document of a fresh process, by library and document
-    for line in open(os.path.join(results, "first.txt")):
-        m = re.match(r"\d+ (\S+) \S+ first (\S+) median-ms ([\d.]+)", line)
-        if m:
-            first[(lib_of(m.group(1)), m.group(2))].append(float(m.group(3)))
-        m = re.match(r"\d+ (\S+) (\S+) first-process-wall-s ([\d.]+) max-rss-kb (\d+)", line)
-        if m:
-            process[(lib_of(m.group(1)), m.group(2))].append((float(m.group(3)), int(m.group(4))))
+
+# The ports of PDFjet compared with each other tagged, every PDF PDF/UA-1
+# and PDF/A-3a: PORTS_RESULTS names a run of TAGGED=1 run-all.sh, whose
+# figures are kept under the names of the ports with this prefix, apart from
+# the untagged ones of BENCH_RESULTS, which compare PDFjet Java with the
+# other libraries (SPEC.md)
+PORTS_RESULTS = os.environ.get("PORTS_RESULTS")
+TAGGED = "tagged:"
+
+
+def load(base, prefix=""):
+    """The figures of a run, a folder per port: base, or each port's own
+    results folder when it is None. Runs before 12 December 2026 have no
+    Rust or WebAssembly."""
+    for port in ["java", "dotnet", "go", "swift", "rust", "wasm"]:
+        results = os.path.join(base, port) if base else os.path.join(HERE, port, "results")
+        if port in ("rust", "wasm") and not os.path.exists(os.path.join(results, "runs.txt")):
+            continue
+        for line in open(os.path.join(results, "runs.txt")):
+            m = re.match(r"(\d+) (\S+) (\S+) (\S+) median-ms ([\d.]+) .* bytes (\d+)(?: alloc-bytes (\d+))?", line)
+            if m:
+                _, lib, font, task, ms, size, alloc = m.groups()
+                rounds[(prefix + lib, font, task)].append((float(ms), int(size), int(alloc) if alloc else None))
+        # The first document of a fresh process, by library and document
+        for line in open(os.path.join(results, "first.txt")):
+            m = re.match(r"\d+ (\S+) \S+ first (\S+) median-ms ([\d.]+)", line)
+            if m:
+                first[(prefix + lib_of(m.group(1)), m.group(2))].append(float(m.group(3)))
+            m = re.match(r"\d+ (\S+) (\S+) first-process-wall-s ([\d.]+) max-rss-kb (\d+)", line)
+            if m:
+                process[(prefix + lib_of(m.group(1)), m.group(2))].append((float(m.group(3)), int(m.group(4))))
+
+
+# BENCH_RESULTS names a folder of results laid out as results/run-*; by
+# default each port's own results folder
+load(os.environ.get("BENCH_RESULTS"))
+if PORTS_RESULTS:
+    load(PORTS_RESULTS, TAGGED)
+    # Rust and WebAssembly have no untagged PDF: they are compared with the
+    # ports, tagged, and not beside the libraries' untagged PDFs
+    ALL_NAMES = [n for l, n in zip(ALL, ALL_NAMES) if l not in ("pdfjet-rust", "pdfjet-wasm")]
+    ALL = [l for l in ALL if l not in ("pdfjet-rust", "pdfjet-wasm")]
+    PORTS = [TAGGED + l for l in PORTS]
 
 # A run before 12 December 2026 has no Rust or WebAssembly: its tables
 # leave them out
@@ -195,7 +217,7 @@ def memory(libs, names):
             values.append((s["alloc"], "%.1f" % s["alloc"]) if s and s["alloc"] else None)
         if all(v is None for v in values):
             continue
-        out.append(row(label, values, RANKED, unranked(libs)))
+        out.append(row(label, values, ranked_of(libs), unranked(libs)))
     return "\n".join(out) + pdfbox_note(libs)
 
 
@@ -210,7 +232,7 @@ def sizes(libs, names):
             values.append((s["kb"], "{:,.0f}".format(s["kb"])) if s else None)
         if all(v is None for v in values):
             continue
-        out.append(row(label, values, RANKED))
+        out.append(row(label, values, ranked_of(libs)))
     return "\n".join(out) + pdfbox_note(libs)
 
 
@@ -250,6 +272,8 @@ TABLES = {
     "sizes": lambda: sizes(ALL, ALL_NAMES),
     "svg-needs": svg_needs,
     "ports-plex": lambda: times(PORTS, PORT_NAMES, "plex", DOCS),
+    "ports-sizes": lambda: sizes(PORTS, PORT_NAMES),
+    "ports-memory": lambda: memory(PORTS, PORT_NAMES),
     "ports-first-pdf": lambda: first_pdf(PORTS, PORT_NAMES),
 }
 
@@ -334,17 +358,21 @@ def charts(path):
         add(label[0].upper() + label[1:], "peak MB, the process", [(name, peak_mb(lib, doc), "%.0f" % peak_mb(lib, doc))
                                                           for lib, name in zip(LIBS, LIB_NAMES)])
 
-    ports = [(l, n) for l, n in [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"),
-                                 ("pdfjet-swift", "Swift"), ("pdfjet-rust", "Rust"), ("pdfjet-wasm", "Wasm")]
-             if ran(l)]
+    prefix = TAGGED if PORTS_RESULTS else ""
+    ports = [(prefix + l, n) for l, n in [("pdfjet", "Java"), ("pdfjet-dotnet", "C#"), ("pdfjet-go", "Go"),
+                                          ("pdfjet-swift", "Swift"), ("pdfjet-rust", "Rust"), ("pdfjet-wasm", "Wasm")]
+             if ran(prefix + l)]
     # The ports of the run: Java, C#, Go and Swift, and Rust and WebAssembly
     # in a run since 12 December 2026
     # The bars say Wasm, as wide as the other names; the titles WebAssembly
     names = ["WebAssembly" if n == "Wasm" else n for _, n in ports]
     VERSIONS = "PDFjet in " + ", ".join(names[:-1]) + " and " + names[-1]
     PORTS_WORD = "the four ports" if len(names) == 4 else "PDFjet's versions"
+    # The ports' PDFs of a tagged run, PDF/UA-1 and PDF/A-3a, which each
+    # caption says
+    TAGGED_NOTE = " Every PDF is tagged, PDF/UA-1 and PDF/A-3a." if PORTS_RESULTS else ""
     page(VERSIONS)
-    caption("Time per document, " + PORTS_WORD, "These tests use IBM Plex Sans.")
+    caption("Time per document, " + PORTS_WORD, "These tests use IBM Plex Sans." + TAGGED_NOTE)
     for task, title, seconds in [("invoice", "Invoice, 1 page", False), ("statement", "Statement, 12 pages", False),
                                  ("report", "Report, 18 pages", False), ("multilingual", "Multilingual notice", False),
                                  ("svgletters", "1,000 letters, SVG logo", True)]:
@@ -354,7 +382,7 @@ def charts(path):
             values.append((name, v[0], v[1]))
         add(title, "warm, s" if seconds else "warm, ms", values)
     caption("Time per document, Noto Sans, " + PORTS_WORD,
-            "These tests use Noto Sans, which has many more glyphs than IBM Plex Sans.")
+            "These tests use Noto Sans, which has many more glyphs than IBM Plex Sans." + TAGGED_NOTE)
     for task, title, seconds in [("invoice", "Invoice, Noto Sans", False), ("statement", "Statement, Noto Sans", False),
                                  ("report", "Report, Noto Sans", False), ("multilingual", "Multilingual, Noto Sans", False),
                                  ("svgletters", "1,000 letters, SVG logo", True)]:
@@ -364,7 +392,7 @@ def charts(path):
             values.append((name, v[0], v[1]))
         add(title, "warm, s" if seconds else "warm, ms", values)
     page(VERSIONS + ": the size of the PDFs and memory")
-    caption("The size of the PDFs, " + PORTS_WORD, "These tests use IBM Plex Sans.")
+    caption("The size of the PDFs, " + PORTS_WORD, "These tests use IBM Plex Sans." + TAGGED_NOTE)
     for task, title in [("invoice", "Size, the invoice"), ("statement", "Size, the statement"),
                         ("report", "Size, the report"), ("multilingual", "Size, the notice"),
                         ("svgletters", "Size, one letter")]:
@@ -374,17 +402,19 @@ def charts(path):
     # runs before its count) has no bar, and the note says so
     missing = [name for lib, name in ports if not stat(lib, "plex", "invoice")["alloc"]]
     caption("Memory allocated per document, " + PORTS_WORD if not missing else "Memory allocated per document, the ports",
-            "These tests use IBM Plex Sans." + "".join(" %s has no measure of it here." % n for n in missing))
+            "These tests use IBM Plex Sans." + TAGGED_NOTE + "".join(" %s has no measure of it here." % n for n in missing))
     for task, title in [("invoice", "Memory, the invoice"), ("statement", "Memory, the statement"),
                         ("report", "Memory, the report"), ("multilingual", "Memory, the notice"),
                         ("svgletters", "Memory, one letter")]:
         add(title, "MB allocated", [(name, stat(lib, "plex", task)["alloc"], "%.1f" % stat(lib, "plex", task)["alloc"])
                                     for lib, name in ports if stat(lib, "plex", task)["alloc"]])
     page(VERSIONS + ": the first PDF")
-    caption("The first PDF of a fresh process, as on a cold start, " + PORTS_WORD, "These tests use IBM Plex Sans.")
+    caption("The first PDF of a fresh process, as on a cold start, " + PORTS_WORD, "These tests use IBM Plex Sans." + TAGGED_NOTE)
     for doc, label in FIRST_DOCS:
         add(label[0].upper() + label[1:], "first PDF, ms", [(name, first_ms(lib, doc), fmt(first_ms(lib, doc))) for lib, name in ports])
-    caption("The peak memory of a fresh process, making its first PDF", "These tests use IBM Plex Sans.")
+    caption("The peak memory of a fresh process, making its first PDF",
+            "These tests use IBM Plex Sans." + TAGGED_NOTE + " The whole process: most of Java's and WebAssembly's"
+            " is the JVM's and Node's own, 39 and 43 MB running nothing.")
     for doc, label in FIRST_DOCS:
         add(label[0].upper() + label[1:], "peak MB, the process", [(name, peak_mb(lib, doc), "%.0f" % peak_mb(lib, doc))
                                                           for lib, name in ports])

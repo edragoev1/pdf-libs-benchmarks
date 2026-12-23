@@ -6,7 +6,8 @@
 // Its API is a document of JSON, laid out by the engine: headings,
 // paragraphs, tables, images, columns and a footer, not points on a page, so
 // the layout is the engine's own, near the SPEC's. Every PDF it makes is
-// tagged for PDF/UA-1 and is PDF/A-3a, which the other programs' are not. No
+// tagged for PDF/UA-1 and is PDF/A-3a, as the other ports' are in their
+// tagged run (TAGGED=1 ../run-all.sh). No
 // figure of the memory allocated (WebAssembly's memory is not counted by
 // Node), as for Swift.
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
